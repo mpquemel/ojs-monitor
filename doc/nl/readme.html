@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Toegankelijk lezen, privédashboard voor inzendingen en globaal zoeken voor wetenschappelijke OJS-tijdschriften in NVDA">
+<title>OJS Monitor Reader — Gebruikershandleiding</title>
+<style>
+:root { --bg:#ffffff; --fg:#000000; --accent:#0a3570; --link:#0a3570; --focus:#b30000; --card:#f2f2f2; --border:#000000; }
+* { box-sizing: border-box; }
+html { font-size: 106%; }
+body { margin:0; background:var(--bg); color:var(--fg); font-family: Segoe UI, Tahoma, Verdana, Arial, sans-serif; line-height:1.75; }
+.skip-link { position:absolute; left:-9999px; top:auto; }
+.skip-link:focus { left:0; top:0; background:#000; color:#fff; padding:0.6rem 1rem; z-index:100; }
+header { background:#000; color:#fff; padding:1.5rem 1rem; text-align:center; }
+header h1 { margin:0; font-size:2rem; }
+header p { margin:0.25rem 0 0; }
+nav { background:var(--card); border-bottom:2px solid var(--border); padding:0.75rem 1rem; }
+nav ul { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:0.75rem; justify-content:center; }
+main { max-width:52rem; margin:0 auto; padding:1.5rem 1rem 3rem; }
+h2 { font-size:1.8rem; border-bottom:3px solid #000; padding-bottom:0.3rem; margin-top:2rem; }
+h3 { font-size:1.4rem; margin-top:2rem; }
+h4 { font-size:1.15rem; margin-top:1.5rem; }
+a { color:var(--link); text-decoration:underline; }
+a:focus, button:focus { outline:3px solid var(--focus); outline-offset:2px; }
+:focus { outline:3px solid var(--focus); outline-offset:2px; }
+table { border-collapse:collapse; width:100%; margin:1rem 0; }
+th, td { border:1px solid #000; padding:0.5rem 0.7rem; text-align:left; vertical-align:top; }
+th { background:#000; color:#fff; }
+tr:nth-child(even) td { background:#f2f2f2; }
+code, kbd, pre { font-family:Consolas, "Courier New", monospace; }
+pre { background:var(--card); border:1px solid var(--border); padding:0.9rem; overflow-x:auto; }
+ul, ol { padding-left:1.5rem; }
+li { margin:0.35rem 0; }
+footer { border-top:2px solid #000; padding:1rem; text-align:center; }
+@media (prefers-reduced-motion: reduce) { * { transition:none !important; animation:none !important; } }
+@media (forced-colors: active) { body { background:Canvas; color:CanvasText; } a { color:LinkText; } }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Ga naar hoofdinhoud</a>
+<header>
+<h1>OJS Monitor Reader</h1>
+<p>Toegankelijk lezen, privédashboard voor inzendingen en globaal zoeken voor wetenschappelijke OJS-tijdschriften in NVDA</p>
+</header>
+<nav aria-label="Secties van de handleiding">
+<ul>
+<li><a href="#top">Overzicht</a></li>
+<li><a href="#requirements">Vereisten</a></li>
+<li><a href="#installation">Installatie</a></li>
+<li><a href="#commands">Opdrachten</a></li>
+<li><a href="#configuration">Configuratie</a></li>
+<li><a href="#api-key">API-sleutel</a></li>
+<li><a href="#dashboard">Dashboard</a></li>
+<li><a href="#global-search">Globaal zoeken</a></li>
+<li><a href="#import-export">Importeren &amp; exporteren</a></li>
+<li><a href="#privacy">Privacy</a></li>
+<li><a href="#troubleshooting">Probleemoplossing</a></li>
+</ul>
+</nav>
+<main id="main">
+<h2 id="top">OJS Monitor Reader — Gebruikershandleiding</h2>
+<p><strong>Versie 1.0.0</strong> · Auteur: <strong>Melhym Quemel</strong> — <a href="mailto:mpquemel@gmail.com">mpquemel@gmail.com</a> · <a href="https://github.com/mpquemel/ojs-monitor">Projectpagina</a></p>
+
+<h3 id="description">1. Beschrijving</h3>
+<p><strong>OJS Monitor Reader</strong> (<code>ojs_monitor</code>) is een NVDA-add-on die toegankelijk, toetsenbordgericht lezen, volgen en doorzoeken van wetenschappelijke tijdschriften op het <strong>Open Journal Systems (OJS)</strong>-platform mogelijk maakt.</p>
+<p>Met één sneltoets kunt u:</p>
+<ul>
+<li>Een gestructureerd, schermlezervriendelijk <strong>OJS-dashboard</strong> openen voor elk geconfigureerd tijdschrift.</li>
+<li>Uw <strong>eigen manuscriptinzendingen</strong> volgen (via een OJS 3.x API-sleutel), gegroepeerd op redactionele workflowfase, compleet met redactionele status, datums, DOI, pagina&#x27;s, trefwoorden, onderwerpen, licentie, PDF-/proeflinks en uitklapbare abstracts.</li>
+<li><strong>Gepubliceerde tijdschriftnummers</strong> doorbladeren en recente artikelen lezen via OJS REST API&#x27;s of RSS-/Atom-feeds.</li>
+<li>Een <strong>parallelle globale zoekopdracht</strong> uitvoeren over gecontroleerde of alle geregistreerde tijdschriften, met optionele jaar- en veldfilters.</li>
+<li>Tijdschrift-URL&#x27;s en API-sleutels rechtstreeks vanuit de NVDA-instellingen valideren, en uw tijdschriftenlijst in JSON-indeling importeren of exporteren zonder standaard API-sleutels prijs te geven.</li>
+</ul>
+
+<h3 id="requirements">2. Vereisten</h3>
+<ul>
+<li><strong>NVDA 2026.1 of hoger</strong> (Python 3.13, 64-bit).</li>
+<li><strong>Windows 10 of hoger</strong>.</li>
+<li><strong>Actieve internetverbinding</strong> om de geconfigureerde OJS-tijdschriften te bereiken.</li>
+<li>Een <strong>OJS 3.x API-sleutel</strong> (optioneel — alleen vereist om eigen inzendingen te bekijken).</li>
+</ul>
+
+<h3 id="installation">3. Installatie</h3>
+<ol>
+<li>Download het pakket <code>ojs_monitor-1.0.0.nvda-addon</code>.</li>
+<li>Open het bestand direct, of ga naar <strong>NVDA-menu → Extra → Add-on Store → Installeren vanuit externe bron</strong> en selecteer het gedownloade bestand.</li>
+<li>Bevestig de installatievraag en herstart NVDA wanneer daarom wordt gevraagd.</li>
+</ol>
+
+<h3 id="commands">4. Opdrachten en sneltoetsen</h3>
+<table>
+<thead>
+<tr><th scope="col">Sneltoets</th><th scope="col">Categorie</th><th scope="col">Actie</th></tr>
+</thead>
+<tbody>
+<tr><td><kbd>NVDA+Shift+O</kbd></td><td>OJS Monitor</td><td>Opent het dialoogvenster voor tijdschriftselectie en globaal zoeken van OJS Monitor.</td></tr>
+</tbody>
+</table>
+<p>U kunt dit invoergebaar op elk moment aanpassen via <strong>NVDA-menu → Opties → Invoerhandelingen → OJS Monitor</strong>.</p>
+
+<h3 id="configuration">5. Stapsgewijze configuratie</h3>
+<ol>
+<li>Open de NVDA-instellingen door op <kbd>NVDA+N</kbd>, daarna <kbd>O</kbd>, daarna <kbd>I</kbd> (of <kbd>NVDA+Control+G</kbd>) te drukken.</li>
+<li>Selecteer in de categorielijst <strong>OJS Monitor - Beheer</strong>.</li>
+<li>Configureer onder <strong>Globale instellingen</strong> de voorkeuren voor automatische controle en het controle-interval (in minuten, van 1 tot 1440).</li>
+<li>Klik onder <strong>Geregistreerde tijdschriften</strong> op <strong>Toevoegen</strong> (of druk op <kbd>Alt+T</kbd>) om uw eerste tijdschrift te registreren.</li>
+<li>Vul de velden van het dialoogvenster in:
+<ul>
+<li><strong>Naam van het tijdschrift</strong>: Een herkenbare naam voor het tijdschrift, bijvoorbeeld: <code>Brazilian Journal of Information Science</code>.</li>
+<li><strong>URL</strong>: Het basisadres van het OJS-tijdschrift, beginnend met <code>http://</code> of <code>https://</code>, bijvoorbeeld: <code>https://revistas.example.edu/index.php/bjis</code>.</li>
+<li><strong>API-sleutel (optioneel)</strong>: Plak uw persoonlijke OJS API-sleutel als u uw eigen inzendingen wilt volgen. Laat leeg voor alleen openbaar lezen.</li>
+<li><strong>Updates controleren</strong>: Houd dit aangevinkt om dit tijdschrift mee te nemen bij zoeken in &ldquo;Alleen gecontroleerde tijdschriften&rdquo;.</li>
+</ul>
+</li>
+<li>Klik op <strong>Verbinding testen / API-sleutel valideren</strong> om direct te controleren of het tijdschrift bereikbaar is en de API-sleutel wordt geaccepteerd.</li>
+<li>Druk op <strong>OK</strong> om het tijdschrift toe te voegen en druk daarna op <strong>OK</strong> in de NVDA-instellingen om op te slaan.</li>
+</ol>
+<p>U kunt elk geregistreerd tijdschrift in de lijst selecteren en op elk moment <strong>Bewerken</strong>, <strong>Verwijderen</strong> (vraagt bevestiging met de naam van het tijdschrift) of <strong>Geselecteerde testen</strong> gebruiken.</p>
+
+<h3 id="api-key">6. Een OJS API-sleutel verkrijgen</h3>
+<p>Een API-sleutel is <strong>optioneel</strong> voor het lezen van openbare nummers en nieuwste artikelen, en <strong>vereist</strong> om de sectie <strong>Mijn inzendingen</strong> in het Privédashboard weer te geven.</p>
+<p>Een API-sleutel genereren in een OJS 3.x-tijdschrift:</p>
+<ol>
+<li>Meld u in uw webbrowser aan op de website van het tijdschrift met uw auteurs-, beoordelaars- of redacteursaccount.</li>
+<li>Open uw gebruikersprofiel (meestal via het menu rechtsboven → <strong>Profiel bewerken</strong>).</li>
+<li>Ga naar het tabblad <strong>API-sleutel</strong>.</li>
+<li>Vink de optie aan om API-toegang in te schakelen en klik op <strong>Nieuwe API-sleutel genereren</strong> (of kopieer de bestaande sleutel).</li>
+<li>Sla uw profiel op de website van het tijdschrift op.</li>
+<li>Plak de sleutel in het veld <strong>API-sleutel (optioneel)</strong> in <strong>NVDA-instellingen → OJS Monitor - Beheer</strong>.</li>
+<li>Klik op <strong>Verbinding testen / API-sleutel valideren</strong> om te bevestigen dat de server een geldig antwoord teruggeeft (geen HTTP 401- of 403-fout).</li>
+</ol>
+
+<h3 id="dashboard">7. Het OJS-dashboard gebruiken</h3>
+<p>Druk op <kbd>NVDA+Shift+O</kbd> om het dialoogvenster <strong>OJS Monitor - Lezer</strong> te openen, kies een tijdschrift en druk op <kbd>Enter</kbd> (of klik op <strong>Lezen / Bladeren</strong>).</p>
+
+<h4>7.1 Een tijdschrift lezen met API-sleutel (Privédashboard)</h4>
+<p>Wanneer voor het geselecteerde tijdschrift een API-sleutel is geconfigureerd, opent OJS Monitor direct het <strong>Privédashboard</strong> in een toegankelijk, doorzoekbaar NVDA HTML-venster met de titel <code>&lt;Naam van het tijdschrift&gt; — OJS-dashboard</code>.</p>
+<p>Het dashboard is opgebouwd met een strikte koppenhiërarchie (<code>h1</code> voor het tijdschrift, <code>h2</code> voor elke sectie, <code>h3</code> voor elk item) en zonder decoratieve emoji&#x27;s:</p>
+<ul>
+<li><strong>Koptekst</strong>: Naam van het tijdschrift, klikbare URL, modusindicator (<code>Privédashboard</code>), raadplegingsdatum en -tijd opgemaakt in uw NVDA-taal, en beschrijving van het tijdschrift indien beschikbaar.</li>
+<li><strong>Sectie 1 — Mijn inzendingen</strong> (wordt als eerste getoond):
+<ul>
+<li>Toont een samenvatting per fase (bijvoorbeeld: <code>3 inzendingen: 1 in Externe beoordeling, 2 in Productie</code>).</li>
+<li>Somt inzendingen gegroepeerd op workflowfase op. Elke vermelding bevat het inzendings-<code>#id</code> en de workflowlink, auteurs, workflowfase en statuslabel, indieningsdatum, datum van laatste activiteit, uitklapbare abstract (<strong>Volledige abstract lezen</strong>), en — wanneer aangeleverd door OJS 3.x — publicatiedatum, DOI, pagina&#x27;s, taal, trefwoorden, onderwerpen, gepubliceerde URL, licentielink en directe proef-/PDF-links.</li>
+</ul>
+</li>
+<li><strong>Sectie 2 — Nieuwste artikelen uit het tijdschrift</strong> (wordt na de inzendingen getoond):
+<ul>
+<li>Toont het aantal artikelen en elke recente publicatie met klikbare titel, auteurs, publicatiedatum, samenvatting en uitklapbare volledige abstract. (komen de gegevens uit de OJS-API, dan verschijnt een uitklapbare volledige abstract; RSS/Atom-feeds bieden meestal alleen de samenvatting)</li>
+</ul>
+</li>
+</ul>
+
+<h4>7.2 Een tijdschrift lezen zonder API-sleutel (Nummerbrowser &amp; feed-terugval)</h4>
+<ol>
+<li>De add-on vraagt de gepubliceerde nummers van het tijdschrift op via de OJS REST API.</li>
+<li>Als er nummers worden vermeld, opent het dialoogvenster <strong>Selecteer nummer om te lezen</strong>. Kies een nummer en druk op <kbd>Enter</kbd> om de artikelen in het dashboard te laden.</li>
+<li>Als het tijdschrift de archief-API voor nummers beperkt (en zonder netwerkfout een lege lijst retourneert), kondigt NVDA <em>&ldquo;Archieven zijn beperkt. Nieuwste artikelen worden geladen...&rdquo;</em> aan en laadt automatisch de nieuwste artikelen uit de RSS-/Atom-feed van het tijdschrift.</li>
+<li>Als er een echte netwerk- of serverfout optreedt (time-out, DNS-fout, HTTP 500), meldt NVDA de exacte fout in plaats van te beweren dat de archieven beperkt zijn.</li>
+</ol>
+
+<h4>7.3 Navigeren in het dashboard met NVDA-bladermodus</h4>
+<p>Gebruik in het dashboardvenster de standaardtoetsen van de NVDA-bladermodus:</p>
+<ul>
+<li><kbd>H</kbd> / <kbd>Shift+H</kbd>: Verplaatsen tussen koppen.</li>
+<li><kbd>2</kbd>: Springen tussen hoofdsecties (<em>Mijn inzendingen</em>, <em>Nieuwste artikelen uit het tijdschrift</em>).</li>
+<li><kbd>3</kbd>: Springen van de ene inzending of het ene artikel naar de volgende.</li>
+<li><kbd>K</kbd>: Springen naar links (artikelpagina&#x27;s, workflowpagina&#x27;s, PDF-proeven, licenties).</li>
+<li><kbd>Enter</kbd> of <kbd>Spatie</kbd> op <strong>Volledige abstract lezen</strong>: De abstract uitklappen of samenvouwen.</li>
+<li><kbd>Escape</kbd>: Het dashboardvenster sluiten.</li>
+</ul>
+
+<h3 id="global-search">8. Globaal zoeken en filters</h3>
+<p>Met globaal zoeken kunt u meerdere tijdschriften parallel doorzoeken met één lichte netwerkaanvraag per tijdschrift.</p>
+<h4>Stapsgewijs voorbeeld</h4>
+<ol>
+<li>Druk op <kbd>NVDA+Shift+O</kbd>.</li>
+<li>Klik op <strong>Globaal zoeken...</strong> (of druk op <kbd>Alt+Z</kbd>).</li>
+<li>In <strong>OJS-zoekmachine</strong>:
+<ul>
+<li><strong>Zoekterm</strong>: Typ een trefwoord of zin, bijvoorbeeld <code>accessibility</code>.</li>
+<li><strong>Jaarfilter (optioneel, bijv. 2026)</strong>: Laat leeg voor alle jaren, of voer een jaartal van vier cijfers in zoals <code>2026</code>.</li>
+<li><strong>Zoekbereik</strong>: Kies <strong>Alleen gecontroleerde tijdschriften</strong> of <strong>Alle geregistreerde tijdschriften</strong>.</li>
+<li><strong>Zoeken in velden</strong>: Vink <strong>Titel</strong>, <strong>Auteurs</strong>, <strong>Samenvatting</strong> en <strong>Abstract</strong> aan of uit (alle vier staan standaard aangevinkt).</li>
+</ul>
+</li>
+<li>Druk op <kbd>Enter</kbd>. NVDA kondigt het begin van de zoekopdracht aan en blijft stil totdat het zoeken is voltooid, waarna het totaal aantal resultaten en eventuele tijdschriftfouten worden gemeld.</li>
+<li>De resultaten worden geopend in een toegankelijk HTML-venster:
+<ul>
+<li>De koptekst toont de gezochte term, actieve filters, totaal aantal resultaten en het tijdstip van raadpleging.</li>
+<li>Elk tijdschrift krijgt een <code>h2</code>-sectie met de exacte status: <code>N gevonden</code>, <code>0 gevonden</code> of <code>netwerkfout: &lt;reden&gt;</code> — tijdschriften met fouten worden nooit stilzwijgend verborgen.</li>
+<li>Overeenkomende artikelen worden chronologisch gesorteerd (nieuwste eerst) met <code>h3</code>-links, auteurs, datums, samenvattingen en uitklapbare abstracts.</li>
+</ul>
+</li>
+</ol>
+
+<h3 id="import-export">9. Tijdschriftenlijsten importeren en exporteren</h3>
+<p>In <strong>NVDA-instellingen → OJS Monitor - Beheer</strong>:</p>
+<ul>
+<li><strong>Lijst exporteren...</strong>: Slaat uw geregistreerde tijdschriften op in een <code>.json</code>-bestand en meldt hoeveel tijdschriften zijn geëxporteerd.
+<ul>
+<li><strong>Standaardbeveiliging</strong>: API-sleutels worden standaard <strong>uitgesloten</strong> van geëxporteerde bestanden, zodat u uw tijdschriftenlijst veilig kunt delen. Vink <strong>API-sleutels opnemen bij exporteren</strong> alleen aan bij het maken van een persoonlijke privéback-up.</li>
+</ul>
+</li>
+<li><strong>Lijst importeren...</strong>: Laadt tijdschriften uit een <code>.json</code>-bestand, valideert URL&#x27;s, slaat duplicaten over en meldt hoeveel nieuwe tijdschriften zijn geïmporteerd.</li>
+</ul>
+<p>Voorbeeld van JSON-structuur:</p>
+<pre><code>[
+    {
+        "name": "Brazilian Journal of Information Science",
+        "url": "https://revistas.example.edu/index.php/bjis",
+        "enabled": true
+    }
+]</code></pre>
+
+<h3 id="privacy">10. Privacy en netwerkgebruik</h3>
+<ul>
+<li>De add-on maakt uitsluitend verbinding met de OJS-tijdschrift-URL&#x27;s die u expliciet configureert.</li>
+<li>Wanneer een API-sleutel is geconfigureerd voor een tijdschrift, wordt deze uitsluitend verzonden naar de server van dat tijdschrift via de HTTP-header <code>Authorization: Bearer &lt;key&gt;</code>.</li>
+<li>Er vindt geen telemetrie, analyse of tracking door derden plaats.</li>
+<li>Lokale instellingen worden opgeslagen in uw NVDA-gebruikersconfiguratiemap (<code>ojs_monitor_storage.json</code>). In de beveiligde modus van NVDA of wanneer schrijven naar schijf niet is toegestaan (<code>shouldWriteToDisk()</code> geeft <code>False</code> terug), schrijft de add-on niet naar schijf.</li>
+</ul>
+
+<h3 id="limitations">11. Beperkingen</h3>
+<ul>
+<li><strong>Privédashboard</strong> en <strong>Nummerbrowser</strong> vertrouwen op de OJS 3.x REST API (<code>/api/v1/submissions</code> en <code>/api/v1/issues</code>). Oudere OJS 2.x-installaties of tijdschriften met uitgeschakelde REST API vallen voor openbare artikelen terug op RSS-/Atom-feeds.</li>
+<li><strong>Globaal zoeken</strong> voert één lichte aanvraag per tijdschrift uit (RSS2-feed voor openbare tijdschriften, of <code>/api/v1/submissions</code> wanneer een API-sleutel is ingesteld), dus de zoekdekking hangt af van de items die door de feed of API van elk tijdschrift worden aangeboden.</li>
+<li><strong>Automatische achtergrondmeldingen bij updates</strong> zijn in de globale instellingen gereserveerd voor een toekomstige versie en tonen nog geen pop-upmeldingen op de achtergrond.</li>
+</ul>
+
+<h3 id="troubleshooting">12. Probleemoplossing</h3>
+<ul>
+<li><strong>Authenticatie mislukt (HTTP 401)</strong>: Uw API-sleutel is ongeldig of verlopen. Genereer een nieuwe API-sleutel in uw OJS-profiel en werk deze bij in de NVDA-instellingen.</li>
+<li><strong>Toegang geweigerd (HTTP 403)</strong>: Uw OJS-account of API-sleutel heeft geen machtiging om het opgevraagde eindpunt te benaderen.</li>
+<li><strong>Ongeldige URL. Gebruik http:// of https://</strong>: Zorg ervoor dat het adres van het tijdschrift begint met <code>https://</code> (of <code>http://</code>) en een geldige domeinnaam bevat.</li>
+<li><strong>RSS-feed niet gevonden</strong>: Sommige tijdschriften schakelen de WebFeedGatewayPlugin uit. Probeer de tijdschrift-URL rechtstreeks te laten verwijzen naar de RSS- of Atom-feed-URL als u alleen openbaar wilt lezen, of configureer een API-sleutel als u een account heeft.</li>
+<li><strong>Verbindingsfout / Time-out</strong>: Controleer uw internetverbinding of controleer in een browser of de server van het tijdschrift momenteel online is.</li>
+</ul>
+
+<h3 id="license">13. Licentie en auteur</h3>
+<ul>
+<li><strong>Versie</strong>: 1.0.0</li>
+<li><strong>Auteur</strong>: Melhym Quemel (<a href="mailto:mpquemel@gmail.com">mpquemel@gmail.com</a>)</li>
+<li><strong>Repository</strong>: <a href="https://github.com/mpquemel/ojs-monitor">https://github.com/mpquemel/ojs-monitor</a></li>
+<li><strong>Licentie</strong>: GNU General Public License v2.0 (GPL-2.0)</li>
+</ul>
+</main>
+<footer>
+<p>OJS Monitor Reader 1.0.0 — Melhym Quemel · GNU General Public License v2.0</p>
+</footer>
+</body>
+</html>

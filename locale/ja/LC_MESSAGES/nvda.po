@@ -1,0 +1,493 @@
+# OJS Monitor Reader NVDA Add-on Japanese Translation
+# Copyright (C) 2026 Melhym Quemel
+# This file is distributed under the same license as the ojs_monitor package.
+msgid ""
+msgstr ""
+"Project-Id-Version: ojs_monitor 1.0.0\n"
+"Report-Msgid-Bugs-To: mpquemel@gmail.com\n"
+"POT-Creation-Date: 2026-12-22 16:00-0300\n"
+"PO-Revision-Date: 2026-12-22 19:30+0000\n"
+"Last-Translator: OJS Monitor Localization Team\n"
+"Language-Team: Japanese\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "&API Key (Optional):"
+msgstr "API キー（任意）(&A):"
+
+msgid "&Add"
+msgstr "追加(&A)"
+
+msgid "&Authors"
+msgstr "著者(&A)"
+
+msgid "&Available Issues:"
+msgstr "利用可能な号(&A):"
+
+msgid "&Edit"
+msgstr "編集(&E)"
+
+msgid "&Import List..."
+msgstr "リストをインポート(&I)..."
+
+msgid "&Journal Name:"
+msgstr "ジャーナル名(&J):"
+
+msgid "&Monitor updates"
+msgstr "更新を監視(&M)"
+
+msgid "&Read / Browse"
+msgstr "読む / 閲覧(&R)"
+
+msgid "&Remove"
+msgstr "削除(&R)"
+
+msgid "&Search Global..."
+msgstr "一括検索(&S)..."
+
+msgid "&Term to find:"
+msgstr "検索語句(&T):"
+
+msgid "&Test Connection / Validate API Key"
+msgstr "接続テスト / API キー検証(&T)"
+
+msgid "&Test Selected"
+msgstr "選択項目をテスト(&T)"
+
+msgid "&URL:"
+msgstr "URL(&U):"
+
+msgid "&Year filter (optional, e.g. 2026):"
+msgstr "年フィルター（任意、例: 2026）(&Y):"
+
+msgid "({})"
+msgstr "（{}）"
+
+msgid "0 found"
+msgstr "0 件見つかりました"
+
+msgid "1 article"
+msgstr "1 件の記事"
+
+msgid "1 found"
+msgstr "1 件見つかりました"
+
+msgid "1 submission: {}"
+msgstr "1 件の投稿: {}"
+
+msgid "A&bstract"
+msgstr "抄録(&B)"
+
+msgid "Abstract"
+msgstr "抄録"
+
+msgid "Access denied (HTTP 403). Your API key lacks permission."
+msgstr "アクセスが拒否されました（HTTP 403）。API キーに権限がありません。"
+
+msgid "Active"
+msgstr "有効"
+
+msgid "Add New Journal"
+msgstr "新しいジャーナルを追加"
+
+msgid "All registered journals"
+msgstr "登録済みのすべてのジャーナル"
+
+msgid "An unknown error occurred."
+msgstr "不明なエラーが発生しました。"
+
+msgid "Archives restricted. Loading latest articles..."
+msgstr "アーカイブへのアクセスが制限されています。最新記事を読み込んでいます..."
+
+msgid "Are you sure you want to remove the journal '{}'?"
+msgstr "ジャーナル「{}」を削除してもよろしいですか？"
+
+msgid "Authentication failed (HTTP 401). Check your API key."
+msgstr "認証に失敗しました（HTTP 401）。API キーを確認してください。"
+
+msgid "Author (Me)"
+msgstr "著者（自分）"
+
+msgid "Author not specified"
+msgstr "著者未指定"
+
+msgid "Authors"
+msgstr "著者"
+
+msgid "Authors:"
+msgstr "著者:"
+
+msgid "Cancel"
+msgstr "キャンセル"
+
+msgid "Cannot write to disk in this mode."
+msgstr "このモードではディスクに書き込めません。"
+
+msgid "Check i&nterval (minutes):"
+msgstr "確認間隔（分）(&N)"
+
+msgid "Checking archives for {}..."
+msgstr "{} のアーカイブを確認しています..."
+
+msgid "Confirm"
+msgstr "確認"
+
+msgid "Connection Test"
+msgstr "接続テスト"
+
+msgid "Connection error: {}"
+msgstr "接続エラー: {}"
+
+msgid "Connection failed: {}"
+msgstr "接続に失敗しました: {}"
+
+msgid "Connection successful (OJS API reachable)."
+msgstr "接続に成功しました（OJS API に到達可能）。"
+
+msgid "Connection successful (journal website reachable)."
+msgstr "接続に成功しました（ジャーナルのウェブサイトに到達可能）。"
+
+msgid "Connection successful. API key is valid ({} submissions accessible)."
+msgstr "接続に成功しました。API キーは有効です（{} 件の投稿にアクセス可能）。"
+
+msgid "Connection successful. API key is valid."
+msgstr "接続に成功しました。API キーは有効です。"
+
+msgid "Consulted at:"
+msgstr "照会日時:"
+
+msgid "Copyediting"
+msgstr "編集校正"
+
+msgid "DOI:"
+msgstr "DOI:"
+
+msgid "E&xport List..."
+msgstr "リストをエクスポート(&X)..."
+
+msgid "Edit Journal"
+msgstr "ジャーナルを編集"
+
+msgid "Enable a&utomatic monitoring"
+msgstr "自動監視を有効にする(&A)"
+
+msgid "Error"
+msgstr "エラー"
+
+msgid "Error loading issues for {}: {}"
+msgstr "{} の号の読み込みエラー: {}"
+
+msgid "Error loading {}: {}"
+msgstr "{} の読み込みエラー: {}"
+
+msgid "Error:"
+msgstr "エラー:"
+
+msgid "Error: {}"
+msgstr "エラー: {}"
+
+msgid "Export"
+msgstr "エクスポート"
+
+msgid "Exported {} journals."
+msgstr "{} 件のジャーナルをエクスポートしました。"
+
+msgid "External Review"
+msgstr "外部査読"
+
+msgid "File"
+msgstr "ファイル"
+
+msgid "Files:"
+msgstr "ファイル:"
+
+msgid "Global Settings"
+msgstr "全体設定"
+
+msgid "HTTP error {}: {}"
+msgstr "HTTP エラー {}: {}"
+
+msgid "Import"
+msgstr "インポート"
+
+msgid "Imported {} journals."
+msgstr "{} 件のジャーナルをインポートしました。"
+
+msgid "Include API keys &when exporting"
+msgstr "エクスポート時に API キーを含める(&W)"
+
+msgid "Institutional"
+msgstr "機関"
+
+msgid "Invalid URL."
+msgstr "無効な URL です。"
+
+msgid "Invalid URL. Use http:// or https://"
+msgstr "無効な URL です。http:// または https:// を使用してください。"
+
+msgid "Invalid issue data received from server."
+msgstr "サーバーから無効な号データを受信しました。"
+
+msgid "Invalid response format from server."
+msgstr "サーバーからの応答形式が無効です。"
+
+msgid "Issue #{}"
+msgstr "第 {} 号"
+
+msgid "Issue Articles"
+msgstr "掲載記事"
+
+msgid "Issue Content"
+msgstr "号の内容"
+
+msgid "Issue Reader"
+msgstr "号リーダー"
+
+msgid "Journal"
+msgstr "ジャーナル"
+
+msgid "Journal '{}' added."
+msgstr "ジャーナル「{}」を追加しました。"
+
+msgid "Journal '{}' removed."
+msgstr "ジャーナル「{}」を削除しました。"
+
+msgid "Journal '{}' updated."
+msgstr "ジャーナル「{}」を更新しました。"
+
+msgid "Journal name is required."
+msgstr "ジャーナル名は必須です。"
+
+msgid "Keywords:"
+msgstr "キーワード:"
+
+msgid "Language:"
+msgstr "言語:"
+
+msgid "Last Activity:"
+msgstr "最終アクティビティ:"
+
+msgid "Latest Articles"
+msgstr "最新記事"
+
+msgid "Latest Articles from the Journal"
+msgstr "ジャーナルの最新記事"
+
+msgid "License:"
+msgstr "ライセンス:"
+
+msgid "Loading {}..."
+msgstr "{} を読み込んでいます..."
+
+msgid "Mode:"
+msgstr "モード:"
+
+msgid "My Submissions"
+msgstr "自分の投稿"
+
+msgid "Name"
+msgstr "名前"
+
+msgid "No articles found."
+msgstr "記事が見つかりませんでした。"
+
+msgid "No journals configured."
+msgstr "ジャーナルが設定されていません。"
+
+msgid "No journals to search."
+msgstr "検索対象のジャーナルがありません。"
+
+msgid "No matches found."
+msgstr "一致する項目が見つかりませんでした。"
+
+msgid "No matches in this journal."
+msgstr "このジャーナルに一致する項目はありません。"
+
+msgid "No new journals were imported."
+msgstr "新しいジャーナルはインポートされませんでした。"
+
+msgid "No {}"
+msgstr "{} はありません"
+
+msgid "Notice:"
+msgstr "お知らせ:"
+
+msgid "OJS Journal"
+msgstr "OJS ジャーナル"
+
+msgid "OJS Monitor"
+msgstr "OJS Monitor"
+
+msgid "OJS Monitor - Manager"
+msgstr "OJS Monitor - マネージャー"
+
+msgid "OJS Monitor - Reader"
+msgstr "OJS Monitor - リーダー"
+
+msgid "OJS Monitor: Read journals or Search"
+msgstr "OJS Monitor: ジャーナルを読む・検索する"
+
+msgid "OJS Search Engine"
+msgstr "OJS 検索エンジン"
+
+msgid "Only monitored journals"
+msgstr "監視中のジャーナルのみ"
+
+msgid "Pages:"
+msgstr "ページ:"
+
+msgid "Paused"
+msgstr "一時停止"
+
+msgid "Private Dashboard"
+msgstr "プライベートダッシュボード"
+
+msgid "Processing"
+msgstr "処理中"
+
+msgid "Production"
+msgstr "制作"
+
+msgid "Published"
+msgstr "公開済み"
+
+msgid "Published URL:"
+msgstr "公開 URL:"
+
+msgid "Published on:"
+msgstr "公開日:"
+
+msgid "RSS Feed not found."
+msgstr "RSS フィードが見つかりません。"
+
+msgid "Re&gistered Journals:"
+msgstr "登録済みジャーナル(&G):"
+
+msgid "Read Full Abstract"
+msgstr "抄録全文を読む"
+
+msgid "S&ummary"
+msgstr "要約(&U)"
+
+msgid "Search &Scope"
+msgstr "検索範囲(&S)"
+
+msgid "Search Results"
+msgstr "検索結果"
+
+msgid "Search complete: {} matches found in {} journals ({} errors)."
+msgstr "検索完了: {} 件一致（対象ジャーナル {} 件、エラー {} 件）。"
+
+msgid "Search complete: {} matches found in {} journals."
+msgstr "検索完了: {} 件一致（対象ジャーナル {} 件）。"
+
+msgid "Search in fields"
+msgstr "検索対象フィールド"
+
+msgid "Search: {} — OJS Dashboard"
+msgstr "検索: {} — OJS ダッシュボード"
+
+msgid "Searched fields:"
+msgstr "検索したフィールド:"
+
+msgid "Searching '{}' across {} journals..."
+msgstr "「{}」を検索しています（対象ジャーナル {} 件）..."
+
+msgid "Select Issue to Read"
+msgstr "読む号を選択"
+
+msgid "Select a &journal:"
+msgstr "ジャーナルを選択(&J):"
+
+msgid "Status"
+msgstr "ステータス"
+
+msgid "Status:"
+msgstr "ステータス:"
+
+msgid "Subjects:"
+msgstr "主題:"
+
+msgid "Submission (In Review)"
+msgstr "投稿（査読中）"
+
+msgid "Submitted on:"
+msgstr "投稿日:"
+
+msgid "Summary"
+msgstr "要約"
+
+msgid "Summary:"
+msgstr "要約:"
+
+msgid "Tit&le"
+msgstr "タイトル(&L)"
+
+msgid "Term:"
+msgstr "検索語句:"
+
+msgid "Testing connection to {}..."
+msgstr "{} への接続をテストしています..."
+
+msgid "Testing connection..."
+msgstr "接続をテストしています..."
+
+msgid "Title"
+msgstr "タイトル"
+
+msgid "URL"
+msgstr "URL"
+
+msgid "URL is required."
+msgstr "URL は必須です。"
+
+msgid "URL:"
+msgstr "URL:"
+
+msgid "Unexpected HTTP status {}."
+msgstr "予期しない HTTP ステータス {} です。"
+
+msgid "Unknown Journal"
+msgstr "不明なジャーナル"
+
+msgid "Untitled"
+msgstr "無題"
+
+msgid "Vol {}"
+msgstr "第 {} 巻"
+
+msgid "Year filter:"
+msgstr "年フィルター:"
+
+msgid "network error: {}"
+msgstr "ネットワークエラー: {}"
+
+msgid "{} articles"
+msgstr "{} 件の記事"
+
+msgid "{} found"
+msgstr "{} 件見つかりました"
+
+msgid "{} in {}"
+msgstr "{} 件（{}）"
+
+msgid "{} journals reported errors."
+msgstr "{} 件のジャーナルでエラーが報告されました。"
+
+msgid "{} matches found across {} journals."
+msgstr "{} 件一致しました（対象ジャーナル {} 件）。"
+
+msgid "{} submissions: {}"
+msgstr "{} 件の投稿: {}"
+
+msgid "{} — OJS Dashboard"
+msgstr "{} — OJS ダッシュボード"
+
+msgid "Connection test failed: {}"
+msgstr "接続テストに失敗しました: {}"
+
+msgid "No submissions found."
+msgstr "投稿が見つかりません。"

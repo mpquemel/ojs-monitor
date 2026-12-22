@@ -1,0 +1,493 @@
+# OJS Monitor Reader NVDA Add-on Arabic Translation
+# Copyright (C) 2026 Melhym Quemel
+# This file is distributed under the same license as the ojs_monitor package.
+msgid ""
+msgstr ""
+"Project-Id-Version: ojs_monitor 1.0.0\n"
+"Report-Msgid-Bugs-To: mpquemel@gmail.com\n"
+"POT-Creation-Date: 2026-12-22 16:00-0300\n"
+"PO-Revision-Date: 2026-12-22 19:30+0000\n"
+"Last-Translator: OJS Monitor Translation Team\n"
+"Language-Team: Arabic <ar@li.org>\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5);\n"
+
+msgid "&API Key (Optional):"
+msgstr "مفتاح &API (اختياري):"
+
+msgid "&Add"
+msgstr "إ&ضافة"
+
+msgid "&Authors"
+msgstr "ال&مؤلفون"
+
+msgid "&Available Issues:"
+msgstr "الأ&عداد المتاحة:"
+
+msgid "&Edit"
+msgstr "&تحرير"
+
+msgid "&Import List..."
+msgstr "ا&ستيراد قائمة..."
+
+msgid "&Journal Name:"
+msgstr "&اسم المجلة:"
+
+msgid "&Monitor updates"
+msgstr "&مراقبة التحديثات"
+
+msgid "&Read / Browse"
+msgstr "&قراءة / تصفح"
+
+msgid "&Remove"
+msgstr "إ&زالة"
+
+msgid "&Search Global..."
+msgstr "&بحث شامل..."
+
+msgid "&Term to find:"
+msgstr "م&صطلح البحث:"
+
+msgid "&Test Connection / Validate API Key"
+msgstr "ا&ختبار الاتصال / التحقق من مفتاح API"
+
+msgid "&Test Selected"
+msgstr "ا&ختبار المحدد"
+
+msgid "&URL:"
+msgstr "رابط &URL:"
+
+msgid "&Year filter (optional, e.g. 2026):"
+msgstr "تصفية حسب ال&سنة (اختياري، مثل 2026):"
+
+msgid "({})"
+msgstr "({})"
+
+msgid "0 found"
+msgstr "لم يُعثر على نتائج (0)"
+
+msgid "1 article"
+msgstr "مقالة واحدة"
+
+msgid "1 found"
+msgstr "تم العثور على نتيجة واحدة"
+
+msgid "1 submission: {}"
+msgstr "طلب تقديم واحد: {}"
+
+msgid "A&bstract"
+msgstr "الم&لخص"
+
+msgid "Abstract"
+msgstr "الملخص"
+
+msgid "Access denied (HTTP 403). Your API key lacks permission."
+msgstr "تم رفض الوصول (HTTP 403). لا يملك مفتاح API الخاص بك الصلاحية المطلوبة."
+
+msgid "Active"
+msgstr "نشط"
+
+msgid "Add New Journal"
+msgstr "إضافة مجلة جديدة"
+
+msgid "All registered journals"
+msgstr "جميع المجلات المسجلة"
+
+msgid "An unknown error occurred."
+msgstr "حدث خطأ غير معروف."
+
+msgid "Archives restricted. Loading latest articles..."
+msgstr "الأرشيف مقيّد. جارٍ تحميل أحدث المقالات..."
+
+msgid "Are you sure you want to remove the journal '{}'?"
+msgstr "هل أنت متأكد من رغبتك في إزالة المجلة '{}'؟"
+
+msgid "Authentication failed (HTTP 401). Check your API key."
+msgstr "فشلت المصادقة (HTTP 401). تحقق من مفتاح API الخاص بك."
+
+msgid "Author (Me)"
+msgstr "المؤلف (أنا)"
+
+msgid "Author not specified"
+msgstr "المؤلف غير محدد"
+
+msgid "Authors"
+msgstr "المؤلفون"
+
+msgid "Authors:"
+msgstr "المؤلفون:"
+
+msgid "Cancel"
+msgstr "إلغاء"
+
+msgid "Cannot write to disk in this mode."
+msgstr "لا يمكن الكتابة على القرص في هذا الوضع."
+
+msgid "Check i&nterval (minutes):"
+msgstr "الفاصل الزم&ني للفحص (بالدقائق):"
+
+msgid "Checking archives for {}..."
+msgstr "جارٍ فحص الأرشيف للمجلة {}..."
+
+msgid "Confirm"
+msgstr "تأكيد"
+
+msgid "Connection Test"
+msgstr "اختبار الاتصال"
+
+msgid "Connection error: {}"
+msgstr "خطأ في الاتصال: {}"
+
+msgid "Connection failed: {}"
+msgstr "فشل الاتصال: {}"
+
+msgid "Connection successful (OJS API reachable)."
+msgstr "نجح الاتصال (واجهة OJS API متاحة)."
+
+msgid "Connection successful (journal website reachable)."
+msgstr "نجح الاتصال (موقع المجلة متاح)."
+
+msgid "Connection successful. API key is valid ({} submissions accessible)."
+msgstr "نجح الاتصال. مفتاح API صالح (يمكن الوصول إلى {} طلبات تقديم)."
+
+msgid "Connection successful. API key is valid."
+msgstr "نجح الاتصال. مفتاح API صالح."
+
+msgid "Consulted at:"
+msgstr "تاريخ الاستعلام:"
+
+msgid "Copyediting"
+msgstr "التدقيق اللغوي والتحرير"
+
+msgid "DOI:"
+msgstr "DOI:"
+
+msgid "E&xport List..."
+msgstr "ت&صدير قائمة..."
+
+msgid "Edit Journal"
+msgstr "تحرير المجلة"
+
+msgid "Enable a&utomatic monitoring"
+msgstr "تمكين المراقبة ال&تلقائية"
+
+msgid "Error"
+msgstr "خطأ"
+
+msgid "Error loading issues for {}: {}"
+msgstr "خطأ في تحميل الأعداد للمجلة {}: {}"
+
+msgid "Error loading {}: {}"
+msgstr "خطأ في تحميل {}: {}"
+
+msgid "Error:"
+msgstr "خطأ:"
+
+msgid "Error: {}"
+msgstr "خطأ: {}"
+
+msgid "Export"
+msgstr "تصدير"
+
+msgid "Exported {} journals."
+msgstr "تم تصدير {} مجلات."
+
+msgid "External Review"
+msgstr "التحكيم الخارجي"
+
+msgid "File"
+msgstr "ملف"
+
+msgid "Files:"
+msgstr "الملفات:"
+
+msgid "Global Settings"
+msgstr "الإعدادات العامة"
+
+msgid "HTTP error {}: {}"
+msgstr "خطأ HTTP {}: {}"
+
+msgid "Import"
+msgstr "استيراد"
+
+msgid "Imported {} journals."
+msgstr "تم استيراد {} مجلات."
+
+msgid "Include API keys &when exporting"
+msgstr "&تضمين مفاتيح API عند التصدير"
+
+msgid "Institutional"
+msgstr "مؤسسي"
+
+msgid "Invalid URL."
+msgstr "رابط URL غير صالح."
+
+msgid "Invalid URL. Use http:// or https://"
+msgstr "رابط URL غير صالح. استخدم http:// أو https://"
+
+msgid "Invalid issue data received from server."
+msgstr "تم استلام بيانات عدد غير صالحة من الخادم."
+
+msgid "Invalid response format from server."
+msgstr "تنسيق استجابة غير صالح من الخادم."
+
+msgid "Issue #{}"
+msgstr "العدد رقم {}"
+
+msgid "Issue Articles"
+msgstr "مقالات العدد"
+
+msgid "Issue Content"
+msgstr "محتوى العدد"
+
+msgid "Issue Reader"
+msgstr "قارئ الأعداد"
+
+msgid "Journal"
+msgstr "المجلة"
+
+msgid "Journal '{}' added."
+msgstr "تمت إضافة المجلة '{}'."
+
+msgid "Journal '{}' removed."
+msgstr "تمت إزالة المجلة '{}'."
+
+msgid "Journal '{}' updated."
+msgstr "تم تحديث المجلة '{}'."
+
+msgid "Journal name is required."
+msgstr "اسم المجلة مطلوب."
+
+msgid "Keywords:"
+msgstr "الكلمات المفتاحية:"
+
+msgid "Language:"
+msgstr "اللغة:"
+
+msgid "Last Activity:"
+msgstr "آخر نشاط:"
+
+msgid "Latest Articles"
+msgstr "أحدث المقالات"
+
+msgid "Latest Articles from the Journal"
+msgstr "أحدث المقالات في المجلة"
+
+msgid "License:"
+msgstr "الترخيص:"
+
+msgid "Loading {}..."
+msgstr "جارٍ تحميل {}..."
+
+msgid "Mode:"
+msgstr "الوضع:"
+
+msgid "My Submissions"
+msgstr "مخطوطاتي المقدمة"
+
+msgid "Name"
+msgstr "الاسم"
+
+msgid "No articles found."
+msgstr "لم يتم العثور على مقالات."
+
+msgid "No journals configured."
+msgstr "لا توجد مجلات مهيّأة."
+
+msgid "No journals to search."
+msgstr "لا توجد مجلات للبحث فيها."
+
+msgid "No matches found."
+msgstr "لم يتم العثور على نتائج مطابقة."
+
+msgid "No matches in this journal."
+msgstr "لا توجد نتائج مطابقة في هذه المجلة."
+
+msgid "No new journals were imported."
+msgstr "لم يتم استيراد أي مجلات جديدة."
+
+msgid "No {}"
+msgstr "لا يوجد {}"
+
+msgid "Notice:"
+msgstr "ملاحظة:"
+
+msgid "OJS Journal"
+msgstr "مجلة OJS"
+
+msgid "OJS Monitor"
+msgstr "OJS Monitor"
+
+msgid "OJS Monitor - Manager"
+msgstr "OJS Monitor — المدير"
+
+msgid "OJS Monitor - Reader"
+msgstr "OJS Monitor — القارئ"
+
+msgid "OJS Monitor: Read journals or Search"
+msgstr "OJS Monitor: قراءة المجلات أو البحث"
+
+msgid "OJS Search Engine"
+msgstr "محرك بحث OJS"
+
+msgid "Only monitored journals"
+msgstr "المجلات المراقَبة فقط"
+
+msgid "Pages:"
+msgstr "الصفحات:"
+
+msgid "Paused"
+msgstr "متوقف مؤقتاً"
+
+msgid "Private Dashboard"
+msgstr "اللوحة الخاصة"
+
+msgid "Processing"
+msgstr "قيد المعالجة"
+
+msgid "Production"
+msgstr "الإنتاج والنشر"
+
+msgid "Published"
+msgstr "منشور"
+
+msgid "Published URL:"
+msgstr "رابط النشر:"
+
+msgid "Published on:"
+msgstr "تاريخ النشر:"
+
+msgid "RSS Feed not found."
+msgstr "لم يتم العثور على خلاصة RSS."
+
+msgid "Re&gistered Journals:"
+msgstr "المجلات الم&سجلة:"
+
+msgid "Read Full Abstract"
+msgstr "قراءة الملخص الكامل"
+
+msgid "S&ummary"
+msgstr "المو&جز"
+
+msgid "Search &Scope"
+msgstr "&نطاق البحث"
+
+msgid "Search Results"
+msgstr "نتائج البحث"
+
+msgid "Search complete: {} matches found in {} journals ({} errors)."
+msgstr "اكتمل البحث: تم العثور على {} نتيجة مطابقة في {} مجلات ({} أخطاء)."
+
+msgid "Search complete: {} matches found in {} journals."
+msgstr "اكتمل البحث: تم العثور على {} نتيجة مطابقة في {} مجلات."
+
+msgid "Search in fields"
+msgstr "البحث في الحقول"
+
+msgid "Search: {} — OJS Dashboard"
+msgstr "بحث: {} — لوحة تحكم OJS"
+
+msgid "Searched fields:"
+msgstr "الحقول التي تم البحث فيها:"
+
+msgid "Searching '{}' across {} journals..."
+msgstr "جارٍ البحث عن '{}' في {} مجلات..."
+
+msgid "Select Issue to Read"
+msgstr "اختر العدد للقراءة"
+
+msgid "Select a &journal:"
+msgstr "اختر &مجلة:"
+
+msgid "Status"
+msgstr "الحالة"
+
+msgid "Status:"
+msgstr "الحالة:"
+
+msgid "Subjects:"
+msgstr "الموضوعات:"
+
+msgid "Submission (In Review)"
+msgstr "طلب تقديم (قيد المراجعة)"
+
+msgid "Submitted on:"
+msgstr "تاريخ التقديم:"
+
+msgid "Summary"
+msgstr "الموجز"
+
+msgid "Summary:"
+msgstr "الموجز:"
+
+msgid "Tit&le"
+msgstr "ا&لعنوان"
+
+msgid "Term:"
+msgstr "المصطلح:"
+
+msgid "Testing connection to {}..."
+msgstr "جارٍ اختبار الاتصال بـ {}..."
+
+msgid "Testing connection..."
+msgstr "جارٍ اختبار الاتصال..."
+
+msgid "Title"
+msgstr "العنوان"
+
+msgid "URL"
+msgstr "URL"
+
+msgid "URL is required."
+msgstr "رابط URL مطلوب."
+
+msgid "URL:"
+msgstr "URL:"
+
+msgid "Unexpected HTTP status {}."
+msgstr "حالة HTTP غير متوقعة {}."
+
+msgid "Unknown Journal"
+msgstr "مجلة غير معروفة"
+
+msgid "Untitled"
+msgstr "بدون عنوان"
+
+msgid "Vol {}"
+msgstr "المجلد {}"
+
+msgid "Year filter:"
+msgstr "تصفية حسب السنة:"
+
+msgid "network error: {}"
+msgstr "خطأ في الشبكة: {}"
+
+msgid "{} articles"
+msgstr "{} مقالات"
+
+msgid "{} found"
+msgstr "تم العثور على {}"
+
+msgid "{} in {}"
+msgstr "{} في {}"
+
+msgid "{} journals reported errors."
+msgstr "أبلغت {} مجلات عن أخطاء."
+
+msgid "{} matches found across {} journals."
+msgstr "تم العثور على {} نتيجة مطابقة في {} مجلات."
+
+msgid "{} submissions: {}"
+msgstr "{} طلبات تقديم: {}"
+
+msgid "{} — OJS Dashboard"
+msgstr "{} — لوحة تحكم OJS"
+
+msgid "Connection test failed: {}"
+msgstr "فشل اختبار الاتصال: {}"
+
+msgid "No submissions found."
+msgstr "لم يتم العثور على مخطوطات مقدمة."

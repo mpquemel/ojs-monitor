@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="NVDA içinde OJS bilimsel dergileri için erişilebilir okuma, özel gönderi panosu ve genel arama">
+<title>OJS Monitor Reader — Kullanım Kılavuzu</title>
+<style>
+:root { --bg:#ffffff; --fg:#000000; --accent:#0a3570; --link:#0a3570; --focus:#b30000; --card:#f2f2f2; --border:#000000; }
+* { box-sizing: border-box; }
+html { font-size: 106%; }
+body { margin:0; background:var(--bg); color:var(--fg); font-family: Segoe UI, Tahoma, Verdana, Arial, sans-serif; line-height:1.75; }
+.skip-link { position:absolute; left:-9999px; top:auto; }
+.skip-link:focus { left:0; top:0; background:#000; color:#fff; padding:0.6rem 1rem; z-index:100; }
+header { background:#000; color:#fff; padding:1.5rem 1rem; text-align:center; }
+header h1 { margin:0; font-size:2rem; }
+header p { margin:0.25rem 0 0; }
+nav { background:var(--card); border-bottom:2px solid var(--border); padding:0.75rem 1rem; }
+nav ul { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:0.75rem; justify-content:center; }
+main { max-width:52rem; margin:0 auto; padding:1.5rem 1rem 3rem; }
+h2 { font-size:1.8rem; border-bottom:3px solid #000; padding-bottom:0.3rem; margin-top:2rem; }
+h3 { font-size:1.4rem; margin-top:2rem; }
+h4 { font-size:1.15rem; margin-top:1.5rem; }
+a { color:var(--link); text-decoration:underline; }
+a:focus, button:focus { outline:3px solid var(--focus); outline-offset:2px; }
+:focus { outline:3px solid var(--focus); outline-offset:2px; }
+table { border-collapse:collapse; width:100%; margin:1rem 0; }
+th, td { border:1px solid #000; padding:0.5rem 0.7rem; text-align:left; vertical-align:top; }
+th { background:#000; color:#fff; }
+tr:nth-child(even) td { background:#f2f2f2; }
+code, kbd, pre { font-family:Consolas, "Courier New", monospace; }
+pre { background:var(--card); border:1px solid var(--border); padding:0.9rem; overflow-x:auto; }
+ul, ol { padding-left:1.5rem; }
+li { margin:0.35rem 0; }
+footer { border-top:2px solid #000; padding:1rem; text-align:center; }
+@media (prefers-reduced-motion: reduce) { * { transition:none !important; animation:none !important; } }
+@media (forced-colors: active) { body { background:Canvas; color:CanvasText; } a { color:LinkText; } }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Ana içeriğe atla</a>
+<header>
+<h1>OJS Monitor Reader</h1>
+<p>NVDA içinde OJS bilimsel dergileri için erişilebilir okuma, özel gönderi panosu ve genel arama</p>
+</header>
+<nav aria-label="Kılavuz bölümleri">
+<ul>
+<li><a href="#top">Genel Bakış</a></li>
+<li><a href="#requirements">Gereksinimler</a></li>
+<li><a href="#installation">Kurulum</a></li>
+<li><a href="#commands">Komutlar</a></li>
+<li><a href="#configuration">Yapılandırma</a></li>
+<li><a href="#api-key">API Anahtarı</a></li>
+<li><a href="#dashboard">OJS Panosu</a></li>
+<li><a href="#global-search">Genel Arama</a></li>
+<li><a href="#import-export">İçe ve Dışa Aktarma</a></li>
+<li><a href="#privacy">Gizlilik</a></li>
+<li><a href="#troubleshooting">Sorun Giderme</a></li>
+</ul>
+</nav>
+<main id="main">
+<h2 id="top">OJS Monitor Reader — Kullanım Kılavuzu</h2>
+<p><strong>Sürüm 1.0.0</strong> · Yazar: <strong>Melhym Quemel</strong> — <a href="mailto:mpquemel@gmail.com">mpquemel@gmail.com</a> · <a href="https://github.com/mpquemel/ojs-monitor">Proje sayfası</a></p>
+
+<h3 id="description">1. Açıklama</h3>
+<p><strong>OJS Monitor Reader</strong> (<code>ojs_monitor</code>), <strong>Open Journal Systems (OJS)</strong> platformu üzerine kurulu bilimsel dergilerin klavye odaklı ve erişilebilir biçimde okunmasını, izlenmesini ve aranmasını sağlayan bir NVDA eklentisidir.</p>
+<p>Tek bir kısayolla şunları yapabilirsiniz:</p>
+<ul>
+<li>Yapılandırılmış herhangi bir dergi için ekran okuyucu dostu, yapılandırılmış bir <strong>OJS Panosu</strong> açabilirsiniz.</li>
+<li><strong>Özel makale gönderilerinizi</strong> (OJS 3.x API anahtarı aracılığıyla) editoryal iş akışı aşamasına göre gruplanmış biçimde; editoryal durum, tarihler, DOI, sayfalar, anahtar sözcükler, konular, lisans, PDF/dizgi bağlantıları ve genişletilebilir özetlerle birlikte takip edebilirsiniz.</li>
+<li><strong>Yayımlanmış dergi sayılarına</strong> göz atabilir ve OJS REST API veya RSS/Atom akışlarından son makaleleri okuyabilirsiniz.</li>
+<li>İsteğe bağlı yıl ve alan filtreleriyle izlenen veya kayıtlı tüm dergiler genelinde <strong>paralel genel arama</strong> çalıştırabilirsiniz.</li>
+<li>Dergi URL&#x27;lerini ve API anahtarlarını doğrudan NVDA Ayarları&#x27;ndan doğrulayabilir, dergi listenizi varsayılan olarak API anahtarlarını sızdırmadan JSON biçiminde içe veya dışa aktarabilirsiniz.</li>
+</ul>
+
+<h3 id="requirements">2. Gereksinimler</h3>
+<ul>
+<li><strong>NVDA 2026.1 veya üzeri</strong> (Python 3.13, 64-bit).</li>
+<li><strong>Windows 10 veya üzeri</strong>.</li>
+<li>Yapılandırılmış OJS dergilerine erişmek için <strong>etkin İnternet bağlantısı</strong>.</li>
+<li><strong>OJS 3.x API anahtarı</strong> (isteğe bağlı — yalnızca özel gönderileri görüntülemek için gereklidir).</li>
+</ul>
+
+<h3 id="installation">3. Kurulum</h3>
+<ol>
+<li><code>ojs_monitor-1.0.0.nvda-addon</code> paketini indirin.</li>
+<li>Dosyayı doğrudan açın veya <strong>NVDA menüsü → Araçlar → Eklenti Mağazası → Harici kaynaktan kur</strong> yolunu izleyerek indirilen dosyayı seçin.</li>
+<li>Kurulum istemini onaylayın ve istendiğinde NVDA&#x27;yı yeniden başlatın.</li>
+</ol>
+
+<h3 id="commands">4. Komutlar ve Klavye Kısayolları</h3>
+<table>
+<thead>
+<tr><th scope="col">Kısayol</th><th scope="col">Kategori</th><th scope="col">Eylem</th></tr>
+</thead>
+<tbody>
+<tr><td><kbd>NVDA+Shift+O</kbd></td><td>OJS Monitor</td><td>OJS Monitor dergi seçici ve genel arama iletişim kutusunu açar.</td></tr>
+</tbody>
+</table>
+<p>Bu hareketi dilediğiniz zaman <strong>NVDA menüsü → Tercihler → Girdi Hareketleri → OJS Monitor</strong> yolundan özelleştirebilirsiniz.</p>
+
+<h3 id="configuration">5. Adım Adım Yapılandırma</h3>
+<ol>
+<li><kbd>NVDA+N</kbd>, ardından <kbd>T</kbd>, ardından <kbd>A</kbd> tuşlarına basarak (veya <kbd>NVDA+Control+G</kbd> ile) NVDA Ayarları&#x27;nı açın.</li>
+<li>Kategori listesinde <strong>OJS Monitor - Yönetici</strong> öğesini seçin.</li>
+<li><strong>Genel Ayarlar</strong> altında otomatik izleme tercihlerini ve denetim aralığını (dakika cinsinden, 1 ile 1440 arası) yapılandırın.</li>
+<li><strong>Kayıtlı Dergiler</strong> altında ilk derginizi kaydetmek için <strong>Ekle</strong> düğmesine tıklayın (veya <kbd>Alt+E</kbd> tuşlarına basın).</li>
+<li>İletişim kutusundaki alanları doldurun:
+<ul>
+<li><strong>Dergi Adı</strong>: Dergi için anlaşılır bir ad, örneğin: <code>Brazilian Journal of Information Science</code>.</li>
+<li><strong>URL</strong>: OJS dergisinin <code>http://</code> veya <code>https://</code> ile başlayan temel adresi, örneğin: <code>https://revistas.example.edu/index.php/bjis</code>.</li>
+<li><strong>API Anahtarı (İsteğe Bağlı)</strong>: Kendi gönderilerinizi izlemek istiyorsanız kişisel OJS API anahtarınızı yapıştırın. Yalnızca herkese açık okuma için boş bırakın.</li>
+<li><strong>Güncellemeleri izle</strong>: &ldquo;Yalnızca izlenen dergiler&rdquo; aramasına bu derginin dahil edilmesi için işaretli bırakın.</li>
+</ul>
+</li>
+<li>Derginin erişilebilir olduğunu ve API anahtarının kabul edildiğini anında doğrulamak için <strong>Bağlantıyı Sına / API Anahtarını Doğrula</strong> düğmesine tıklayın.</li>
+<li>Dergiyi eklemek için <strong>Tamam</strong> düğmesine, ardından değişiklikleri kaydetmek için NVDA Ayarları&#x27;nda <strong>Tamam</strong> düğmesine basın.</li>
+</ol>
+<p>Listedeki herhangi bir kayıtlı dergiyi seçip dilediğiniz zaman <strong>Düzenle</strong>, <strong>Kaldır</strong> (dergi adıyla onay ister) veya <strong>Seçileni Sına</strong> seçeneklerini kullanabilirsiniz.</p>
+
+<h3 id="api-key">6. OJS API Anahtarı Nasıl Alınır</h3>
+<p>API anahtarı, herkese açık sayıları ve son makaleleri okumak için <strong>isteğe bağlıdır</strong>; Özel Pano&#x27;daki <strong>Gönderilerim</strong> bölümünü görüntülemek için ise <strong>gereklidir</strong>.</p>
+<p>Bir OJS 3.x dergisinde API anahtarı oluşturmak için:</p>
+<ol>
+<li>Web tarayıcınızda yazar, hakem veya editör hesabınızla dergi web sitesinde oturum açın.</li>
+<li>Kullanıcı profilinizi açın (genellikle sağ üst menüde → <strong>Profili Düzenle</strong>).</li>
+<li><strong>API Anahtarı</strong> sekmesine gidin.</li>
+<li>API erişimini etkinleştirme seçeneğini işaretleyin ve <strong>Yeni API anahtarı oluştur</strong> düğmesine tıklayın (veya mevcut anahtarı kopyalayın).</li>
+<li>Dergi web sitesindeki profilinizi kaydedin.</li>
+<li>Anahtarı <strong>NVDA Ayarları → OJS Monitor - Yönetici</strong> içindeki <strong>API Anahtarı (İsteğe Bağlı)</strong> alanına yapıştırın.</li>
+<li>Sunucunun geçerli bir yanıt döndürdüğünü (HTTP 401 veya 403 hatası olmadığını) doğrulamak için <strong>Bağlantıyı Sına / API Anahtarını Doğrula</strong> düğmesine tıklayın.</li>
+</ol>
+
+<h3 id="dashboard">7. OJS Panosunu Kullanma</h3>
+<p><strong>OJS Monitor - Okuyucu</strong> iletişim kutusunu açmak için <kbd>NVDA+Shift+O</kbd> tuşlarına basın, bir dergi seçin ve <kbd>Enter</kbd> tuşuna basın (veya <strong>Oku / Göz At</strong> düğmesine tıklayın).</p>
+
+<h4>7.1 API Anahtarıyla Dergi Okuma (Özel Pano)</h4>
+<p>Seçilen dergi için bir API anahtarı yapılandırılmışsa OJS Monitor, <code>&lt;Dergi Adı&gt; — OJS Panosu</code> başlıklı erişilebilir bir NVDA tarama kipi HTML penceresinde doğrudan <strong>Özel Pano</strong>&#x27;yu açar.</p>
+<p>Pano katı bir başlık hiyerarşisiyle (<code>h1</code> dergi için, <code>h2</code> her bölüm için, <code>h3</code> her öğe için) düzenlenmiştir ve süsleyici emoji içermez:</p>
+<ul>
+<li><strong>Üst Bilgi</strong>: Dergi adı, tıklanabilir URL, kip göstergesi (<code>Özel Pano</code>), NVDA dilinizde biçimlendirilmiş sorgulama tarih ve saati ile varsa dergi açıklaması.</li>
+<li><strong>Bölüm 1 — Gönderilerim</strong> (ilk olarak gösterilir):
+<ul>
+<li>Aşama özet sayısını gösterir (örneğin: <code>3 gönderi: 1 (Dış Değerlendirme), 2 (Yayına Hazırlık)</code>).</li>
+<li>Gönderileri iş akışı aşamasına göre gruplanmış biçimde listeler. Her kayıt gönderi <code>#id</code> numarasını ve iş akışı bağlantısını, yazarları, iş akışı aşamasını ve durum etiketini, gönderim tarihini, son etkinlik tarihini, genişletilebilir özeti (<strong>Tam Özeti Oku</strong>) ve — OJS 3.x tarafından sağlandığında — yayımlanma tarihini, DOI bilgisini, sayfaları, dili, anahtar sözcükleri, konuları, yayımlanan URL&#x27;yi, lisans bağlantısını ve doğrudan dizgi/PDF bağlantılarını içerir.</li>
+</ul>
+</li>
+<li><strong>Bölüm 2 — Dergideki Son Makaleler</strong> (gönderilerden sonra gösterilir):
+<ul>
+<li>Makale sayısını ve tıklanabilir başlık, yazarlar, yayımlanma tarihi, kısa özet ve genişletilebilir tam özet içeren her son yayını gösterir. (veriler OJS API'sinden geldiğinde genişletilebilir tam özet görünür; RSS/Atom akışları genellikle yalnızca kısa özet sağlar)</li>
+</ul>
+</li>
+</ul>
+
+<h4>7.2 API Anahtarı Olmadan Dergi Okuma (Sayı Tarayıcısı ve Akış Yedeği)</h4>
+<ol>
+<li>Eklenti, OJS REST API aracılığıyla derginin yayımlanmış sayılarını sorgular.</li>
+<li>Sayılar listelenirse <strong>Okunacak Sayıyı Seçin</strong> iletişim kutusu açılır. Bir sayı seçin ve makalelerini panoda yüklemek için <kbd>Enter</kbd> tuşuna basın.</li>
+<li>Dergi, sayı arşivi API&#x27;sini kısıtlıyorsa (ağ hatası olmadan boş liste döndürüyorsa), NVDA <em>&ldquo;Arşiv erişimi kısıtlı. Son makaleler yükleniyor...&rdquo;</em> duyurusunu yapar ve derginin RSS/Atom akışından son makaleleri otomatik olarak yükler.</li>
+<li>Gerçek bir ağ veya sunucu hatası oluşursa (zaman aşımı, DNS hatası, HTTP 500), NVDA arşivlerin kısıtlı olduğunu iddia etmek yerine tam hatayı duyurur.</li>
+</ol>
+
+<h4>7.3 NVDA Tarama Kipi ile Panoda Gezinme</h4>
+<p>Pano penceresinin içinde standart NVDA Tarama Kipi tuşlarını kullanın:</p>
+<ul>
+<li><kbd>H</kbd> / <kbd>Shift+H</kbd>: Başlıklar arasında geçiş yapar.</li>
+<li><kbd>2</kbd>: Ana bölümler arasında atlar (<em>Gönderilerim</em>, <em>Dergideki Son Makaleler</em>).</li>
+<li><kbd>3</kbd>: Bir gönderiden veya makaleden diğerine geçer.</li>
+<li><kbd>K</kbd>: Bağlantılara atlar (makale sayfaları, iş akışı sayfaları, PDF dizgileri, lisanslar).</li>
+<li><strong>Tam Özeti Oku</strong> üzerinde <kbd>Enter</kbd> veya <kbd>Boşluk</kbd>: Özeti genişletir veya daraltır.</li>
+<li><kbd>Escape</kbd>: Pano penceresini kapatır.</li>
+</ul>
+
+<h3 id="global-search">8. Genel Arama ve Filtreler</h3>
+<p>Genel arama, dergi başına tek bir hafif ağ isteği kullanarak birden fazla dergiyi paralel olarak sorgulamanıza olanak tanır.</p>
+<h4>Adım Adım Örnek</h4>
+<ol>
+<li><kbd>NVDA+Shift+O</kbd> tuşlarına basın.</li>
+<li><strong>Genel Arama...</strong> düğmesine tıklayın (veya <kbd>Alt+G</kbd> tuşlarına basın).</li>
+<li><strong>OJS Arama Motoru</strong> penceresinde:
+<ul>
+<li><strong>Aranacak terim</strong>: Bir anahtar sözcük veya ifade yazın, örneğin <code>accessibility</code>.</li>
+<li><strong>Yıl filtresi (isteğe bağlı, örn. 2026)</strong>: Tüm yıllar için boş bırakın veya <code>2026</code> gibi dört basamaklı bir yıl girin.</li>
+<li><strong>Arama Kapsamı</strong>: <strong>Yalnızca izlenen dergiler</strong> veya <strong>Kayıtlı tüm dergiler</strong> seçeneğini belirleyin.</li>
+<li><strong>Alanlarda ara</strong>: <strong>Başlık</strong>, <strong>Yazarlar</strong>, <strong>Kısa Özet</strong> ve <strong>Özet</strong> onay kutularını işaretleyin veya işaretini kaldırın (varsayılan olarak dördü de işaretlidir).</li>
+</ul>
+</li>
+<li><kbd>Enter</kbd> tuşuna basın. NVDA aramanın başladığını duyurur, arama tamamlanana kadar sessiz kalır ve ardından toplam eşleşme sayısını ve varsa dergi hatalarını duyurur.</li>
+<li>Sonuçlar erişilebilir bir HTML penceresinde açılır:
+<ul>
+<li>Üst bilgi aranan terimi, etkin filtreleri, toplam eşleşmeleri ve sorgulama zamanını gösterir.</li>
+<li>Her dergi kendi tam durumunu bildiren bir <code>h2</code> bölümü alır: <code>N sonuç bulundu</code>, <code>0 sonuç bulundu</code> veya <code>ağ hatası: &lt;neden&gt;</code> — başarısız olan dergiler asla sessizce gizlenmez.</li>
+<li>Eşleşen makaleler <code>h3</code> bağlantıları, yazarlar, tarihler, kısa özetler ve genişletilebilir özetlerle birlikte kronolojik sırayla (en yenisi önce) listelenir.</li>
+</ul>
+</li>
+</ol>
+
+<h3 id="import-export">9. Dergi Listelerini İçe ve Dışa Aktarma</h3>
+<p><strong>NVDA Ayarları → OJS Monitor - Yönetici</strong> içinde:</p>
+<ul>
+<li><strong>Listeyi Dışa Aktar...</strong>: Kayıtlı dergilerinizi bir <code>.json</code> dosyasına kaydeder ve kaç derginin dışa aktarıldığını bildirir.
+<ul>
+<li><strong>Güvenlik varsayılanı</strong>: Dergi listenizi güvenle paylaşabilmeniz için API anahtarları dışa aktarılan dosyalardan varsayılan olarak <strong>hariç tutulur</strong>. Yalnızca kişisel özel bir yedek oluştururken <strong>Dışa aktarırken API anahtarlarını dahil et</strong> seçeneğini işaretleyin.</li>
+</ul>
+</li>
+<li><strong>Listeyi İçe Aktar...</strong>: Bir <code>.json</code> dosyasından dergileri yükler, URL&#x27;leri doğrular, yinelenenleri atlar ve kaç yeni derginin içe aktarıldığını bildirir.</li>
+</ul>
+<p>Örnek JSON yapısı:</p>
+<pre><code>[
+    {
+        "name": "Brazilian Journal of Information Science",
+        "url": "https://revistas.example.edu/index.php/bjis",
+        "enabled": true
+    }
+]</code></pre>
+
+<h3 id="privacy">10. Gizlilik ve Ağ Kullanımı</h3>
+<ul>
+<li>Eklenti yalnızca açıkça yapılandırdığınız OJS dergi URL&#x27;lerine bağlanır.</li>
+<li>Bir dergi için API anahtarı yapılandırıldığında, bu anahtar yalnızca ilgili derginin sunucusuna <code>Authorization: Bearer &lt;key&gt;</code> HTTP üst bilgisi aracılığıyla gönderilir.</li>
+<li>Hiçbir telemetri, analiz veya harici üçüncü taraf izlemesi yapılmaz.</li>
+<li>Yerel ayarlar NVDA kullanıcı yapılandırma dizininizde (<code>ojs_monitor_storage.json</code>) saklanır. NVDA güvenli kipinde veya diske yazmaya izin verilmediğinde (<code>shouldWriteToDisk()</code> işlevi <code>False</code> döndürdüğünde), eklenti diske yazmaktan kaçınır.</li>
+</ul>
+
+<h3 id="limitations">11. Sınırlamalar</h3>
+<ul>
+<li><strong>Özel Pano</strong> ve <strong>Sayı Tarayıcısı</strong>, OJS 3.x REST API&#x27;sine (<code>/api/v1/submissions</code> ve <code>/api/v1/issues</code>) dayanır. Daha eski OJS 2.x kurulumları veya REST API&#x27;si devre dışı bırakılmış dergiler, herkese açık makaleler için RSS/Atom akışlarına geri döner.</li>
+<li><strong>Genel Arama</strong>, dergi başına tek bir hafif istek gerçekleştirir (herkese açık dergiler için RSS2 akışı veya API anahtarı ayarlıysa <code>/api/v1/submissions</code>); bu nedenle arama kapsamı her derginin akışı veya API&#x27;si tarafından sunulan öğelere bağlıdır.</li>
+<li><strong>Otomatik arka plan güncelleme bildirimleri</strong>, gelecek bir sürüm için genel ayarlarda ayrılmıştır ve henüz arka planda açılır uyarılar göndermez.</li>
+</ul>
+
+<h3 id="troubleshooting">12. Sorun Giderme</h3>
+<ul>
+<li><strong>Kimlik doğrulama başarısız oldu (HTTP 401)</strong>: API anahtarınız geçersiz veya süresi dolmuş. OJS profilinizde yeni bir API anahtarı oluşturun ve NVDA Ayarları&#x27;nda güncelleyin.</li>
+<li><strong>Erişim reddedildi (HTTP 403)</strong>: OJS hesabınız veya API anahtarınız istenen uç noktaya erişim iznine sahip değil.</li>
+<li><strong>Geçersiz URL. http:// veya https:// kullanın</strong>: Dergi adresinin <code>https://</code> (veya <code>http://</code>) ile başladığından ve geçerli bir alan adı içerdiğinden emin olun.</li>
+<li><strong>RSS akışı bulunamadı</strong>: Bazı dergiler WebFeedGatewayPlugin eklentisini devre dışı bırakır. Yalnızca herkese açık okuma yapmanız gerekiyorsa dergi URL&#x27;sini doğrudan RSS veya Atom akış URL&#x27;sine yönlendirmeyi deneyin ya da bir hesabınız varsa API anahtarı yapılandırın.</li>
+<li><strong>Bağlantı hatası / Zaman aşımı</strong>: İnternet bağlantınızı kontrol edin veya dergi sunucusunun şu anda çevrimiçi olduğunu tarayıcıda doğrulayın.</li>
+</ul>
+
+<h3 id="license">13. Lisans ve Yazar</h3>
+<ul>
+<li><strong>Sürüm</strong>: 1.0.0</li>
+<li><strong>Yazar</strong>: Melhym Quemel (<a href="mailto:mpquemel@gmail.com">mpquemel@gmail.com</a>)</li>
+<li><strong>Depo</strong>: <a href="https://github.com/mpquemel/ojs-monitor">https://github.com/mpquemel/ojs-monitor</a></li>
+<li><strong>Lisans</strong>: GNU General Public License v2.0 (GPL-2.0)</li>
+</ul>
+</main>
+<footer>
+<p>OJS Monitor Reader 1.0.0 — Melhym Quemel · GNU General Public License v2.0</p>
+</footer>
+</body>
+</html>

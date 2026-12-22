@@ -1,0 +1,493 @@
+# OJS Monitor Reader NVDA Add-on Russian Translation
+# Copyright (C) 2026 Melhym Quemel
+# This file is distributed under the same license as the ojs_monitor package.
+msgid ""
+msgstr ""
+"Project-Id-Version: ojs_monitor 1.0.0\n"
+"Report-Msgid-Bugs-To: mpquemel@gmail.com\n"
+"POT-Creation-Date: 2026-12-22 16:00-0300\n"
+"PO-Revision-Date: 2026-12-22 19:30+0000\n"
+"Last-Translator: OJS Monitor Translation Team\n"
+"Language-Team: Russian <ru@li.org>\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+
+msgid "&API Key (Optional):"
+msgstr "Ключ &API (необязательно):"
+
+msgid "&Add"
+msgstr "&Добавить"
+
+msgid "&Authors"
+msgstr "&Авторы"
+
+msgid "&Available Issues:"
+msgstr "&Доступные выпуски:"
+
+msgid "&Edit"
+msgstr "&Изменить"
+
+msgid "&Import List..."
+msgstr "&Импортировать список..."
+
+msgid "&Journal Name:"
+msgstr "&Название журнала:"
+
+msgid "&Monitor updates"
+msgstr "&Отслеживать обновления"
+
+msgid "&Read / Browse"
+msgstr "&Читать / Обзор"
+
+msgid "&Remove"
+msgstr "&Удалить"
+
+msgid "&Search Global..."
+msgstr "&Глобальный поиск..."
+
+msgid "&Term to find:"
+msgstr "&Поисковый запрос:"
+
+msgid "&Test Connection / Validate API Key"
+msgstr "&Проверить подключение / ключ API"
+
+msgid "&Test Selected"
+msgstr "&Проверить выбранный"
+
+msgid "&URL:"
+msgstr "&URL:"
+
+msgid "&Year filter (optional, e.g. 2026):"
+msgstr "Фильтр по &году (необязательно, напр. 2026):"
+
+msgid "({})"
+msgstr "({})"
+
+msgid "0 found"
+msgstr "Найдено: 0"
+
+msgid "1 article"
+msgstr "1 статья"
+
+msgid "1 found"
+msgstr "Найдено: 1"
+
+msgid "1 submission: {}"
+msgstr "1 рукопись: {}"
+
+msgid "A&bstract"
+msgstr "А&ннотация"
+
+msgid "Abstract"
+msgstr "Аннотация"
+
+msgid "Access denied (HTTP 403). Your API key lacks permission."
+msgstr "Доступ запрещён (HTTP 403). У вашего ключа API недостаточно прав."
+
+msgid "Active"
+msgstr "Активно"
+
+msgid "Add New Journal"
+msgstr "Добавить новый журнал"
+
+msgid "All registered journals"
+msgstr "Все зарегистрированные журналы"
+
+msgid "An unknown error occurred."
+msgstr "Произошла неизвестная ошибка."
+
+msgid "Archives restricted. Loading latest articles..."
+msgstr "Доступ к архиву ограничен. Загрузка последних статей..."
+
+msgid "Are you sure you want to remove the journal '{}'?"
+msgstr "Вы уверены, что хотите удалить журнал '{}'?"
+
+msgid "Authentication failed (HTTP 401). Check your API key."
+msgstr "Ошибка аутентификации (HTTP 401). Проверьте ваш ключ API."
+
+msgid "Author (Me)"
+msgstr "Автор (я)"
+
+msgid "Author not specified"
+msgstr "Автор не указан"
+
+msgid "Authors"
+msgstr "Авторы"
+
+msgid "Authors:"
+msgstr "Авторы:"
+
+msgid "Cancel"
+msgstr "Отмена"
+
+msgid "Cannot write to disk in this mode."
+msgstr "В этом режиме запись на диск невозможна."
+
+msgid "Check i&nterval (minutes):"
+msgstr "И&нтервал проверки (в минутах):"
+
+msgid "Checking archives for {}..."
+msgstr "Проверка архивов для {}..."
+
+msgid "Confirm"
+msgstr "Подтверждение"
+
+msgid "Connection Test"
+msgstr "Проверка подключения"
+
+msgid "Connection error: {}"
+msgstr "Ошибка подключения: {}"
+
+msgid "Connection failed: {}"
+msgstr "Сбой подключения: {}"
+
+msgid "Connection successful (OJS API reachable)."
+msgstr "Подключение успешно (OJS API доступен)."
+
+msgid "Connection successful (journal website reachable)."
+msgstr "Подключение успешно (сайт журнала доступен)."
+
+msgid "Connection successful. API key is valid ({} submissions accessible)."
+msgstr "Подключение успешно. Ключ API действителен (доступно рукописей: {})."
+
+msgid "Connection successful. API key is valid."
+msgstr "Подключение успешно. Ключ API действителен."
+
+msgid "Consulted at:"
+msgstr "Время запроса:"
+
+msgid "Copyediting"
+msgstr "Литературное редактирование"
+
+msgid "DOI:"
+msgstr "DOI:"
+
+msgid "E&xport List..."
+msgstr "&Экспортировать список..."
+
+msgid "Edit Journal"
+msgstr "Изменить журнал"
+
+msgid "Enable a&utomatic monitoring"
+msgstr "Включить &автоматическое отслеживание"
+
+msgid "Error"
+msgstr "Ошибка"
+
+msgid "Error loading issues for {}: {}"
+msgstr "Ошибка загрузки выпусков для {}: {}"
+
+msgid "Error loading {}: {}"
+msgstr "Ошибка загрузки {}: {}"
+
+msgid "Error:"
+msgstr "Ошибка:"
+
+msgid "Error: {}"
+msgstr "Ошибка: {}"
+
+msgid "Export"
+msgstr "Экспорт"
+
+msgid "Exported {} journals."
+msgstr "Экспортировано журналов: {}."
+
+msgid "External Review"
+msgstr "Внешнее рецензирование"
+
+msgid "File"
+msgstr "Файл"
+
+msgid "Files:"
+msgstr "Файлы:"
+
+msgid "Global Settings"
+msgstr "Общие настройки"
+
+msgid "HTTP error {}: {}"
+msgstr "Ошибка HTTP {}: {}"
+
+msgid "Import"
+msgstr "Импорт"
+
+msgid "Imported {} journals."
+msgstr "Импортировано журналов: {}."
+
+msgid "Include API keys &when exporting"
+msgstr "Включать ключи API при э&кспорте"
+
+msgid "Institutional"
+msgstr "Институциональный"
+
+msgid "Invalid URL."
+msgstr "Недопустимый URL."
+
+msgid "Invalid URL. Use http:// or https://"
+msgstr "Недопустимый URL. Используйте http:// или https://"
+
+msgid "Invalid issue data received from server."
+msgstr "От сервера получены некорректные данные выпуска."
+
+msgid "Invalid response format from server."
+msgstr "Некорректный формат ответа от сервера."
+
+msgid "Issue #{}"
+msgstr "Выпуск №{}"
+
+msgid "Issue Articles"
+msgstr "Статьи выпуска"
+
+msgid "Issue Content"
+msgstr "Содержание выпуска"
+
+msgid "Issue Reader"
+msgstr "Чтение выпуска"
+
+msgid "Journal"
+msgstr "Журнал"
+
+msgid "Journal '{}' added."
+msgstr "Журнал '{}' добавлен."
+
+msgid "Journal '{}' removed."
+msgstr "Журнал '{}' удалён."
+
+msgid "Journal '{}' updated."
+msgstr "Журнал '{}' обновлён."
+
+msgid "Journal name is required."
+msgstr "Необходимо указать название журнала."
+
+msgid "Keywords:"
+msgstr "Ключевые слова:"
+
+msgid "Language:"
+msgstr "Язык:"
+
+msgid "Last Activity:"
+msgstr "Последняя активность:"
+
+msgid "Latest Articles"
+msgstr "Последние статьи"
+
+msgid "Latest Articles from the Journal"
+msgstr "Последние статьи журнала"
+
+msgid "License:"
+msgstr "Лицензия:"
+
+msgid "Loading {}..."
+msgstr "Загрузка {}..."
+
+msgid "Mode:"
+msgstr "Режим:"
+
+msgid "My Submissions"
+msgstr "Мои рукописи"
+
+msgid "Name"
+msgstr "Название"
+
+msgid "No articles found."
+msgstr "Статьи не найдены."
+
+msgid "No journals configured."
+msgstr "Журналы не настроены."
+
+msgid "No journals to search."
+msgstr "Нет журналов для поиска."
+
+msgid "No matches found."
+msgstr "Совпадений не найдено."
+
+msgid "No matches in this journal."
+msgstr "В этом журнале совпадений нет."
+
+msgid "No new journals were imported."
+msgstr "Новые журналы не были импортированы."
+
+msgid "No {}"
+msgstr "Нет: {}"
+
+msgid "Notice:"
+msgstr "Примечание:"
+
+msgid "OJS Journal"
+msgstr "Журнал OJS"
+
+msgid "OJS Monitor"
+msgstr "OJS Monitor"
+
+msgid "OJS Monitor - Manager"
+msgstr "OJS Monitor — Менеджер"
+
+msgid "OJS Monitor - Reader"
+msgstr "OJS Monitor — Чтение"
+
+msgid "OJS Monitor: Read journals or Search"
+msgstr "OJS Monitor: Чтение журналов или поиск"
+
+msgid "OJS Search Engine"
+msgstr "Поисковая система OJS"
+
+msgid "Only monitored journals"
+msgstr "Только отслеживаемые журналы"
+
+msgid "Pages:"
+msgstr "Страницы:"
+
+msgid "Paused"
+msgstr "Приостановлено"
+
+msgid "Private Dashboard"
+msgstr "Личная панель"
+
+msgid "Processing"
+msgstr "Обработка"
+
+msgid "Production"
+msgstr "Публикация"
+
+msgid "Published"
+msgstr "Опубликовано"
+
+msgid "Published URL:"
+msgstr "URL публикации:"
+
+msgid "Published on:"
+msgstr "Дата публикации:"
+
+msgid "RSS Feed not found."
+msgstr "RSS-лента не найдена."
+
+msgid "Re&gistered Journals:"
+msgstr "&Зарегистрированные журналы:"
+
+msgid "Read Full Abstract"
+msgstr "Читать полную аннотацию"
+
+msgid "S&ummary"
+msgstr "&Краткое описание"
+
+msgid "Search &Scope"
+msgstr "&Область поиска"
+
+msgid "Search Results"
+msgstr "Результаты поиска"
+
+msgid "Search complete: {} matches found in {} journals ({} errors)."
+msgstr "Поиск завершён: найдено совпадений — {} в {} журналах (ошибок: {})."
+
+msgid "Search complete: {} matches found in {} journals."
+msgstr "Поиск завершён: найдено совпадений — {} в {} журналах."
+
+msgid "Search in fields"
+msgstr "Искать в полях"
+
+msgid "Search: {} — OJS Dashboard"
+msgstr "Поиск: {} — Панель OJS"
+
+msgid "Searched fields:"
+msgstr "Поля поиска:"
+
+msgid "Searching '{}' across {} journals..."
+msgstr "Поиск '{}' в {} журналах..."
+
+msgid "Select Issue to Read"
+msgstr "Выберите выпуск для чтения"
+
+msgid "Select a &journal:"
+msgstr "Выберите &журнал:"
+
+msgid "Status"
+msgstr "Статус"
+
+msgid "Status:"
+msgstr "Статус:"
+
+msgid "Subjects:"
+msgstr "Темы:"
+
+msgid "Submission (In Review)"
+msgstr "Рукопись (на рассмотрении)"
+
+msgid "Submitted on:"
+msgstr "Дата подачи:"
+
+msgid "Summary"
+msgstr "Краткое описание"
+
+msgid "Summary:"
+msgstr "Краткое описание:"
+
+msgid "Tit&le"
+msgstr "Заго&ловок"
+
+msgid "Term:"
+msgstr "Запрос:"
+
+msgid "Testing connection to {}..."
+msgstr "Проверка подключения к {}..."
+
+msgid "Testing connection..."
+msgstr "Проверка подключения..."
+
+msgid "Title"
+msgstr "Заголовок"
+
+msgid "URL"
+msgstr "URL"
+
+msgid "URL is required."
+msgstr "Необходимо указать URL."
+
+msgid "URL:"
+msgstr "URL:"
+
+msgid "Unexpected HTTP status {}."
+msgstr "Неожиданный код состояния HTTP {}."
+
+msgid "Unknown Journal"
+msgstr "Неизвестный журнал"
+
+msgid "Untitled"
+msgstr "Без названия"
+
+msgid "Vol {}"
+msgstr "Том {}"
+
+msgid "Year filter:"
+msgstr "Фильтр по году:"
+
+msgid "network error: {}"
+msgstr "ошибка сети: {}"
+
+msgid "{} articles"
+msgstr "Статей: {}"
+
+msgid "{} found"
+msgstr "Найдено: {}"
+
+msgid "{} in {}"
+msgstr "{} — {}"
+
+msgid "{} journals reported errors."
+msgstr "Журналов с ошибками: {}."
+
+msgid "{} matches found across {} journals."
+msgstr "Найдено совпадений: {} в {} журналах."
+
+msgid "{} submissions: {}"
+msgstr "Рукописи ({}): {}"
+
+msgid "{} — OJS Dashboard"
+msgstr "{} — Панель OJS"
+
+msgid "Connection test failed: {}"
+msgstr "Проверка подключения не удалась: {}"
+
+msgid "No submissions found."
+msgstr "Рукописи не найдены."

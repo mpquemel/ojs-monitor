@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tillgänglig läsning, privat bidragsöversikt och global sökning för vetenskapliga OJS-tidskrifter i NVDA">
+<title>OJS Monitor Reader — Användarhandbok</title>
+<style>
+:root { --bg:#ffffff; --fg:#000000; --accent:#0a3570; --link:#0a3570; --focus:#b30000; --card:#f2f2f2; --border:#000000; }
+* { box-sizing: border-box; }
+html { font-size: 106%; }
+body { margin:0; background:var(--bg); color:var(--fg); font-family: Segoe UI, Tahoma, Verdana, Arial, sans-serif; line-height:1.75; }
+.skip-link { position:absolute; left:-9999px; top:auto; }
+.skip-link:focus { left:0; top:0; background:#000; color:#fff; padding:0.6rem 1rem; z-index:100; }
+header { background:#000; color:#fff; padding:1.5rem 1rem; text-align:center; }
+header h1 { margin:0; font-size:2rem; }
+header p { margin:0.25rem 0 0; }
+nav { background:var(--card); border-bottom:2px solid var(--border); padding:0.75rem 1rem; }
+nav ul { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:0.75rem; justify-content:center; }
+main { max-width:52rem; margin:0 auto; padding:1.5rem 1rem 3rem; }
+h2 { font-size:1.8rem; border-bottom:3px solid #000; padding-bottom:0.3rem; margin-top:2rem; }
+h3 { font-size:1.4rem; margin-top:2rem; }
+h4 { font-size:1.15rem; margin-top:1.5rem; }
+a { color:var(--link); text-decoration:underline; }
+a:focus, button:focus { outline:3px solid var(--focus); outline-offset:2px; }
+:focus { outline:3px solid var(--focus); outline-offset:2px; }
+table { border-collapse:collapse; width:100%; margin:1rem 0; }
+th, td { border:1px solid #000; padding:0.5rem 0.7rem; text-align:left; vertical-align:top; }
+th { background:#000; color:#fff; }
+tr:nth-child(even) td { background:#f2f2f2; }
+code, kbd, pre { font-family:Consolas, "Courier New", monospace; }
+pre { background:var(--card); border:1px solid var(--border); padding:0.9rem; overflow-x:auto; }
+ul, ol { padding-left:1.5rem; }
+li { margin:0.35rem 0; }
+footer { border-top:2px solid #000; padding:1rem; text-align:center; }
+@media (prefers-reduced-motion: reduce) { * { transition:none !important; animation:none !important; } }
+@media (forced-colors: active) { body { background:Canvas; color:CanvasText; } a { color:LinkText; } }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Hoppa till huvudinnehållet</a>
+<header>
+<h1>OJS Monitor Reader</h1>
+<p>Tillgänglig läsning, privat bidragsöversikt och global sökning för vetenskapliga OJS-tidskrifter i NVDA</p>
+</header>
+<nav aria-label="Handbokens avsnitt">
+<ul>
+<li><a href="#top">Översikt</a></li>
+<li><a href="#requirements">Krav</a></li>
+<li><a href="#installation">Installation</a></li>
+<li><a href="#commands">Kommandon</a></li>
+<li><a href="#configuration">Konfiguration</a></li>
+<li><a href="#api-key">API-nyckel</a></li>
+<li><a href="#dashboard">OJS-översikt</a></li>
+<li><a href="#global-search">Global sökning</a></li>
+<li><a href="#import-export">Import &amp; export</a></li>
+<li><a href="#privacy">Integritet</a></li>
+<li><a href="#troubleshooting">Felsökning</a></li>
+</ul>
+</nav>
+<main id="main">
+<h2 id="top">OJS Monitor Reader — Användarhandbok</h2>
+<p><strong>Version 1.0.0</strong> · Författare: <strong>Melhym Quemel</strong> — <a href="mailto:mpquemel@gmail.com">mpquemel@gmail.com</a> · <a href="https://github.com/mpquemel/ojs-monitor">Projektsida</a></p>
+
+<h3 id="description">1. Beskrivning</h3>
+<p><strong>OJS Monitor Reader</strong> (<code>ojs_monitor</code>) är ett NVDA-tillägg som möjliggör tillgänglig, tangentbordsanpassad läsning, övervakning och sökning i vetenskapliga tidskrifter byggda på plattformen <strong>Open Journal Systems (OJS)</strong>.</p>
+<p>Med ett enda kortkommando kan du:</p>
+<ul>
+<li>Öppna en strukturerad och skärmläsarvänlig <strong>OJS-översikt</strong> för valfri konfigurerad tidskrift.</li>
+<li>Följa dina <strong>privata manuskriptbidrag</strong> (via en OJS 3.x API-nyckel), grupperade efter redaktionellt arbetsflödessteg, komplett med redaktionell status, datum, DOI, sidor, nyckelord, ämnen, licens, PDF-/publiceringslänkar och expanderbara abstract.</li>
+<li>Bläddra i <strong>publicerade tidskriftsnummer</strong> och läsa senaste artiklarna från OJS REST-API:er eller RSS-/Atom-flöden.</li>
+<li>Köra en <strong>parallell global sökning</strong> över övervakade eller alla registrerade tidskrifter, med valfria års- och fältfilter.</li>
+<li>Validera tidskrifts-URL:er och API-nycklar direkt i NVDA:s inställningar samt importera eller exportera din tidskriftslista i JSON-format utan att läcka API-nycklar som standard.</li>
+</ul>
+
+<h3 id="requirements">2. Krav</h3>
+<ul>
+<li><strong>NVDA 2026.1 eller senare</strong> (Python 3.13, 64-bit).</li>
+<li><strong>Windows 10 eller senare</strong>.</li>
+<li><strong>Aktiv internetanslutning</strong> för att nå de konfigurerade OJS-tidskrifterna.</li>
+<li>En <strong>OJS 3.x API-nyckel</strong> (valfritt — krävs endast för att visa privata bidrag).</li>
+</ul>
+
+<h3 id="installation">3. Installation</h3>
+<ol>
+<li>Ladda ned paketet <code>ojs_monitor-1.0.0.nvda-addon</code>.</li>
+<li>Öppna filen direkt, eller gå till <strong>NVDA-menyn → Verktyg → Tilläggsbutik → Installera från extern källa</strong> och välj den nedladdade filen.</li>
+<li>Bekräfta installationsfrågan och starta om NVDA när du blir ombedd.</li>
+</ol>
+
+<h3 id="commands">4. Kommandon och kortkommandon</h3>
+<table>
+<thead>
+<tr><th scope="col">Kortkommando</th><th scope="col">Kategori</th><th scope="col">Åtgärd</th></tr>
+</thead>
+<tbody>
+<tr><td><kbd>NVDA+Shift+O</kbd></td><td>OJS Monitor</td><td>Öppnar OJS Monitors dialogruta för val av tidskrift och global sökning.</td></tr>
+</tbody>
+</table>
+<p>Du kan när som helst anpassa denna indatagest i <strong>NVDA-menyn → Inställningar → Indatagester → OJS Monitor</strong>.</p>
+
+<h3 id="configuration">5. Steg-för-steg-konfiguration</h3>
+<ol>
+<li>Öppna NVDA:s inställningar genom att trycka <kbd>NVDA+N</kbd>, sedan <kbd>I</kbd>, sedan <kbd>I</kbd> (eller <kbd>NVDA+Control+G</kbd>).</li>
+<li>Välj <strong>OJS Monitor - Hanterare</strong> i kategorilistan.</li>
+<li>Under <strong>Globala inställningar</strong> konfigurerar du inställningar för automatisk övervakning och kontrollintervall (i minuter, från 1 till 1440).</li>
+<li>Under <strong>Registrerade tidskrifter</strong> klickar du på <strong>Lägg till</strong> (eller trycker <kbd>Alt+L</kbd>) för att registrera din första tidskrift.</li>
+<li>Fyll i fälten i dialogrutan:
+<ul>
+<li><strong>Tidskriftens namn</strong>: Ett lättigenkännligt namn för tidskriften, till exempel: <code>Brazilian Journal of Information Science</code>.</li>
+<li><strong>URL</strong>: Basadressen till OJS-tidskriften, som börjar med <code>http://</code> eller <code>https://</code>, till exempel: <code>https://revistas.example.edu/index.php/bjis</code>.</li>
+<li><strong>API-nyckel (valfritt)</strong>: Klistra in din personliga OJS API-nyckel om du vill övervaka dina egna bidrag. Lämna tomt om du bara vill läsa publikt innehåll.</li>
+<li><strong>Övervaka uppdateringar</strong>: Låt rutan vara ikryssad för att inkludera denna tidskrift vid sökning i &ldquo;Endast övervakade tidskrifter&rdquo;.</li>
+</ul>
+</li>
+<li>Klicka på <strong>Testa anslutning / Validera API-nyckel</strong> för att omedelbart kontrollera att tidskriften kan nås och att API-nyckeln accepteras.</li>
+<li>Tryck på <strong>OK</strong> för att lägga till tidskriften och tryck sedan på <strong>OK</strong> i NVDA:s inställningar för att spara.</li>
+</ol>
+<p>Du kan när som helst markera en registrerad tidskrift i listan och använda <strong>Redigera</strong>, <strong>Ta bort</strong> (begär bekräftelse med tidskriftens namn) eller <strong>Testa markerad</strong>.</p>
+
+<h3 id="api-key">6. Hur du skaffar en OJS API-nyckel</h3>
+<p>En API-nyckel är <strong>valfri</strong> för att läsa publika nummer och senaste artiklar, och <strong>krävs</strong> för att visa avsnittet <strong>Mina bidrag</strong> i den Privata översikten.</p>
+<p>Så genererar du en API-nyckel i en OJS 3.x-tidskrift:</p>
+<ol>
+<li>Logga in på tidskriftens webbplats i webbläsaren med ditt författar-, granskar- eller redaktörskonto.</li>
+<li>Öppna din användarprofil (vanligtvis i menyn uppe till höger → <strong>Redigera profil</strong>).</li>
+<li>Gå till fliken <strong>API-nyckel</strong>.</li>
+<li>Markera alternativet för att aktivera API-åtkomst och klicka på <strong>Generera ny API-nyckel</strong> (eller kopiera befintlig nyckel).</li>
+<li>Spara din profil på tidskriftens webbplats.</li>
+<li>Klistra in nyckeln i fältet <strong>API-nyckel (valfritt)</strong> under <strong>NVDA-inställningar → OJS Monitor - Hanterare</strong>.</li>
+<li>Klicka på <strong>Testa anslutning / Validera API-nyckel</strong> för att bekräfta att servern returnerar ett giltigt svar (inget HTTP 401- eller 403-fel).</li>
+</ol>
+
+<h3 id="dashboard">7. Använda OJS-översikten</h3>
+<p>Tryck <kbd>NVDA+Shift+O</kbd> för att öppna dialogrutan <strong>OJS Monitor - Läsare</strong>, välj en tidskrift och tryck <kbd>Enter</kbd> (eller klicka på <strong>Läs / Bläddra</strong>).</p>
+
+<h4>7.1 Läsa en tidskrift med API-nyckel (Privat översikt)</h4>
+<p>När den valda tidskriften har en konfigurerad API-nyckel öppnar OJS Monitor den <strong>Privata översikten</strong> direkt i ett tillgängligt, bläddringsbart NVDA HTML-fönster med titeln <code>&lt;Tidskriftens namn&gt; — OJS-översikt</code>.</p>
+<p>Översikten är uppbyggd med strikt rubrikhierarki (<code>h1</code> för tidskriften, <code>h2</code> för varje avsnitt, <code>h3</code> för varje post) och utan dekorativa emojis:</p>
+<ul>
+<li><strong>Sidhuvud</strong>: Tidskriftens namn, klickbar URL, lägesindikator (<code>Privat översikt</code>), hämtningsdatum och tid formaterade på ditt NVDA-språk samt tidskriftsbeskrivning när den finns tillgänglig.</li>
+<li><strong>Avsnitt 1 — Mina bidrag</strong> (visas först):
+<ul>
+<li>Visar en sammanfattning per arbetsflödessteg (till exempel: <code>3 bidrag: 1 i Extern granskning, 2 i Produktion</code>).</li>
+<li>Listar bidrag grupperade efter arbetsflödessteg. Varje post innehåller bidragets <code>#id</code> och länk till arbetsflödet, författare, arbetsflödessteg och statusetikett, inskickningsdatum, datum för senaste aktivitet, expanderbart abstract (<strong>Läs hela abstract</strong>) samt — när det tillhandahålls av OJS 3.x — publiceringsdatum, DOI, sidor, språk, nyckelord, ämnen, publicerad URL, licenslänk och direkta länkar till publiceringsfiler/PDF.</li>
+</ul>
+</li>
+<li><strong>Avsnitt 2 — Senaste artiklarna från tidskriften</strong> (visas efter bidragen):
+<ul>
+<li>Visar antalet artiklar och varje ny publikation med klickbar titel, författare, publiceringsdatum, sammanfattning och expanderbart fullständigt abstract. (när data kommer från OJS-API:et visas ett expanderbart fullständigt abstract; RSS/Atom-flöden ger oftast bara sammanfattningen)</li>
+</ul>
+</li>
+</ul>
+
+<h4>7.2 Läsa en tidskrift utan API-nyckel (Nummerbläddrare och flödesreserv)</h4>
+<ol>
+<li>Tillägget frågar efter tidskriftens publicerade nummer via OJS REST-API.</li>
+<li>Om nummer returneras öppnas dialogrutan <strong>Välj nummer att läsa</strong>. Välj ett nummer och tryck <kbd>Enter</kbd> för att läsa in dess artiklar i översikten.</li>
+<li>Om tidskriften begränsar sitt nummerarkiv-API (och returnerar en tom lista utan nätverksfel) meddelar NVDA <em>&ldquo;Arkiven är begränsade. Läser in senaste artiklarna...&rdquo;</em> och läser automatiskt in de senaste artiklarna från tidskriftens RSS-/Atom-flöde.</li>
+<li>Om ett verkligt nätverks- eller serverfel inträffar (timeout, DNS-fel, HTTP 500) meddelar NVDA det exakta felet i stället för att påstå att arkiven är begränsade.</li>
+</ol>
+
+<h4>7.3 Navigera i översikten med NVDA:s bläddringsläge</h4>
+<p>I översiktsfönstret använder du NVDA:s vanliga tangenter för bläddringsläge:</p>
+<ul>
+<li><kbd>H</kbd> / <kbd>Shift+H</kbd>: Flytta mellan rubriker.</li>
+<li><kbd>2</kbd>: Hoppa mellan huvudavsnitt (<em>Mina bidrag</em>, <em>Senaste artiklarna från tidskriften</em>).</li>
+<li><kbd>3</kbd>: Hoppa från ett bidrag eller en artikel till nästa.</li>
+<li><kbd>K</kbd>: Hoppa till länkar (artikelsidor, arbetsflödessidor, PDF-filer, licenser).</li>
+<li><kbd>Enter</kbd> eller <kbd>Mellanslag</kbd> på <strong>Läs hela abstract</strong>: Expandera eller fäll ihop abstract.</li>
+<li><kbd>Escape</kbd>: Stäng översiktsfönstret.</li>
+</ul>
+
+<h3 id="global-search">8. Global sökning och filter</h3>
+<p>Med global sökning kan du söka i flera tidskrifter parallellt med en enda lättviktig nätverksförfrågan per tidskrift.</p>
+<h4>Steg-för-steg-exempel</h4>
+<ol>
+<li>Tryck <kbd>NVDA+Shift+O</kbd>.</li>
+<li>Klicka på <strong>Sök globalt...</strong> (eller tryck <kbd>Alt+S</kbd>).</li>
+<li>I <strong>OJS-sökmotor</strong>:
+<ul>
+<li><strong>Sökterm</strong>: Skriv ett nyckelord eller en fras, till exempel <code>accessibility</code>.</li>
+<li><strong>Årsfilter (valfritt, t.ex. 2026)</strong>: Lämna tomt för alla år, eller ange ett fyrsiffrigt årtal som <code>2026</code>.</li>
+<li><strong>Sökomfång</strong>: Välj <strong>Endast övervakade tidskrifter</strong> eller <strong>Alla registrerade tidskrifter</strong>.</li>
+<li><strong>Sök i fält</strong>: Markera eller avmarkera <strong>Titel</strong>, <strong>Författare</strong>, <strong>Sammanfattning</strong> och <strong>Abstract</strong> (alla fyra är markerade som standard).</li>
+</ul>
+</li>
+<li>Tryck <kbd>Enter</kbd>. NVDA meddelar att sökningen har startat och förblir tyst tills sökningen är klar, och meddelar därefter det totala antalet träffar samt eventuella tidskriftsfel.</li>
+<li>Resultaten öppnas i ett tillgängligt HTML-fönster:
+<ul>
+<li>Sidhuvudet visar söktermen, aktiva filter, totalt antal träffar och hämtningstidpunkt.</li>
+<li>Varje tidskrift får ett <code>h2</code>-avsnitt som rapporterar sin exakta status: <code>N träffar</code>, <code>0 träffar</code> eller <code>nätverksfel: &lt;orsak&gt;</code> — misslyckade tidskrifter döljs aldrig tyst.</li>
+<li>Matchande artiklar sorteras kronologiskt (nyaste först) med <code>h3</code>-länkar, författare, datum, sammanfattningar och expanderbara abstract.</li>
+</ul>
+</li>
+</ol>
+
+<h3 id="import-export">9. Importera och exportera tidskriftslistor</h3>
+<p>Under <strong>NVDA-inställningar → OJS Monitor - Hanterare</strong>:</p>
+<ul>
+<li><strong>Exportera lista...</strong>: Sparar dina registrerade tidskrifter till en <code>.json</code>-fil och rapporterar hur många tidskrifter som exporterades.
+<ul>
+<li><strong>Säkerhetsstandard</strong>: API-nycklar <strong>utesluts</strong> som standard från exporterade filer så att du tryggt kan dela din tidskriftslista. Markera <strong>Inkludera API-nycklar vid export</strong> endast när du skapar en personlig privat säkerhetskopia.</li>
+</ul>
+</li>
+<li><strong>Importera lista...</strong>: Läser in tidskrifter från en <code>.json</code>-fil, validerar URL:er, hoppar över dubbletter och rapporterar hur många nya tidskrifter som importerades.</li>
+</ul>
+<p>Exempel på JSON-struktur:</p>
+<pre><code>[
+    {
+        "name": "Brazilian Journal of Information Science",
+        "url": "https://revistas.example.edu/index.php/bjis",
+        "enabled": true
+    }
+]</code></pre>
+
+<h3 id="privacy">10. Integritet och nätverksanvändning</h3>
+<ul>
+<li>Tillägget ansluter endast till de OJS-tidskrifts-URL:er som du uttryckligen konfigurerar.</li>
+<li>När en API-nyckel är konfigurerad för en tidskrift skickas den uteslutande till den tidskriftens server via HTTP-huvudet <code>Authorization: Bearer &lt;key&gt;</code>.</li>
+<li>Ingen telemetri, analys eller spårning från tredje part utförs.</li>
+<li>Lokala inställningar lagras i din NVDA-användarkonfigurationsmapp (<code>ojs_monitor_storage.json</code>). I NVDA:s säkra läge eller när skrivning till disk inte tillåts (<code>shouldWriteToDisk()</code> returnerar <code>False</code>) avstår tillägget från att skriva till disk.</li>
+</ul>
+
+<h3 id="limitations">11. Begränsningar</h3>
+<ul>
+<li><strong>Privat översikt</strong> och <strong>Nummerbläddrare</strong> bygger på OJS 3.x REST-API (<code>/api/v1/submissions</code> och <code>/api/v1/issues</code>). Äldre OJS 2.x-installationer eller tidskrifter med inaktiverat REST-API faller tillbaka på RSS-/Atom-flöden för publika artiklar.</li>
+<li><strong>Global sökning</strong> utför en lättviktig förfrågan per tidskrift (RSS2-flöde för publika tidskrifter eller <code>/api/v1/submissions</code> när en API-nyckel anges), så söktäckningen beror på vilka poster som exponeras av varje tidskrifts flöde eller API.</li>
+<li><strong>Automatiska bakgrundsaviseringar om uppdateringar</strong> är reserverade i de globala inställningarna för en framtida version och skickar ännu inga popup-aviseringar i bakgrunden.</li>
+</ul>
+
+<h3 id="troubleshooting">12. Felsökning</h3>
+<ul>
+<li><strong>Autentisering misslyckades (HTTP 401)</strong>: Din API-nyckel är ogiltig eller har löpt ut. Generera en ny API-nyckel i din OJS-profil och uppdatera den i NVDA:s inställningar.</li>
+<li><strong>Åtkomst nekad (HTTP 403)</strong>: Ditt OJS-konto eller din API-nyckel saknar behörighet för den begärda slutpunkten.</li>
+<li><strong>Ogiltig URL. Använd http:// eller https://</strong>: Kontrollera att tidskriftens adress börjar med <code>https://</code> (eller <code>http://</code>) och innehåller ett giltigt domännamn.</li>
+<li><strong>RSS-flöde hittades inte</strong>: Vissa tidskrifter inaktiverar tillägget WebFeedGatewayPlugin. Prova att peka tidskriftens URL direkt mot dess RSS- eller Atom-flödes-URL om du bara behöver publik läsning, eller konfigurera en API-nyckel om du har ett konto.</li>
+<li><strong>Anslutningsfel / Timeout</strong>: Kontrollera din internetanslutning eller verifiera i en webbläsare att tidskriftens server för närvarande är online.</li>
+</ul>
+
+<h3 id="license">13. Licens och författare</h3>
+<ul>
+<li><strong>Version</strong>: 1.0.0</li>
+<li><strong>Författare</strong>: Melhym Quemel (<a href="mailto:mpquemel@gmail.com">mpquemel@gmail.com</a>)</li>
+<li><strong>Arkiv</strong>: <a href="https://github.com/mpquemel/ojs-monitor">https://github.com/mpquemel/ojs-monitor</a></li>
+<li><strong>Licens</strong>: GNU General Public License v2.0 (GPL-2.0)</li>
+</ul>
+</main>
+<footer>
+<p>OJS Monitor Reader 1.0.0 — Melhym Quemel · GNU General Public License v2.0</p>
+</footer>
+</body>
+</html>

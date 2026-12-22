@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Lettura accessibile, pannello privato per le proposte e ricerca globale per riviste scientifiche OJS in NVDA">
+<title>OJS Monitor Reader — Manuale utente</title>
+<style>
+:root { --bg:#ffffff; --fg:#000000; --accent:#0a3570; --link:#0a3570; --focus:#b30000; --card:#f2f2f2; --border:#000000; }
+* { box-sizing: border-box; }
+html { font-size: 106%; }
+body { margin:0; background:var(--bg); color:var(--fg); font-family: Segoe UI, Tahoma, Verdana, Arial, sans-serif; line-height:1.75; }
+.skip-link { position:absolute; left:-9999px; top:auto; }
+.skip-link:focus { left:0; top:0; background:#000; color:#fff; padding:0.6rem 1rem; z-index:100; }
+header { background:#000; color:#fff; padding:1.5rem 1rem; text-align:center; }
+header h1 { margin:0; font-size:2rem; }
+header p { margin:0.25rem 0 0; }
+nav { background:var(--card); border-bottom:2px solid var(--border); padding:0.75rem 1rem; }
+nav ul { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:0.75rem; justify-content:center; }
+main { max-width:52rem; margin:0 auto; padding:1.5rem 1rem 3rem; }
+h2 { font-size:1.8rem; border-bottom:3px solid #000; padding-bottom:0.3rem; margin-top:2rem; }
+h3 { font-size:1.4rem; margin-top:2rem; }
+h4 { font-size:1.15rem; margin-top:1.5rem; }
+a { color:var(--link); text-decoration:underline; }
+a:focus, button:focus { outline:3px solid var(--focus); outline-offset:2px; }
+:focus { outline:3px solid var(--focus); outline-offset:2px; }
+table { border-collapse:collapse; width:100%; margin:1rem 0; }
+th, td { border:1px solid #000; padding:0.5rem 0.7rem; text-align:left; vertical-align:top; }
+th { background:#000; color:#fff; }
+tr:nth-child(even) td { background:#f2f2f2; }
+code, kbd, pre { font-family:Consolas, "Courier New", monospace; }
+pre { background:var(--card); border:1px solid var(--border); padding:0.9rem; overflow-x:auto; }
+ul, ol { padding-left:1.5rem; }
+li { margin:0.35rem 0; }
+footer { border-top:2px solid #000; padding:1rem; text-align:center; }
+@media (prefers-reduced-motion: reduce) { * { transition:none !important; animation:none !important; } }
+@media (forced-colors: active) { body { background:Canvas; color:CanvasText; } a { color:LinkText; } }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Vai al contenuto principale</a>
+<header>
+<h1>OJS Monitor Reader</h1>
+<p>Lettura accessibile, pannello privato per le proposte e ricerca globale per riviste scientifiche OJS in NVDA</p>
+</header>
+<nav aria-label="Sezioni del manuale">
+<ul>
+<li><a href="#top">Panoramica</a></li>
+<li><a href="#requirements">Requisiti</a></li>
+<li><a href="#installation">Installazione</a></li>
+<li><a href="#commands">Comandi</a></li>
+<li><a href="#configuration">Configurazione</a></li>
+<li><a href="#api-key">Chiave API</a></li>
+<li><a href="#dashboard">Pannello</a></li>
+<li><a href="#global-search">Ricerca globale</a></li>
+<li><a href="#import-export">Importa ed esporta</a></li>
+<li><a href="#privacy">Privacy</a></li>
+<li><a href="#troubleshooting">Risoluzione dei problemi</a></li>
+</ul>
+</nav>
+<main id="main">
+<h2 id="top">OJS Monitor Reader — Manuale utente</h2>
+<p><strong>Versione 1.0.0</strong> · Autore: <strong>Melhym Quemel</strong> — <a href="mailto:mpquemel@gmail.com">mpquemel@gmail.com</a> · <a href="https://github.com/mpquemel/ojs-monitor">Pagina del progetto</a></p>
+
+<h3 id="description">1. Descrizione</h3>
+<p><strong>OJS Monitor Reader</strong> (<code>ojs_monitor</code>) è un componente aggiuntivo per NVDA che consente la lettura, il monitoraggio e la ricerca accessibili e incentrati sulla tastiera di riviste scientifiche basate sulla piattaforma <strong>Open Journal Systems (OJS)</strong>.</p>
+<p>Con un&#x27;unica scorciatoia puoi:</p>
+<ul>
+<li>Aprire un <strong>Pannello OJS</strong> strutturato e ottimizzato per screen reader per qualsiasi rivista configurata.</li>
+<li>Monitorare le tue <strong>proposte di manoscritti private</strong> (tramite chiave API di OJS 3.x), raggruppate per fase del flusso editoriale, complete di stato editoriale, date, DOI, pagine, parole chiave, argomenti, licenza, link ai PDF/galley e abstract espandibili.</li>
+<li>Sfogliare i <strong>fascicoli pubblicati delle riviste</strong> e leggere gli articoli recenti tramite le API REST di OJS o i feed RSS/Atom.</li>
+<li>Eseguire una <strong>ricerca globale in parallelo</strong> tra le riviste monitorate o tutte le riviste registrate, con filtri opzionali per anno e per campo.</li>
+<li>Convalidare gli URL delle riviste e le chiavi API direttamente dalle Impostazioni di NVDA, nonché importare o esportare l&#x27;elenco delle riviste in formato JSON senza esporre per impostazione predefinita le chiavi API.</li>
+</ul>
+
+<h3 id="requirements">2. Requisiti</h3>
+<ul>
+<li><strong>NVDA 2026.1 o successivo</strong> (Python 3.13, 64-bit).</li>
+<li><strong>Windows 10 o successivo</strong>.</li>
+<li><strong>Connessione Internet attiva</strong> per raggiungere le riviste OJS configurate.</li>
+<li>Una <strong>chiave API OJS 3.x</strong> (opzionale — necessaria solo per visualizzare le proposte private).</li>
+</ul>
+
+<h3 id="installation">3. Installazione</h3>
+<ol>
+<li>Scarica il pacchetto <code>ojs_monitor-1.0.0.nvda-addon</code>.</li>
+<li>Apri direttamente il file oppure vai su <strong>Menu NVDA → Strumenti → Store dei componenti aggiuntivi → Installa da sorgente esterna</strong> e seleziona il file scaricato.</li>
+<li>Conferma la richiesta di installazione e riavvia NVDA quando richiesto.</li>
+</ol>
+
+<h3 id="commands">4. Comandi e scorciatoie da tastiera</h3>
+<table>
+<thead>
+<tr><th scope="col">Scorciatoia</th><th scope="col">Categoria</th><th scope="col">Azione</th></tr>
+</thead>
+<tbody>
+<tr><td><kbd>NVDA+Shift+O</kbd></td><td>OJS Monitor</td><td>Apre la finestra di selezione delle riviste e di accesso alla ricerca globale di OJS Monitor.</td></tr>
+</tbody>
+</table>
+<p>Puoi personalizzare questo gesto in qualsiasi momento in <strong>Menu NVDA → Preferenze → Gesti di immissione → OJS Monitor</strong>.</p>
+
+<h3 id="configuration">5. Configurazione passo passo</h3>
+<ol>
+<li>Apri le Impostazioni di NVDA premendo <kbd>NVDA+N</kbd>, poi <kbd>P</kbd>, poi <kbd>I</kbd> (oppure <kbd>NVDA+Control+G</kbd>).</li>
+<li>Nell&#x27;elenco delle categorie, seleziona <strong>OJS Monitor - Gestore</strong>.</li>
+<li>In <strong>Impostazioni globali</strong>, configura le preferenze di monitoraggio automatico e l&#x27;intervallo di controllo (in minuti, da 1 a 1440).</li>
+<li>In <strong>Riviste registrate</strong>, fai clic su <strong>Aggiungi</strong> (o premi <kbd>Alt+A</kbd>) per registrare la tua prima rivista.</li>
+<li>Compila i campi della finestra di dialogo:
+<ul>
+<li><strong>Nome della rivista</strong>: Un nome descrittivo per la rivista, ad esempio: <code>Brazilian Journal of Information Science</code>.</li>
+<li><strong>URL</strong>: L&#x27;indirizzo di base della rivista OJS, che inizi con <code>http://</code> o <code>https://</code>, ad esempio: <code>https://revistas.example.edu/index.php/bjis</code>.</li>
+<li><strong>Chiave API (opzionale)</strong>: Incolla la tua chiave API OJS personale se desideri monitorare le tue proposte. Lascia vuoto per la sola lettura pubblica.</li>
+<li><strong>Monitora gli aggiornamenti</strong>: Mantieni selezionata l&#x27;opzione per includere questa rivista quando cerchi in &ldquo;Solo riviste monitorate&rdquo;.</li>
+</ul>
+</li>
+<li>Fai clic su <strong>Testa connessione / Convalida chiave API</strong> per verificare subito che la rivista sia raggiungibile e che la chiave API sia accettata.</li>
+<li>Premi <strong>OK</strong> per aggiungere la rivista, quindi premi <strong>OK</strong> nelle Impostazioni di NVDA per salvare.</li>
+</ol>
+<p>Puoi selezionare qualsiasi rivista registrata nell&#x27;elenco e usare in qualsiasi momento <strong>Modifica</strong>, <strong>Rimuovi</strong> (chiede conferma mostrando il nome della rivista) o <strong>Testa selezionata</strong>.</p>
+
+<h3 id="api-key">6. Come ottenere una chiave API OJS</h3>
+<p>Una chiave API è <strong>opzionale</strong> per leggere i fascicoli pubblici e gli ultimi articoli, ed è <strong>necessaria</strong> per visualizzare la sezione <strong>Le mie proposte</strong> nel Pannello privato.</p>
+<p>Per generare una chiave API in una rivista OJS 3.x:</p>
+<ol>
+<li>Accedi al sito web della rivista dal browser con il tuo account di autore, revisore o editor.</li>
+<li>Apri il tuo profilo utente (di solito nel menu in alto a destra → <strong>Modifica profilo</strong>).</li>
+<li>Vai alla scheda <strong>Chiave API</strong>.</li>
+<li>Seleziona l&#x27;opzione per abilitare l&#x27;accesso alle API e fai clic su <strong>Genera nuova chiave API</strong> (oppure copia il segreto esistente).</li>
+<li>Salva il profilo sul sito web della rivista.</li>
+<li>Incolla la chiave nel campo <strong>Chiave API (opzionale)</strong> in <strong>Impostazioni di NVDA → OJS Monitor - Gestore</strong>.</li>
+<li>Fai clic su <strong>Testa connessione / Convalida chiave API</strong> per confermare che il server restituisca una risposta valida (nessun errore HTTP 401 o 403).</li>
+</ol>
+
+<h3 id="dashboard">7. Uso del Pannello OJS</h3>
+<p>Premi <kbd>NVDA+Shift+O</kbd> per aprire la finestra <strong>OJS Monitor - Lettore</strong>, scegli una rivista e premi <kbd>Invio</kbd> (o fai clic su <strong>Leggi / Sfoglia</strong>).</p>
+
+<h4>7.1 Lettura di una rivista con chiave API (Pannello privato)</h4>
+<p>Quando la rivista selezionata dispone di una chiave API configurata, OJS Monitor apre direttamente il <strong>Pannello privato</strong> in una finestra HTML navigabile e accessibile di NVDA intitolata <code>&lt;Nome della rivista&gt; — Pannello OJS</code>.</p>
+<p>Il pannello è organizzato con una rigorosa gerarchia di intestazioni (<code>h1</code> per la rivista, <code>h2</code> per ciascuna sezione, <code>h3</code> per ogni elemento) e senza emoji decorative:</p>
+<ul>
+<li><strong>Intestazione</strong>: Nome della rivista, URL cliccabile, indicatore di modalità (<code>Pannello privato</code>), data e ora di consultazione formattate nella lingua di NVDA e descrizione della rivista quando disponibile.</li>
+<li><strong>Sezione 1 — Le mie proposte</strong> (mostrata per prima):
+<ul>
+<li>Mostra il riepilogo del conteggio per fase (ad esempio: <code>3 proposte: 1 in Revisione esterna, 2 in Produzione</code>).</li>
+<li>Elenca le proposte raggruppate per fase del flusso di lavoro. Ogni voce include l&#x27;<code>#id</code> della proposta e il link al flusso di lavoro, autori, fase del flusso ed etichetta di stato, data di invio, data dell&#x27;ultima attività, abstract espandibile (<strong>Leggi l&#x27;abstract completo</strong>) e — quando forniti da OJS 3.x — data di pubblicazione, DOI, pagine, lingua, parole chiave, argomenti, URL di pubblicazione, link alla licenza e link diretti ai galley/PDF.</li>
+</ul>
+</li>
+<li><strong>Sezione 2 — Ultimi articoli della rivista</strong> (mostrata dopo le proposte):
+<ul>
+<li>Mostra il numero di articoli e ogni pubblicazione recente con titolo cliccabile, autori, data di pubblicazione, sommario e abstract completo espandibile. (quando i dati provengono dall'API OJS compare un abstract completo espandibile; i feed RSS/Atom di solito offrono solo il sommario)</li>
+</ul>
+</li>
+</ul>
+
+<h4>7.2 Lettura di una rivista senza chiave API (Browser fascicoli e fallback su feed)</h4>
+<ol>
+<li>Il componente aggiuntivo interroga i fascicoli pubblicati della rivista tramite l&#x27;API REST di OJS.</li>
+<li>Se sono elencati dei fascicoli, si apre la finestra <strong>Seleziona il fascicolo da leggere</strong>. Scegli un fascicolo e premi <kbd>Invio</kbd> per caricarne gli articoli nel pannello.</li>
+<li>Se la rivista limita l&#x27;API dell&#x27;archivio dei fascicoli (restituendo un elenco vuoto senza errori di rete), NVDA annuncia <em>&ldquo;Archivi con accesso limitato. Caricamento degli ultimi articoli...&rdquo;</em> e carica automaticamente gli ultimi articoli dal feed RSS/Atom della rivista.</li>
+<li>Se si verifica un vero errore di rete o del server (timeout, errore DNS, HTTP 500), NVDA annuncia l&#x27;errore esatto invece di indicare che gli archivi sono limitati.</li>
+</ol>
+
+<h4>7.3 Navigazione nel pannello con la modalità navigazione di NVDA</h4>
+<p>All&#x27;interno della finestra del pannello, usa i tasti standard della modalità navigazione di NVDA:</p>
+<ul>
+<li><kbd>H</kbd> / <kbd>Shift+H</kbd>: Spostati tra le intestazioni.</li>
+<li><kbd>2</kbd>: Salta tra le sezioni principali (<em>Le mie proposte</em>, <em>Ultimi articoli della rivista</em>).</li>
+<li><kbd>3</kbd>: Salta da una proposta o articolo al successivo.</li>
+<li><kbd>K</kbd>: Salta ai link (pagine degli articoli, pagine del flusso di lavoro, galley PDF, licenze).</li>
+<li><kbd>Invio</kbd> o <kbd>Spazio</kbd> su <strong>Leggi l&#x27;abstract completo</strong>: Espandi o comprimi l&#x27;abstract.</li>
+<li><kbd>Escape</kbd>: Chiudi la finestra del pannello.</li>
+</ul>
+
+<h3 id="global-search">8. Ricerca globale e filtri</h3>
+<p>La ricerca globale consente di interrogare più riviste in parallelo utilizzando una singola richiesta di rete leggera per ciascuna rivista.</p>
+<h4>Esempio passo passo</h4>
+<ol>
+<li>Premi <kbd>NVDA+Shift+O</kbd>.</li>
+<li>Fai clic su <strong>Ricerca globale...</strong> (o premi <kbd>Alt+R</kbd>).</li>
+<li>In <strong>Motore di ricerca OJS</strong>:
+<ul>
+<li><strong>Termine da cercare</strong>: Digita una parola chiave o una frase, ad esempio <code>accessibility</code>.</li>
+<li><strong>Filtro anno (opzionale, es. 2026)</strong>: Lascia vuoto per tutti gli anni, oppure inserisci un anno a quattro cifre come <code>2026</code>.</li>
+<li><strong>Ambito di ricerca</strong>: Scegli <strong>Solo riviste monitorate</strong> oppure <strong>Tutte le riviste registrate</strong>.</li>
+<li><strong>Cerca nei campi</strong>: Seleziona o deseleziona <strong>Titolo</strong>, <strong>Autori</strong>, <strong>Sommario</strong> e <strong>Abstract</strong> (tutti e quattro sono selezionati per impostazione predefinita).</li>
+</ul>
+</li>
+<li>Premi <kbd>Invio</kbd>. NVDA annuncia l&#x27;avvio della ricerca e rimane silenzioso fino al completamento, quindi annuncia il totale delle corrispondenze e gli eventuali errori delle riviste.</li>
+<li>I risultati si aprono in una finestra HTML accessibile:
+<ul>
+<li>L&#x27;intestazione mostra il termine cercato, i filtri attivi, il totale delle corrispondenze e l&#x27;ora di consultazione.</li>
+<li>Ogni rivista riceve una sezione <code>h2</code> che riporta il suo stato esatto: <code>N trovati</code>, <code>0 trovati</code> oppure <code>errore di rete: &lt;motivo&gt;</code> — le riviste con errori non vengono mai nascoste silenziosamente.</li>
+<li>Gli articoli corrispondenti sono ordinati cronologicamente (dal più recente) con link <code>h3</code>, autori, date, sommari e abstract espandibili.</li>
+</ul>
+</li>
+</ol>
+
+<h3 id="import-export">9. Importazione ed esportazione degli elenchi di riviste</h3>
+<p>In <strong>Impostazioni di NVDA → OJS Monitor - Gestore</strong>:</p>
+<ul>
+<li><strong>Esporta elenco...</strong>: Salva le riviste registrate in un file <code>.json</code> e segnala quante riviste sono state esportate.
+<ul>
+<li><strong>Impostazione predefinita di sicurezza</strong>: Le chiavi API sono <strong>escluse</strong> per impostazione predefinita dai file esportati, così da poter condividere in sicurezza l&#x27;elenco delle riviste. Seleziona <strong>Includi le chiavi API durante l&#x27;esportazione</strong> solo quando crei un backup personale privato.</li>
+</ul>
+</li>
+<li><strong>Importa elenco...</strong>: Carica le riviste da un file <code>.json</code>, convalida gli URL, ignora i duplicati e segnala quante nuove riviste sono state importate.</li>
+</ul>
+<p>Esempio di struttura JSON:</p>
+<pre><code>[
+    {
+        "name": "Brazilian Journal of Information Science",
+        "url": "https://revistas.example.edu/index.php/bjis",
+        "enabled": true
+    }
+]</code></pre>
+
+<h3 id="privacy">10. Privacy e utilizzo della rete</h3>
+<ul>
+<li>Il componente aggiuntivo si connette esclusivamente agli URL delle riviste OJS configurati esplicitamente dall&#x27;utente.</li>
+<li>Quando è configurata una chiave API per una rivista, questa viene inviata esclusivamente al server di tale rivista tramite l&#x27;intestazione HTTP <code>Authorization: Bearer &lt;key&gt;</code>.</li>
+<li>Non viene effettuata alcuna telemetria, analisi o tracciamento da parte di terzi.</li>
+<li>Le impostazioni locali vengono salvate nella directory di configurazione utente di NVDA (<code>ojs_monitor_storage.json</code>). Nella modalità sicura di NVDA o quando la scrittura su disco non è consentita (<code>shouldWriteToDisk()</code> restituisce <code>False</code>), il componente aggiuntivo evita di scrivere su disco.</li>
+</ul>
+
+<h3 id="limitations">11. Limitazioni</h3>
+<ul>
+<li>Il <strong>Pannello privato</strong> e il <strong>Browser fascicoli</strong> si basano sull&#x27;API REST di OJS 3.x (<code>/api/v1/submissions</code> e <code>/api/v1/issues</code>). Le installazioni più datate di OJS 2.x o le riviste con API REST disabilitate ricorrono ai feed RSS/Atom per gli articoli pubblici.</li>
+<li>La <strong>Ricerca globale</strong> esegue una singola richiesta leggera per rivista (feed RSS2 per le riviste pubbliche oppure <code>/api/v1/submissions</code> quando è impostata una chiave API), pertanto la copertura della ricerca dipende dagli elementi esposti dal feed o dall&#x27;API di ciascuna rivista.</li>
+<li>Le <strong>notifiche automatiche di aggiornamento in background</strong> sono riservate nelle impostazioni globali per una versione futura e non inviano ancora avvisi pop-up in background.</li>
+</ul>
+
+<h3 id="troubleshooting">12. Risoluzione dei problemi</h3>
+<ul>
+<li><strong>Autenticazione non riuscita (HTTP 401)</strong>: La chiave API non è valida o è scaduta. Genera una nuova chiave API nel tuo profilo OJS e aggiornala nelle Impostazioni di NVDA.</li>
+<li><strong>Accesso negato (HTTP 403)</strong>: Il tuo account OJS o la tua chiave API non dispongono dell&#x27;autorizzazione per accedere all&#x27;endpoint richiesto.</li>
+<li><strong>URL non valido. Usa http:// o https://</strong>: Assicurati che l&#x27;indirizzo della rivista inizi con <code>https://</code> (o <code>http://</code>) e includa un nome di dominio valido.</li>
+<li><strong>Feed RSS non trovato</strong>: Alcune riviste disabilitano il plugin WebFeedGatewayPlugin. Prova a far puntare l&#x27;URL della rivista direttamente all&#x27;indirizzo del feed RSS o Atom se ti serve solo la lettura pubblica, oppure configura una chiave API se possiedi un account.</li>
+<li><strong>Errore di connessione / Timeout</strong>: Controlla la connessione Internet o verifica dal browser che il server della rivista sia attualmente online.</li>
+</ul>
+
+<h3 id="license">13. Licenza e autore</h3>
+<ul>
+<li><strong>Versione</strong>: 1.0.0</li>
+<li><strong>Autore</strong>: Melhym Quemel (<a href="mailto:mpquemel@gmail.com">mpquemel@gmail.com</a>)</li>
+<li><strong>Repository</strong>: <a href="https://github.com/mpquemel/ojs-monitor">https://github.com/mpquemel/ojs-monitor</a></li>
+<li><strong>Licenza</strong>: GNU General Public License v2.0 (GPL-2.0)</li>
+</ul>
+</main>
+<footer>
+<p>OJS Monitor Reader 1.0.0 — Melhym Quemel · GNU General Public License v2.0</p>
+</footer>
+</body>
+</html>

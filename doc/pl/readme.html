@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Dostępne czytanie, prywatny panel zgłoszeń i wyszukiwanie globalne dla czasopism naukowych OJS w NVDA">
+<title>OJS Monitor Reader — Podręcznik użytkownika</title>
+<style>
+:root { --bg:#ffffff; --fg:#000000; --accent:#0a3570; --link:#0a3570; --focus:#b30000; --card:#f2f2f2; --border:#000000; }
+* { box-sizing: border-box; }
+html { font-size: 106%; }
+body { margin:0; background:var(--bg); color:var(--fg); font-family: Segoe UI, Tahoma, Verdana, Arial, sans-serif; line-height:1.75; }
+.skip-link { position:absolute; left:-9999px; top:auto; }
+.skip-link:focus { left:0; top:0; background:#000; color:#fff; padding:0.6rem 1rem; z-index:100; }
+header { background:#000; color:#fff; padding:1.5rem 1rem; text-align:center; }
+header h1 { margin:0; font-size:2rem; }
+header p { margin:0.25rem 0 0; }
+nav { background:var(--card); border-bottom:2px solid var(--border); padding:0.75rem 1rem; }
+nav ul { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:0.75rem; justify-content:center; }
+main { max-width:52rem; margin:0 auto; padding:1.5rem 1rem 3rem; }
+h2 { font-size:1.8rem; border-bottom:3px solid #000; padding-bottom:0.3rem; margin-top:2rem; }
+h3 { font-size:1.4rem; margin-top:2rem; }
+h4 { font-size:1.15rem; margin-top:1.5rem; }
+a { color:var(--link); text-decoration:underline; }
+a:focus, button:focus { outline:3px solid var(--focus); outline-offset:2px; }
+:focus { outline:3px solid var(--focus); outline-offset:2px; }
+table { border-collapse:collapse; width:100%; margin:1rem 0; }
+th, td { border:1px solid #000; padding:0.5rem 0.7rem; text-align:left; vertical-align:top; }
+th { background:#000; color:#fff; }
+tr:nth-child(even) td { background:#f2f2f2; }
+code, kbd, pre { font-family:Consolas, "Courier New", monospace; }
+pre { background:var(--card); border:1px solid var(--border); padding:0.9rem; overflow-x:auto; }
+ul, ol { padding-left:1.5rem; }
+li { margin:0.35rem 0; }
+footer { border-top:2px solid #000; padding:1rem; text-align:center; }
+@media (prefers-reduced-motion: reduce) { * { transition:none !important; animation:none !important; } }
+@media (forced-colors: active) { body { background:Canvas; color:CanvasText; } a { color:LinkText; } }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Przejdź do głównej treści</a>
+<header>
+<h1>OJS Monitor Reader</h1>
+<p>Dostępne czytanie, prywatny panel zgłoszeń i wyszukiwanie globalne dla czasopism naukowych OJS w NVDA</p>
+</header>
+<nav aria-label="Sekcje podręcznika">
+<ul>
+<li><a href="#top">Przegląd</a></li>
+<li><a href="#requirements">Wymagania</a></li>
+<li><a href="#installation">Instalacja</a></li>
+<li><a href="#commands">Polecenia</a></li>
+<li><a href="#configuration">Konfiguracja</a></li>
+<li><a href="#api-key">Klucz API</a></li>
+<li><a href="#dashboard">Panel OJS</a></li>
+<li><a href="#global-search">Wyszukiwanie globalne</a></li>
+<li><a href="#import-export">Import i eksport</a></li>
+<li><a href="#privacy">Prywatność</a></li>
+<li><a href="#troubleshooting">Rozwiązywanie problemów</a></li>
+</ul>
+</nav>
+<main id="main">
+<h2 id="top">OJS Monitor Reader — Podręcznik użytkownika</h2>
+<p><strong>Wersja 1.0.0</strong> · Autor: <strong>Melhym Quemel</strong> — <a href="mailto:mpquemel@gmail.com">mpquemel@gmail.com</a> · <a href="https://github.com/mpquemel/ojs-monitor">Strona projektu</a></p>
+
+<h3 id="description">1. Opis</h3>
+<p><strong>OJS Monitor Reader</strong> (<code>ojs_monitor</code>) to dodatek dla NVDA umożliwiający dostępne, zorientowane na obsługę klawiaturą czytanie, monitorowanie i przeszukiwanie czasopism naukowych działających na platformie <strong>Open Journal Systems (OJS)</strong>.</p>
+<p>Za pomocą jednego skrótu klawiszowego możesz:</p>
+<ul>
+<li>Otworzyć uporządkowany, przyjazny dla czytników ekranu <strong>Panel OJS</strong> dla dowolnego skonfigurowanego czasopisma.</li>
+<li>Śledzić swoje <strong>prywatne zgłoszenia manuskryptów</strong> (za pomocą klucza API OJS 3.x), pogrupowane według etapu procesu redakcyjnego, wraz ze statusem redakcyjnym, datami, identyfikatorem DOI, numerami stron, słowami kluczowymi, tematami, licencją, linkami do plików PDF/szczotek oraz rozwijanymi abstraktami.</li>
+<li>Przeglądać <strong>opublikowane numery czasopism</strong> i czytać najnowsze artykuły z interfejsów OJS REST API lub kanałów RSS/Atom.</li>
+<li>Uruchamiać <strong>równoległe wyszukiwanie globalne</strong> w monitorowanych lub wszystkich zarejestrowanych czasopismach, z opcjonalnymi filtrami roku i pól.</li>
+<li>Weryfikować adresy URL czasopism i klucze API bezpośrednio w ustawieniach NVDA oraz importować i eksportować listę czasopism w formacie JSON bez domyślnego ujawniania kluczy API.</li>
+</ul>
+
+<h3 id="requirements">2. Wymagania</h3>
+<ul>
+<li><strong>NVDA 2026.1 lub nowsza</strong> (Python 3.13, 64-bit).</li>
+<li><strong>Windows 10 lub nowszy</strong>.</li>
+<li><strong>Aktywne połączenie z Internetem</strong> umożliwiające dostęp do skonfigurowanych czasopism OJS.</li>
+<li><strong>Klucz API OJS 3.x</strong> (opcjonalny — wymagany wyłącznie do przeglądania prywatnych zgłoszeń).</li>
+</ul>
+
+<h3 id="installation">3. Instalacja</h3>
+<ol>
+<li>Pobierz pakiet <code>ojs_monitor-1.0.0.nvda-addon</code>.</li>
+<li>Otwórz plik bezpośrednio lub przejdź do <strong>Menu NVDA → Narzędzia → Sklep z dodatkami → Zainstaluj ze źródła zewnętrznego</strong> i wskaż pobrany plik.</li>
+<li>Potwierdź monit instalacji i uruchom ponownie NVDA, gdy zostaniesz o to poproszony.</li>
+</ol>
+
+<h3 id="commands">4. Polecenia i skróty klawiszowe</h3>
+<table>
+<thead>
+<tr><th scope="col">Skrót</th><th scope="col">Kategoria</th><th scope="col">Działanie</th></tr>
+</thead>
+<tbody>
+<tr><td><kbd>NVDA+Shift+O</kbd></td><td>OJS Monitor</td><td>Otwiera okno wyboru czasopisma OJS Monitor oraz wyszukiwania globalnego.</td></tr>
+</tbody>
+</table>
+<p>Możesz dostosować ten gest w dowolnym momencie w <strong>Menu NVDA → Ustawienia → Zdarzenia wejścia → OJS Monitor</strong>.</p>
+
+<h3 id="configuration">5. Konfiguracja krok po kroku</h3>
+<ol>
+<li>Otwórz Ustawienia NVDA, naciskając <kbd>NVDA+N</kbd>, następnie <kbd>U</kbd>, potem <kbd>U</kbd> (lub <kbd>NVDA+Control+G</kbd>).</li>
+<li>Na liście kategorii wybierz <strong>OJS Monitor — Menedżer</strong>.</li>
+<li>W sekcji <strong>Ustawienia globalne</strong> skonfiguruj preferencje automatycznego monitorowania oraz interwał sprawdzania (w minutach, od 1 do 1440).</li>
+<li>W sekcji <strong>Zarejestrowane czasopisma</strong> kliknij <strong>Dodaj</strong> (lub naciśnij <kbd>Alt+D</kbd>), aby zarejestrować pierwsze czasopismo.</li>
+<li>Wypełnij pola okna dialogowego:
+<ul>
+<li><strong>Nazwa czasopisma</strong>: Przyjazna nazwa czasopisma, na przykład: <code>Brazilian Journal of Information Science</code>.</li>
+<li><strong>Adres URL</strong>: Podstawowy adres czasopisma OJS zaczynający się od <code>http://</code> lub <code>https://</code>, na przykład: <code>https://revistas.example.edu/index.php/bjis</code>.</li>
+<li><strong>Klucz API (opcjonalny)</strong>: Wklej swój osobisty klucz API OJS, jeśli chcesz monitorować własne zgłoszenia. Pozostaw puste, jeśli interesuje Cię tylko publiczne czytanie.</li>
+<li><strong>Monitoruj aktualizacje</strong>: Pozostaw zaznaczone, aby uwzględniać to czasopismo przy wyszukiwaniu &bdquo;Tylko monitorowane czasopisma&rdquo;.</li>
+</ul>
+</li>
+<li>Kliknij <strong>Testuj połączenie / Zweryfikuj klucz API</strong>, aby natychmiast sprawdzić, czy czasopismo jest osiągalne i czy klucz API został zaakceptowany.</li>
+<li>Naciśnij <strong>OK</strong>, aby dodać czasopismo, a następnie naciśnij <strong>OK</strong> w Ustawieniach NVDA, aby zapisać zmiany.</li>
+</ol>
+<p>W dowolnym momencie możesz zaznaczyć dowolne zarejestrowane czasopismo na liście i użyć przycisków <strong>Edytuj</strong>, <strong>Usuń</strong> (wyświetla prośbę o potwierdzenie z nazwą czasopisma) lub <strong>Testuj wybrane</strong>.</p>
+
+<h3 id="api-key">6. Jak uzyskać klucz API OJS</h3>
+<p>Klucz API jest <strong>opcjonalny</strong> do czytania publicznych numerów i najnowszych artykułów oraz <strong>wymagany</strong> do wyświetlania sekcji <strong>Moje zgłoszenia</strong> w Panelu prywatnym.</p>
+<p>Aby wygenerować klucz API w czasopiśmie OJS 3.x:</p>
+<ol>
+<li>Zaloguj się na stronie czasopisma w przeglądarce internetowej na swoje konto autora, recenzenta lub redaktora.</li>
+<li>Otwórz swój profil użytkownika (zwykle w prawym górnym menu → <strong>Edytuj profil</strong>).</li>
+<li>Przejdź do zakładki <strong>Klucz API</strong>.</li>
+<li>Zaznacz opcję włączającą dostęp do API i kliknij <strong>Wygeneruj nowy klucz API</strong> (lub skopiuj istniejący klucz).</li>
+<li>Zapisz profil na stronie czasopisma.</li>
+<li>Wklej klucz w polu <strong>Klucz API (opcjonalny)</strong> w <strong>Ustawienia NVDA → OJS Monitor — Menedżer</strong>.</li>
+<li>Kliknij <strong>Testuj połączenie / Zweryfikuj klucz API</strong>, aby potwierdzić, że serwer zwraca prawidłową odpowiedź (bez błędów HTTP 401 ani 403).</li>
+</ol>
+
+<h3 id="dashboard">7. Korzystanie z Panelu OJS</h3>
+<p>Naciśnij <kbd>NVDA+Shift+O</kbd>, aby otworzyć okno <strong>OJS Monitor — Czytnik</strong>, wybierz czasopismo i naciśnij <kbd>Enter</kbd> (lub kliknij <strong>Czytaj / Przeglądaj</strong>).</p>
+
+<h4>7.1 Czytanie czasopisma z kluczem API (Panel prywatny)</h4>
+<p>Gdy wybrane czasopismo ma skonfigurowany klucz API, OJS Monitor otwiera <strong>Panel prywatny</strong> bezpośrednio w dostępnym oknie HTML NVDA z trybem przeglądania, zatytułowanym <code>&lt;Nazwa czasopisma&gt; — Panel OJS</code>.</p>
+<p>Panel zachowuje ścisłą hierarchię nagłówków (<code>h1</code> dla czasopisma, <code>h2</code> dla każdej sekcji, <code>h3</code> dla każdego elementu) i nie zawiera dekoracyjnych emoji:</p>
+<ul>
+<li><strong>Nagłówek</strong>: Nazwa czasopisma, klikalny adres URL, wskaźnik trybu (<code>Panel prywatny</code>), data i godzina sprawdzenia sformatowane zgodnie z językiem NVDA oraz opis czasopisma, jeśli jest dostępny.</li>
+<li><strong>Sekcja 1 — Moje zgłoszenia</strong> (wyświetlana jako pierwsza):
+<ul>
+<li>Wyświetla podsumowanie liczby zgłoszeń według etapów (na przykład: <code>Zgłoszenia (3): 1 w: Recenzja zewnętrzna, 2 w: Produkcja</code>).</li>
+<li>Prezentuje listę zgłoszeń pogrupowanych według etapu procesu redakcyjnego. Każdy wpis zawiera numer zgłoszenia <code>#id</code> i link do przepływu pracy, autorów, etap procesu i etykietę statusu, datę zgłoszenia, datę ostatniej aktywności, rozwijany abstrakt (<strong>Czytaj pełny abstrakt</strong>) oraz — gdy są dostarczane przez OJS 3.x — datę publikacji, DOI, strony, język, słowa kluczowe, tematy, adres publikacji, link do licencji oraz bezpośrednie linki do plików PDF/szczotek.</li>
+</ul>
+</li>
+<li><strong>Sekcja 2 — Najnowsze artykuły z czasopisma</strong> (wyświetlana po zgłoszeniach):
+<ul>
+<li>Wyświetla liczbę artykułów oraz każdą najnowszą publikację z klikalnym tytułem, autorami, datą publikacji, podsumowaniem i rozwijanym pełnym abstraktem. (gdy dane pochodzą z API OJS, pojawia się rozwijany pełny abstrakt; kanały RSS/Atom zwykle dostarczają tylko podsumowanie)</li>
+</ul>
+</li>
+</ul>
+
+<h4>7.2 Czytanie czasopisma bez klucza API (Przeglądarka numerów i rezerwowy kanał RSS/Atom)</h4>
+<ol>
+<li>Dodatek pobiera listę opublikowanych numerów czasopisma przez OJS REST API.</li>
+<li>Jeśli numery są dostępne, otwiera się okno <strong>Wybierz numer do czytania</strong>. Wybierz numer i naciśnij <kbd>Enter</kbd>, aby załadować jego artykuły w panelu.</li>
+<li>Jeśli czasopismo ogranicza dostęp do API archiwum numerów (zwracając pustą listę bez błędu sieci), NVDA ogłasza <em>&bdquo;Dostęp do archiwum jest ograniczony. Ładowanie najnowszych artykułów...&rdquo;</em> i automatycznie ładuje najnowsze artykuły z kanału RSS/Atom czasopisma.</li>
+<li>Jeśli wystąpi rzeczywisty błąd sieci lub serwera (przekroczenie czasu oczekiwania, błąd DNS, HTTP 500), NVDA ogłasza dokładny komunikat błędu zamiast informować o ograniczeniu archiwum.</li>
+</ol>
+
+<h4>7.3 Nawigacja w panelu w trybie przeglądania NVDA</h4>
+<p>Wewnątrz okna panelu używaj standardowych klawiszy trybu przeglądania NVDA:</p>
+<ul>
+<li><kbd>H</kbd> / <kbd>Shift+H</kbd>: Przechodzenie między nagłówkami.</li>
+<li><kbd>2</kbd>: Przeskakiwanie między głównymi sekcjami (<em>Moje zgłoszenia</em>, <em>Najnowsze artykuły z czasopisma</em>).</li>
+<li><kbd>3</kbd>: Przechodzenie od jednego zgłoszenia lub artykułu do następnego.</li>
+<li><kbd>K</kbd>: Przeskakiwanie do linków (strony artykułów, strony przepływu pracy, pliki PDF, licencje).</li>
+<li><kbd>Enter</kbd> lub <kbd>Spacja</kbd> na elemencie <strong>Czytaj pełny abstrakt</strong>: Rozwijanie lub zwijanie abstraktu.</li>
+<li><kbd>Escape</kbd>: Zamknięcie okna panelu.</li>
+</ul>
+
+<h3 id="global-search">8. Wyszukiwanie globalne i filtry</h3>
+<p>Wyszukiwanie globalne pozwala odpytywać wiele czasopism równolegle przy użyciu jednego lekkiego zapytania sieciowego na czasopismo.</p>
+<h4>Przykład krok po kroku</h4>
+<ol>
+<li>Naciśnij <kbd>NVDA+Shift+O</kbd>.</li>
+<li>Kliknij <strong>Wyszukiwanie globalne...</strong> (lub naciśnij <kbd>Alt+W</kbd>).</li>
+<li>W oknie <strong>Wyszukiwarka OJS</strong>:
+<ul>
+<li><strong>Szukane wyrażenie</strong>: Wpisz słowo kluczowe lub frazę, na przykład <code>accessibility</code>.</li>
+<li><strong>Filtr roku (opcjonalnie, np. 2026)</strong>: Pozostaw puste, aby uwzględnić wszystkie lata, lub wpisz czterocyfrowy rok, np. <code>2026</code>.</li>
+<li><strong>Zakres wyszukiwania</strong>: Wybierz <strong>Tylko monitorowane czasopisma</strong> lub <strong>Wszystkie zarejestrowane czasopisma</strong>.</li>
+<li><strong>Szukaj w polach</strong>: Zaznacz lub odznacz pola <strong>Tytuł</strong>, <strong>Autorzy</strong>, <strong>Podsumowanie</strong> i <strong>Abstrakt</strong> (domyślnie zaznaczone są wszystkie cztery).</li>
+</ul>
+</li>
+<li>Naciśnij <kbd>Enter</kbd>. NVDA ogłosi rozpoczęcie wyszukiwania i pozostanie cicho do czasu jego zakończenia, po czym ogłosi łączną liczbę dopasowań oraz ewentualne błędy czasopism.</li>
+<li>Wyniki otworzą się w dostępnym oknie HTML:
+<ul>
+<li>Nagłówek zawiera wyszukiwane wyrażenie, aktywne filtry, łączną liczbę dopasowań oraz czas sprawdzenia.</li>
+<li>Każde czasopismo otrzymuje sekcję <code>h2</code> z dokładnym statusem: <code>Znaleziono N</code>, <code>Znaleziono 0</code> lub <code>błąd sieci: &lt;powód&gt;</code> — czasopisma, dla których wystąpił błąd, nigdy nie są po cichu ukrywane.</li>
+<li>Pasujące artykuły są sortowane chronologicznie (od najnowszych) z linkami <code>h3</code>, autorami, datami, podsumowaniami i rozwijanymi abstraktami.</li>
+</ul>
+</li>
+</ol>
+
+<h3 id="import-export">9. Importowanie i eksportowanie list czasopism</h3>
+<p>W <strong>Ustawienia NVDA → OJS Monitor — Menedżer</strong>:</p>
+<ul>
+<li><strong>Eksportuj listę...</strong>: Zapisuje zarejestrowane czasopisma do pliku <code>.json</code> i informuje, ile czasopism wyeksportowano.
+<ul>
+<li><strong>Domyślne ustawienie bezpieczeństwa</strong>: Klucze API są domyślnie <strong>wykluczane</strong> z eksportowanych plików, dzięki czemu możesz bezpiecznie udostępniać swoją listę czasopism. Zaznacz <strong>Dołącz klucze API podczas eksportu</strong> tylko wtedy, gdy tworzysz osobistą prywatną kopię zapasową.</li>
+</ul>
+</li>
+<li><strong>Importuj listę...</strong>: Wczytuje czasopisma z pliku <code>.json</code>, weryfikuje adresy URL, pomija duplikaty i informuje, ile nowych czasopism zaimportowano.</li>
+</ul>
+<p>Przykładowa struktura JSON:</p>
+<pre><code>[
+    {
+        "name": "Brazilian Journal of Information Science",
+        "url": "https://revistas.example.edu/index.php/bjis",
+        "enabled": true
+    }
+]</code></pre>
+
+<h3 id="privacy">10. Prywatność i korzystanie z sieci</h3>
+<ul>
+<li>Dodatek łączy się wyłącznie z adresami URL czasopism OJS skonfigurowanymi przez użytkownika.</li>
+<li>Gdy dla czasopisma skonfigurowano klucz API, jest on przesyłany wyłącznie na serwer tego czasopisma w nagłówku HTTP <code>Authorization: Bearer &lt;key&gt;</code>.</li>
+<li>Nie są zbierane żadne dane telemetryczne, analityczne ani śledzące przez podmioty trzecie.</li>
+<li>Ustawienia lokalne są zapisywane w katalogu konfiguracji użytkownika NVDA (<code>ojs_monitor_storage.json</code>). W trybie bezpiecznym NVDA lub gdy zapis na dysku jest niedozwolony (<code>shouldWriteToDisk()</code> zwraca <code>False</code>), dodatek powstrzymuje się od zapisywania na dysku.</li>
+</ul>
+
+<h3 id="limitations">11. Ograniczenia</h3>
+<ul>
+<li><strong>Panel prywatny</strong> oraz <strong>Przeglądarka numerów</strong> korzystają z interfejsu OJS 3.x REST API (<code>/api/v1/submissions</code> oraz <code>/api/v1/issues</code>). Starsze instalacje OJS 2.x lub czasopisma z wyłączonym interfejsem REST API korzystają awaryjnie z kanałów RSS/Atom dla publicznych artykułów.</li>
+<li><strong>Wyszukiwanie globalne</strong> wykonuje jedno lekkie zapytanie na czasopismo (kanał RSS2 dla czasopism publicznych lub <code>/api/v1/submissions</code>, gdy ustawiono klucz API), więc zakres wyszukiwania zależy od pozycji udostępnianych przez kanał lub API danego czasopisma.</li>
+<li><strong>Automatyczne powiadomienia o aktualizacjach w tle</strong> są zarezerwowane w ustawieniach globalnych dla przyszłego wydania i nie wysyłają jeszcze powiadomień w tle.</li>
+</ul>
+
+<h3 id="troubleshooting">12. Rozwiązywanie problemów</h3>
+<ul>
+<li><strong>Uwierzytelnianie nie powiodło się (HTTP 401)</strong>: Twój klucz API jest nieprawidłowy lub wygasł. Wygeneruj nowy klucz API w swoim profilu OJS i zaktualizuj go w ustawieniach NVDA.</li>
+<li><strong>Odmowa dostępu (HTTP 403)</strong>: Twoje konto OJS lub klucz API nie ma uprawnień do dostępu do żądanego punktu końcowego.</li>
+<li><strong>Nieprawidłowy adres URL. Użyj http:// lub https://</strong>: Upewnij się, że adres czasopisma zaczyna się od <code>https://</code> (lub <code>http://</code>) i zawiera prawidłową nazwę domeny.</li>
+<li><strong>Nie znaleziono kanału RSS</strong>: Niektóre czasopisma wyłączają wtyczkę WebFeedGatewayPlugin. Jeśli potrzebujesz wyłącznie publicznego czytania, spróbuj podać bezpośredni adres URL kanału RSS lub Atom czasopisma, albo skonfiguruj klucz API, jeśli posiadasz konto.</li>
+<li><strong>Błąd połączenia / Przekroczenie czasu oczekiwania</strong>: Sprawdź swoje połączenie z Internetem lub zweryfikuj w przeglądarce, czy serwer czasopisma jest obecnie dostępny.</li>
+</ul>
+
+<h3 id="license">13. Licencja i autor</h3>
+<ul>
+<li><strong>Wersja</strong>: 1.0.0</li>
+<li><strong>Autor</strong>: Melhym Quemel (<a href="mailto:mpquemel@gmail.com">mpquemel@gmail.com</a>)</li>
+<li><strong>Repozytorium</strong>: <a href="https://github.com/mpquemel/ojs-monitor">https://github.com/mpquemel/ojs-monitor</a></li>
+<li><strong>Licencja</strong>: GNU General Public License v2.0 (GPL-2.0)</li>
+</ul>
+</main>
+<footer>
+<p>OJS Monitor Reader 1.0.0 — Melhym Quemel · GNU General Public License v2.0</p>
+</footer>
+</body>
+</html>

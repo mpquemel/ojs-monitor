@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="قراءة ميسّرة ولوحة خاصة للمخطوطات المقدمة وبحث شامل في المجلات العلمية القائمة على OJS عبر NVDA">
+<title>OJS Monitor Reader — دليل المستخدم</title>
+<style>
+:root { --bg:#ffffff; --fg:#000000; --accent:#0a3570; --link:#0a3570; --focus:#b30000; --card:#f2f2f2; --border:#000000; }
+* { box-sizing: border-box; }
+html { font-size: 106%; }
+body { margin:0; background:var(--bg); color:var(--fg); font-family: Segoe UI, Tahoma, Verdana, Arial, sans-serif; line-height:1.75; }
+.skip-link { position:absolute; left:-9999px; top:auto; }
+.skip-link:focus { right:0; left:auto; top:0; background:#000; color:#fff; padding:0.6rem 1rem; z-index:100; }
+header { background:#000; color:#fff; padding:1.5rem 1rem; text-align:center; }
+header h1 { margin:0; font-size:2rem; }
+header p { margin:0.25rem 0 0; }
+nav { background:var(--card); border-bottom:2px solid var(--border); padding:0.75rem 1rem; }
+nav ul { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:0.75rem; justify-content:center; }
+main { max-width:52rem; margin:0 auto; padding:1.5rem 1rem 3rem; }
+h2 { font-size:1.8rem; border-bottom:3px solid #000; padding-bottom:0.3rem; margin-top:2rem; }
+h3 { font-size:1.4rem; margin-top:2rem; }
+h4 { font-size:1.15rem; margin-top:1.5rem; }
+a { color:var(--link); text-decoration:underline; }
+a:focus, button:focus { outline:3px solid var(--focus); outline-offset:2px; }
+:focus { outline:3px solid var(--focus); outline-offset:2px; }
+table { border-collapse:collapse; width:100%; margin:1rem 0; }
+th, td { border:1px solid #000; padding:0.5rem 0.7rem; text-align:right; vertical-align:top; }
+th { background:#000; color:#fff; }
+tr:nth-child(even) td { background:#f2f2f2; }
+code, kbd, pre { font-family:Consolas, "Courier New", monospace; }
+pre { background:var(--card); border:1px solid var(--border); padding:0.9rem; overflow-x:auto; direction:ltr; text-align:left; }
+ul, ol { padding-right:1.5rem; padding-left:0; }
+li { margin:0.35rem 0; }
+footer { border-top:2px solid #000; padding:1rem; text-align:center; }
+@media (prefers-reduced-motion: reduce) { * { transition:none !important; animation:none !important; } }
+@media (forced-colors: active) { body { background:Canvas; color:CanvasText; } a { color:LinkText; } }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">الانتقال إلى المحتوى الرئيسي</a>
+<header>
+<h1>OJS Monitor Reader</h1>
+<p>قراءة ميسّرة ولوحة خاصة للمخطوطات المقدمة وبحث شامل في المجلات العلمية القائمة على OJS عبر NVDA</p>
+</header>
+<nav aria-label="أقسام الدليل">
+<ul>
+<li><a href="#top">نظرة عامة</a></li>
+<li><a href="#requirements">المتطلبات</a></li>
+<li><a href="#installation">التثبيت</a></li>
+<li><a href="#commands">الأوامر</a></li>
+<li><a href="#configuration">الإعداد</a></li>
+<li><a href="#api-key">مفتاح API</a></li>
+<li><a href="#dashboard">لوحة التحكم</a></li>
+<li><a href="#global-search">البحث الشامل</a></li>
+<li><a href="#import-export">الاستيراد والتصدير</a></li>
+<li><a href="#privacy">الخصوصية</a></li>
+<li><a href="#troubleshooting">استكشاف الأخطاء</a></li>
+</ul>
+</nav>
+<main id="main">
+<h2 id="top">OJS Monitor Reader — دليل المستخدم</h2>
+<p><strong>الإصدار 1.0.0</strong> · المؤلف: <strong>Melhym Quemel</strong> — <a href="mailto:mpquemel@gmail.com">mpquemel@gmail.com</a> · <a href="https://github.com/mpquemel/ojs-monitor">صفحة المشروع</a></p>
+
+<h3 id="description">1. الوصف</h3>
+<p><strong>OJS Monitor Reader</strong> (<code>ojs_monitor</code>) هي إضافة لبرنامج NVDA تتيح قراءة ومراقبة والبحث في المجلات العلمية المبنية على منصة <strong>Open Journal Systems (OJS)</strong> بطريقة ميسّرة وتعتمد على لوحة المفاتيح.</p>
+<p>باختصار واحد فقط يمكنك:</p>
+<ul>
+<li>فتح <strong>لوحة تحكم OJS</strong> منظمة ومتوافقة تماماً مع قارئات الشاشة لأي مجلة مهيّأة.</li>
+<li>متابعة <strong>مخطوطاتك المقدمة الخاصة</strong> (عبر مفتاح API لإصدار OJS 3.x)، مجمّعة حسب مرحلة سير العمل التحريري، مع الحالة التحريرية، والتواريخ، ومعرّف DOI، وأرقام الصفحات، والكلمات المفتاحية، والموضوعات، والترخيص، وروابط ملفات PDF/النسخ النهائية، والملخصات القابلة للتوسيع.</li>
+<li>تصفح <strong>أعداد المجلة المنشورة</strong> وقراءة أحدث المقالات عبر واجهات OJS REST API أو خلاصات RSS/Atom.</li>
+<li>تشغيل <strong>بحث شامل متوازٍ</strong> عبر المجلات المراقَبة أو جميع المجلات المسجلة، مع مرشحات اختيارية للسنة والحقول.</li>
+<li>التحقق من روابط المجلات ومفاتيح API مباشرةً من إعدادات NVDA، واستيراد قائمة مجلاتك أو تصديرها بتنسيق JSON دون كشف مفاتيح API افتراضياً.</li>
+</ul>
+
+<h3 id="requirements">2. المتطلبات</h3>
+<ul>
+<li><strong>NVDA 2026.1 أو أحدث</strong> (Python 3.13، إصدار 64 بت).</li>
+<li><strong>Windows 10 أو أحدث</strong>.</li>
+<li><strong>اتصال نشط بالإنترنت</strong> للوصول إلى مجلات OJS المهيّأة.</li>
+<li><strong>مفتاح API لإصدار OJS 3.x</strong> (اختياري — مطلوب فقط لعرض المخطوطات المقدمة الخاصة).</li>
+</ul>
+
+<h3 id="installation">3. التثبيت</h3>
+<ol>
+<li>نزّل حزمة <code>ojs_monitor-1.0.0.nvda-addon</code>.</li>
+<li>افتح الملف مباشرةً، أو انتقل إلى <strong>قائمة NVDA ← أدوات ← متجر الإضافات ← التثبيت من مصدر خارجي</strong> وحدد الملف الذي تم تنزيله.</li>
+<li>أكّد رسالة التثبيت وأعد تشغيل NVDA عند الطلب.</li>
+</ol>
+
+<h3 id="commands">4. الأوامر واختصارات لوحة المفاتيح</h3>
+<table>
+<thead>
+<tr><th scope="col">الاختصار</th><th scope="col">الفئة</th><th scope="col">الإجراء</th></tr>
+</thead>
+<tbody>
+<tr><td><kbd dir="ltr">NVDA+Shift+O</kbd></td><td>OJS Monitor</td><td>يفتح مربع حوار اختيار المجلة والبحث الشامل في OJS Monitor.</td></tr>
+</tbody>
+</table>
+<p>يمكنك تخصيص هذا الاختصار في أي وقت من <strong>قائمة NVDA ← تفضيلات ← تخصيص اختصارات NVDA ← OJS Monitor</strong>.</p>
+
+<h3 id="configuration">5. الإعداد خطوة بخطوة</h3>
+<ol>
+<li>افتح إعدادات NVDA بالضغط على <kbd dir="ltr">NVDA+N</kbd>، ثم <kbd dir="ltr">P</kbd>، ثم <kbd dir="ltr">S</kbd> (أو <kbd dir="ltr">NVDA+Control+G</kbd>).</li>
+<li>من قائمة الفئات، اختر <strong>OJS Monitor — المدير</strong>.</li>
+<li>ضمن <strong>الإعدادات العامة</strong>، اضبط تفضيلات المراقبة التلقائية والفاصل الزمني للفحص (بالدقائق، من 1 إلى 1440).</li>
+<li>ضمن <strong>المجلات المسجلة</strong>، انقر على <strong>إضافة</strong> (أو اضغط <kbd dir="ltr">Alt+ض</kbd>) لتسجيل أول مجلة.</li>
+<li>املأ حقول مربع الحوار:
+<ul>
+<li><strong>اسم المجلة</strong>: اسم واضح للمجلة، على سبيل المثال: <code dir="ltr">Brazilian Journal of Information Science</code>.</li>
+<li><strong>رابط URL</strong>: العنوان الأساسي لمجلة OJS ويبدأ بـ <code dir="ltr">http://</code> أو <code dir="ltr">https://</code>، على سبيل المثال: <code dir="ltr">https://revistas.example.edu/index.php/bjis</code>.</li>
+<li><strong>مفتاح API (اختياري)</strong>: الصق مفتاح OJS API الشخصي الخاص بك إذا كنت ترغب في متابعة مخطوطاتك المقدمة. اتركه فارغاً للقراءة العامة فقط.</li>
+<li><strong>مراقبة التحديثات</strong>: أبقِ الخيار محدداً لتضمين هذه المجلة عند البحث في &laquo;المجلات المراقَبة فقط&raquo;.</li>
+</ul>
+</li>
+<li>انقر على <strong>اختبار الاتصال / التحقق من مفتاح API</strong> للتأكد فوراً من إمكانية الوصول إلى المجلة ومن قبول مفتاح API.</li>
+<li>اضغط <strong>موافق</strong> لإضافة المجلة، ثم اضغط <strong>موافق</strong> في إعدادات NVDA للحفظ.</li>
+</ol>
+<p>يمكنك تحديد أي مجلة مسجلة في القائمة واستخدام <strong>تحرير</strong> أو <strong>إزالة</strong> (يطلب التأكيد مع ذكر اسم المجلة) أو <strong>اختبار المحدد</strong> في أي وقت.</p>
+
+<h3 id="api-key">6. كيفية الحصول على مفتاح OJS API</h3>
+<p>مفتاح API <strong>اختياري</strong> لقراءة الأعداد العامة وأحدث المقالات، و<strong>مطلوب</strong> لعرض قسم <strong>مخطوطاتي المقدمة</strong> في اللوحة الخاصة.</p>
+<p>لإنشاء مفتاح API في مجلة تعمل بإصدار OJS 3.x:</p>
+<ol>
+<li>سجّل الدخول إلى موقع المجلة عبر متصفح الويب باستخدام حسابك كمؤلف أو محكّم أو محرر.</li>
+<li>افتح ملفك الشخصي (عادةً من القائمة العلوية ← <strong>تحرير الملف الشخصي</strong>).</li>
+<li>انتقل إلى تبويب <strong>مفتاح API</strong>.</li>
+<li>فعّل خيار السماح بالوصول إلى API وانقر على <strong>إنشاء مفتاح API جديد</strong> (أو انسخ المفتاح الحالي).</li>
+<li>احفظ ملفك الشخصي على موقع المجلة.</li>
+<li>الصق المفتاح في حقل <strong>مفتاح API (اختياري)</strong> ضمن <strong>إعدادات NVDA ← OJS Monitor — المدير</strong>.</li>
+<li>انقر على <strong>اختبار الاتصال / التحقق من مفتاح API</strong> للتأكد من أن الخادم يعيد استجابة صالحة (دون خطأ HTTP 401 أو 403).</li>
+</ol>
+
+<h3 id="dashboard">7. استخدام لوحة تحكم OJS</h3>
+<p>اضغط <kbd dir="ltr">NVDA+Shift+O</kbd> لفتح مربع حوار <strong>OJS Monitor — القارئ</strong>، واختر مجلة، ثم اضغط <kbd dir="ltr">Enter</kbd> (أو انقر على <strong>قراءة / تصفح</strong>).</p>
+
+<h4>7.1 قراءة مجلة باستخدام مفتاح API (اللوحة الخاصة)</h4>
+<p>عندما تحتوي المجلة المختارة على مفتاح API مهيّأ، يفتح OJS Monitor <strong>اللوحة الخاصة</strong> مباشرةً في نافذة HTML ميسّرة قابلة للتصفح في NVDA بعنوان <code>&lt;اسم المجلة&gt; — لوحة تحكم OJS</code>.</p>
+<p>تُنظم اللوحة بتسلسل هرمي صارم للعناوين (<code>h1</code> للمجلة، <code>h2</code> لكل قسم، <code>h3</code> لكل عنصر) ودون أي رموز تعبيرية تزيينية:</p>
+<ul>
+<li><strong>الترويسة</strong>: اسم المجلة، ورابط URL القابل للنقر، ومؤشر الوضع (<code>اللوحة الخاصة</code>)، وتاريخ ووقت الاستعلام منسّقَين وفق لغة NVDA لديك، ووصف المجلة عند توفره.</li>
+<li><strong>القسم 1 — مخطوطاتي المقدمة</strong> (يظهر أولاً):
+<ul>
+<li>يعرض ملخصاً لعدد الطلبات حسب المرحلة (على سبيل المثال: <code>3 طلبات تقديم: 1 في التحكيم الخارجي، 2 في الإنتاج والنشر</code>).</li>
+<li>يعرض المخطوطات المقدمة مجمّعة حسب مرحلة سير العمل. يتضمن كل إدخال رقم الطلب <code dir="ltr">#id</code> ورابط سير العمل، والمؤلفين، ومرحلة سير العمل وتسمية الحالة، وتاريخ التقديم، وتاريخ آخر نشاط، وملخصاً قابلاً للتوسيع (<strong>قراءة الملخص الكامل</strong>)، وكذلك — متى ما وفّرها OJS 3.x — تاريخ النشر، ومعرّف DOI، والصفحات، واللغة، والكلمات المفتاحية، والموضوعات، ورابط النشر، ورابط الترخيص، والروابط المباشرة لملفات PDF والنسخ النهائية.</li>
+</ul>
+</li>
+<li><strong>القسم 2 — أحدث المقالات في المجلة</strong> (يظهر بعد المخطوطات المقدمة):
+<ul>
+<li>يعرض عدد المقالات وكل منشور حديث مع عنوان قابل للنقر، والمؤلفين، وتاريخ النشر، والموجز، والملخص الكامل القابل للتوسيع. (وعندما تأتي البيانات من واجهة برمجة OJS، تظهر الملخص الكامل القابل للتوسيع؛ أما تغذية RSS/Atom فتوفر الموجز فقط غالبًا)</li>
+</ul>
+</li>
+</ul>
+
+<h4>7.2 قراءة مجلة بدون مفتاح API (متصفح الأعداد والبديل عبر الخلاصات)</h4>
+<ol>
+<li>تستعلم الإضافة عن الأعداد المنشورة للمجلة عبر واجهة OJS REST API.</li>
+<li>إذا كانت الأعداد متاحة، يُفتح مربع حوار <strong>اختر العدد للقراءة</strong>. اختر عدداً واضغط <kbd dir="ltr">Enter</kbd> لتحميل مقالاته في اللوحة.</li>
+<li>إذا كانت المجلة تقيّد واجهة API لأرشيف الأعداد (بإرجاع قائمة فارغة دون خطأ في الشبكة)، يعلن NVDA <em>&laquo;الأرشيف مقيّد. جارٍ تحميل أحدث المقالات...&raquo;</em> ويحمّل أحدث المقالات تلقائياً من خلاصة RSS/Atom الخاصة بالمجلة.</li>
+<li>إذا حدث خطأ فعلي في الشبكة أو الخادم (انتهاء المهلة، فشل DNS، خطأ HTTP 500)، يعلن NVDA الخطأ الدقيق بدلاً من الادعاء بأن الأرشيف مقيّد.</li>
+</ol>
+
+<h4>7.3 التنقل في اللوحة باستخدام وضع التصفح في NVDA</h4>
+<p>داخل نافذة اللوحة، استخدم مفاتيح وضع التصفح القياسية في NVDA:</p>
+<ul>
+<li><kbd dir="ltr">H</kbd> / <kbd dir="ltr">Shift+H</kbd>: الانتقال بين العناوين.</li>
+<li><kbd dir="ltr">2</kbd>: القفز بين الأقسام الرئيسية (<em>مخطوطاتي المقدمة</em>، <em>أحدث المقالات في المجلة</em>).</li>
+<li><kbd dir="ltr">3</kbd>: الانتقال من مخطوطة أو مقالة إلى التالية.</li>
+<li><kbd dir="ltr">K</kbd>: الانتقال إلى الروابط (صفحات المقالات، صفحات سير العمل، ملفات PDF، التراخيص).</li>
+<li><kbd dir="ltr">Enter</kbd> أو <kbd>مسافة</kbd> على <strong>قراءة الملخص الكامل</strong>: توسيع الملخص أو طيّه.</li>
+<li><kbd dir="ltr">Escape</kbd>: إغلاق نافذة اللوحة.</li>
+</ul>
+
+<h3 id="global-search">8. البحث الشامل والمرشحات</h3>
+<p>يتيح لك البحث الشامل الاستعلام من عدة مجلات بالتوازي باستخدام طلب شبكة واحد خفيف لكل مجلة.</p>
+<h4>مثال خطوة بخطوة</h4>
+<ol>
+<li>اضغط <kbd dir="ltr">NVDA+Shift+O</kbd>.</li>
+<li>انقر على <strong>بحث شامل...</strong> (أو اضغط <kbd dir="ltr">Alt+ب</kbd>).</li>
+<li>في <strong>محرك بحث OJS</strong>:
+<ul>
+<li><strong>مصطلح البحث</strong>: اكتب كلمة مفتاحية أو عبارة، مثل <code dir="ltr">accessibility</code>.</li>
+<li><strong>تصفية حسب السنة (اختياري، مثل 2026)</strong>: اتركه فارغاً لجميع السنوات، أو أدخل سنة من أربعة أرقام مثل <code dir="ltr">2026</code>.</li>
+<li><strong>نطاق البحث</strong>: اختر <strong>المجلات المراقَبة فقط</strong> أو <strong>جميع المجلات المسجلة</strong>.</li>
+<li><strong>البحث في الحقول</strong>: حدد أو ألغِ تحديد <strong>العنوان</strong> و<strong>المؤلفون</strong> و<strong>الموجز</strong> و<strong>الملخص</strong> (تكون الأربعة محددة افتراضياً).</li>
+</ul>
+</li>
+<li>اضغط <kbd dir="ltr">Enter</kbd>. يعلن NVDA بدء البحث ويبقى هادئاً حتى يكتمل، ثم يعلن إجمالي النتائج المطابقة وأي أخطاء في المجلات.</li>
+<li>تُفتح النتائج في نافذة HTML ميسّرة:
+<ul>
+<li>تعرض الترويسة المصطلح المبحوث عنه، والمرشحات النشطة، وإجمالي النتائج المطابقة، ووقت الاستعلام.</li>
+<li>تحصل كل مجلة على قسم <code>h2</code> يوضّح حالتها بدقة: <code>تم العثور على N</code> أو <code>لم يُعثر على نتائج (0)</code> أو <code>خطأ في الشبكة: &lt;السبب&gt;</code> — ولا يتم إخفاء المجلات التي فشلت بصمت أبداً.</li>
+<li>تُرتب المقالات المطابقة زمنياً (الأحدث أولاً) مع روابط <code>h3</code> والمؤلفين والتواريخ والموجزات والملخصات القابلة للتوسيع.</li>
+</ul>
+</li>
+</ol>
+
+<h3 id="import-export">9. استيراد قوائم المجلات وتصديرها</h3>
+<p>في <strong>إعدادات NVDA ← OJS Monitor — المدير</strong>:</p>
+<ul>
+<li><strong>تصدير قائمة...</strong>: يحفظ المجلات المسجلة في ملف <code dir="ltr">.json</code> ويعلمك بعدد المجلات التي تم تصديرها.
+<ul>
+<li><strong>الإعداد الأمني الافتراضي</strong>: تُستبعد مفاتيح API من الملفات المُصدّرة افتراضياً لتتمكن من مشاركة قائمة مجلاتك بأمان. لا تحدد خيار <strong>تضمين مفاتيح API عند التصدير</strong> إلا عند إنشاء نسخة احتياطية شخصية خاصة.</li>
+</ul>
+</li>
+<li><strong>استيراد قائمة...</strong>: يحمّل المجلات من ملف <code dir="ltr">.json</code> ويتحقق من صحة الروابط ويتخطى التكرارات ويعلمك بعدد المجلات الجديدة التي تم استيرادها.</li>
+</ul>
+<p>مثال على بنية JSON:</p>
+<pre dir="ltr"><code>[
+    {
+        "name": "Brazilian Journal of Information Science",
+        "url": "https://revistas.example.edu/index.php/bjis",
+        "enabled": true
+    }
+]</code></pre>
+
+<h3 id="privacy">10. الخصوصية واستخدام الشبكة</h3>
+<ul>
+<li>لا تتصل الإضافة إلا بروابط مجلات OJS التي تقوم بتهيئتها صراحةً.</li>
+<li>عند ضبط مفتاح API لمجلة ما، يُرسل حصرياً إلى خادم تلك المجلة عبر ترويسة HTTP <code dir="ltr">Authorization: Bearer &lt;key&gt;</code>.</li>
+<li>لا يتم جمع أي بيانات قياس عن بُعد أو تحليلات أو تتبع خارجي من أطراف ثالثة.</li>
+<li>تُحفظ الإعدادات المحلية في مجلد إعدادات مستخدم NVDA لديك (<code dir="ltr">ojs_monitor_storage.json</code>). في الوضع الآمن لـ NVDA أو عندما تكون الكتابة على القرص غير مسموح بها (عندما تعيد <code dir="ltr">shouldWriteToDisk()</code> القيمة <code dir="ltr">False</code>)، تمتنع الإضافة عن الكتابة على القرص.</li>
+</ul>
+
+<h3 id="limitations">11. القيود</h3>
+<ul>
+<li>تعتمد <strong>اللوحة الخاصة</strong> و<strong>متصفح الأعداد</strong> على واجهة OJS 3.x REST API (<code dir="ltr">/api/v1/submissions</code> و<code dir="ltr">/api/v1/issues</code>). أما إصدارات OJS 2.x الأقدم أو المجلات التي تعطل واجهات REST API فتعود تلقائياً إلى خلاصات RSS/Atom للمقالات العامة.</li>
+<li>يُنفّذ <strong>البحث الشامل</strong> طلباً خفيفاً واحداً لكل مجلة (خلاصة RSS2 للمجلات العامة، أو <code dir="ltr">/api/v1/submissions</code> عند تعيين مفتاح API)، لذلك يعتمد نطاق البحث على العناصر التي توفرها خلاصة أو واجهة API الخاصة بكل مجلة.</li>
+<li><strong>إشعارات التحديث التلقائي في الخلفية</strong> محجوزة في الإعدادات العامة لإصدار مستقبلي ولا ترسل تنبيهات منبثقة في الخلفية بعد.</li>
+</ul>
+
+<h3 id="troubleshooting">12. استكشاف الأخطاء وإصلاحها</h3>
+<ul>
+<li><strong>فشلت المصادقة (HTTP 401)</strong>: مفتاح API الخاص بك غير صالح أو منتهي الصلاحية. أنشئ مفتاح API جديداً في ملفك الشخصي على OJS وحدّثه في إعدادات NVDA.</li>
+<li><strong>تم رفض الوصول (HTTP 403)</strong>: لا يملك حسابك على OJS أو مفتاح API صلاحية الوصول إلى نقطة النهاية المطلوبة.</li>
+<li><strong>رابط URL غير صالح. استخدم http:// أو https://</strong>: تأكد من أن عنوان المجلة يبدأ بـ <code dir="ltr">https://</code> (أو <code dir="ltr">http://</code>) ويتضمن اسم نطاق صالحاً.</li>
+<li><strong>لم يتم العثور على خلاصة RSS</strong>: تعطل بعض المجلات إضافة WebFeedGatewayPlugin. جرّب توجيه رابط المجلة مباشرةً إلى رابط خلاصة RSS أو Atom الخاصة بها إذا كنت تحتاج القراءة العامة فقط، أو اضبط مفتاح API إذا كان لديك حساب.</li>
+<li><strong>خطأ في الاتصال / انتهاء المهلة</strong>: تحقق من اتصالك بالإنترنت أو تأكد في المتصفح من أن خادم المجلة يعمل حالياً.</li>
+</ul>
+
+<h3 id="license">13. الترخيص والمؤلف</h3>
+<ul>
+<li><strong>الإصدار</strong>: 1.0.0</li>
+<li><strong>المؤلف</strong>: Melhym Quemel (<a href="mailto:mpquemel@gmail.com">mpquemel@gmail.com</a>)</li>
+<li><strong>المستودع</strong>: <a href="https://github.com/mpquemel/ojs-monitor">https://github.com/mpquemel/ojs-monitor</a></li>
+<li><strong>الترخيص</strong>: رخصة جنو العمومية الإصدار 2.0 — GNU General Public License v2.0 (GPL-2.0)</li>
+</ul>
+</main>
+<footer>
+<p>OJS Monitor Reader 1.0.0 — Melhym Quemel · GNU General Public License v2.0</p>
+</footer>
+</body>
+</html>

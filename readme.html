@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Accessible reading, private submissions dashboard, and global search for OJS scientific journals in NVDA">
+<title>OJS Monitor Reader — User Manual</title>
+<style>
+:root { --bg:#ffffff; --fg:#000000; --accent:#0a3570; --link:#0a3570; --focus:#b30000; --card:#f2f2f2; --border:#000000; }
+* { box-sizing: border-box; }
+html { font-size: 106%; }
+body { margin:0; background:var(--bg); color:var(--fg); font-family: Segoe UI, Tahoma, Verdana, Arial, sans-serif; line-height:1.75; }
+.skip-link { position:absolute; left:-9999px; top:auto; }
+.skip-link:focus { left:0; top:0; background:#000; color:#fff; padding:0.6rem 1rem; z-index:100; }
+header { background:#000; color:#fff; padding:1.5rem 1rem; text-align:center; }
+header h1 { margin:0; font-size:2rem; }
+header p { margin:0.25rem 0 0; }
+nav { background:var(--card); border-bottom:2px solid var(--border); padding:0.75rem 1rem; }
+nav ul { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:0.75rem; justify-content:center; }
+main { max-width:52rem; margin:0 auto; padding:1.5rem 1rem 3rem; }
+h2 { font-size:1.8rem; border-bottom:3px solid #000; padding-bottom:0.3rem; margin-top:2rem; }
+h3 { font-size:1.4rem; margin-top:2rem; }
+h4 { font-size:1.15rem; margin-top:1.5rem; }
+a { color:var(--link); text-decoration:underline; }
+a:focus, button:focus { outline:3px solid var(--focus); outline-offset:2px; }
+:focus { outline:3px solid var(--focus); outline-offset:2px; }
+table { border-collapse:collapse; width:100%; margin:1rem 0; }
+th, td { border:1px solid #000; padding:0.5rem 0.7rem; text-align:left; vertical-align:top; }
+th { background:#000; color:#fff; }
+tr:nth-child(even) td { background:#f2f2f2; }
+code, kbd, pre { font-family:Consolas, "Courier New", monospace; }
+pre { background:var(--card); border:1px solid var(--border); padding:0.9rem; overflow-x:auto; }
+ul, ol { padding-left:1.5rem; }
+li { margin:0.35rem 0; }
+footer { border-top:2px solid #000; padding:1rem; text-align:center; }
+@media (prefers-reduced-motion: reduce) { * { transition:none !important; animation:none !important; } }
+@media (forced-colors: active) { body { background:Canvas; color:CanvasText; } a { color:LinkText; } }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header>
+<h1>OJS Monitor Reader</h1>
+<p>Accessible reading, private submissions dashboard, and global search for OJS scientific journals in NVDA</p>
+</header>
+<nav aria-label="Manual sections">
+<ul>
+<li><a href="#top">Overview</a></li>
+<li><a href="#requirements">Requirements</a></li>
+<li><a href="#installation">Installation</a></li>
+<li><a href="#commands">Commands</a></li>
+<li><a href="#configuration">Configuration</a></li>
+<li><a href="#api-key">API Key</a></li>
+<li><a href="#dashboard">Dashboard</a></li>
+<li><a href="#global-search">Global Search</a></li>
+<li><a href="#import-export">Import &amp; Export</a></li>
+<li><a href="#privacy">Privacy</a></li>
+<li><a href="#troubleshooting">Troubleshooting</a></li>
+</ul>
+</nav>
+<main id="main">
+<h2 id="top">OJS Monitor Reader — User Manual</h2>
+<p><strong>Version 1.0.0</strong> · Author: <strong>Melhym Quemel</strong> — <a href="mailto:mpquemel@gmail.com">mpquemel@gmail.com</a> · <a href="https://github.com/mpquemel/ojs-monitor">Project page</a></p>
+
+<h3 id="description">1. Description</h3>
+<p><strong>OJS Monitor Reader</strong> (<code>ojs_monitor</code>) is an NVDA add-on that enables accessible, keyboard-first reading and searching of scientific journals built on the <strong>Open Journal Systems (OJS)</strong> platform.</p>
+<p>With a single shortcut, you can:</p>
+<ul>
+<li>Open a structured, screen-reader-friendly <strong>OJS Dashboard</strong> for any configured journal.</li>
+<li>Track your <strong>private manuscript submissions</strong> (via OJS 3.x API key), grouped by editorial workflow stage, complete with editorial status, dates, DOI, pages, keywords, subjects, license, PDF/galley links, and expandable abstracts.</li>
+<li>Browse <strong>published journal issues</strong> and read recent articles from OJS REST APIs or RSS/Atom feeds.</li>
+<li>Run a <strong>parallel global search</strong> across monitored or all registered journals, with optional year and field filters.</li>
+<li>Validate journal URLs and API keys directly from NVDA Settings, and import or export your journal list in JSON format without leaking API keys by default.</li>
+</ul>
+
+<h3 id="requirements">2. Requirements</h3>
+<ul>
+<li><strong>NVDA 2026.1 or later</strong> (Python 3.13, 64-bit).</li>
+<li><strong>Windows 10 or later</strong>.</li>
+<li><strong>Active Internet connection</strong> to reach the configured OJS journals.</li>
+<li>An <strong>OJS 3.x API key</strong> (optional — only required for viewing private submissions).</li>
+</ul>
+
+<h3 id="installation">3. Installation</h3>
+<ol>
+<li>Download the <code>ojs_monitor-1.0.0.nvda-addon</code> package.</li>
+<li>Open the file directly, or go to <strong>NVDA menu → Tools → Add-on Store → Install from external source</strong> and select the downloaded file.</li>
+<li>Confirm the installation prompt and restart NVDA when asked.</li>
+</ol>
+
+<h3 id="commands">4. Commands and Keyboard Shortcuts</h3>
+<table>
+<thead>
+<tr><th scope="col">Shortcut</th><th scope="col">Category</th><th scope="col">Action</th></tr>
+</thead>
+<tbody>
+<tr><td><kbd>NVDA+Shift+O</kbd></td><td>OJS Monitor</td><td>Opens the OJS Monitor journal selector and global search entry dialog.</td></tr>
+</tbody>
+</table>
+<p>You can customize this gesture at any time in <strong>NVDA menu → Preferences → Input Gestures → OJS Monitor</strong>.</p>
+
+<h3 id="configuration">5. Step-by-Step Configuration</h3>
+<ol>
+<li>Open NVDA Settings by pressing <kbd>NVDA+N</kbd>, then <kbd>P</kbd>, then <kbd>S</kbd> (or <kbd>NVDA+Control+G</kbd>).</li>
+<li>In the categories list, select <strong>OJS Monitor - Manager</strong>.</li>
+<li>Under <strong>Global Settings</strong>, adjust the check interval (in minutes, from 1 to 1440). The automatic monitoring option is reserved for a future release and currently does not trigger background checks.</li>
+<li>Under <strong>Registered Journals</strong>, click <strong>Add</strong> (or press <kbd>Alt+A</kbd>) to register your first journal.</li>
+<li>Fill in the dialog fields:
+<ul>
+<li><strong>Journal Name</strong>: A friendly name for the journal, for example: <code>Brazilian Journal of Information Science</code>.</li>
+<li><strong>URL</strong>: The base address of the OJS journal, starting with <code>http://</code> or <code>https://</code>, for example: <code>https://revistas.example.edu/index.php/bjis</code>.</li>
+<li><strong>API Key (Optional)</strong>: Paste your personal OJS API key if you want to monitor your own submissions. Leave empty for public reading only.</li>
+<li><strong>Monitor updates</strong>: Keep checked to include this journal when searching &ldquo;Only monitored journals&rdquo;.</li>
+</ul>
+</li>
+<li>Click <strong>Test Connection / Validate API Key</strong> to verify immediately that the journal is reachable and that the API key is accepted.</li>
+<li>Press <strong>OK</strong> to add the journal, then press <strong>OK</strong> in NVDA Settings to save.</li>
+</ol>
+<p>You can select any registered journal in the list and use <strong>Edit</strong>, <strong>Remove</strong> (asks confirmation with the journal&#x27;s name), or <strong>Test Selected</strong> at any time.</p>
+
+<h3 id="api-key">6. How to Obtain an OJS API Key</h3>
+<p>An API key is <strong>optional</strong> for reading public issues and latest articles, and <strong>required</strong> to display the <strong>My Submissions</strong> section in the Private Dashboard.</p>
+<p>To generate an API key in an OJS 3.x journal:</p>
+<ol>
+<li>Sign in to the journal website in your web browser with your author, reviewer, or editor account.</li>
+<li>Open your user profile (usually in the top-right menu → <strong>Edit Profile</strong>).</li>
+<li>Go to the <strong>API Key</strong> tab.</li>
+<li>Check the option to enable API access and click <strong>Generate new API key</strong> (or copy the existing secret).</li>
+<li>Save your profile on the journal website.</li>
+<li>Paste the key into the <strong>API Key (Optional)</strong> field in <strong>NVDA Settings → OJS Monitor - Manager</strong>.</li>
+<li>Click <strong>Test Connection / Validate API Key</strong> to confirm that the server returns a valid response (no HTTP 401 or 403 error).</li>
+</ol>
+
+<h3 id="dashboard">7. Using the OJS Dashboard</h3>
+<p>Press <kbd>NVDA+Shift+O</kbd> to open the <strong>OJS Monitor - Reader</strong> dialog, pick a journal, and press <kbd>Enter</kbd> (or click <strong>Read / Browse</strong>).</p>
+
+<h4>7.1 Reading a Journal with an API Key (Private Dashboard)</h4>
+<p>When the selected journal has an API key configured, OJS Monitor opens the <strong>Private Dashboard</strong> directly in an accessible NVDA browseable HTML window titled <code>&lt;Journal Name&gt; — OJS Dashboard</code>.</p>
+<p>The dashboard is organized with strict heading hierarchy (<code>h1</code> for the journal, <code>h2</code> for each section, <code>h3</code> for each item) and no decorative emojis:</p>
+<ul>
+<li><strong>Header</strong>: Journal name, clickable URL, mode indicator (<code>Private Dashboard</code>), consultation date and time formatted in your NVDA language, and journal description when available.</li>
+<li><strong>Section 1 — My Submissions</strong> (shown first):
+<ul>
+<li>Displays a stage summary count (for example: <code>3 submissions: 1 in External Review, 2 in Production</code>).</li>
+<li>Lists submissions grouped by workflow stage. Each entry includes submission <code>#id</code> and workflow link, authors, workflow stage and status label, submission date, last activity date, expandable abstract (<strong>Read Full Abstract</strong>), and — whenever provided by OJS 3.x — publication date, DOI, pages, language, keywords, subjects, published URL, license link, and direct galley/PDF links.</li>
+</ul>
+</li>
+<li><strong>Section 2 — Latest Articles from the Journal</strong> (shown after submissions):
+<ul>
+<li>Displays the article count and each recent publication with clickable title, authors, publication date, summary, and — when the data comes from the OJS issues API — an expandable full abstract (RSS/Atom feeds usually provide only the summary).</li>
+</ul>
+</li>
+</ul>
+
+<h4>7.2 Reading a Journal Without an API Key (Issue Browser &amp; Feed Fallback)</h4>
+<ol>
+<li>The add-on queries the journal&#x27;s published issues via the OJS REST API.</li>
+<li>If issues are listed, the <strong>Select Issue to Read</strong> dialog opens. Choose an issue and press <kbd>Enter</kbd> to load its articles in the dashboard.</li>
+<li>If the journal restricts its issues archive API (returning an empty list without network error), NVDA announces <em>&ldquo;Archives restricted. Loading latest articles...&rdquo;</em> and automatically loads the latest articles from the journal&#x27;s RSS/Atom feed.</li>
+<li>If a real network or server error occurs (timeout, DNS failure, HTTP 500), NVDA announces the exact error instead of claiming archives are restricted.</li>
+</ol>
+
+<h4>7.3 Navigating the Dashboard with NVDA Browse Mode</h4>
+<p>Inside the dashboard window, use standard NVDA Browse Mode keys:</p>
+<ul>
+<li><kbd>H</kbd> / <kbd>Shift+H</kbd>: Move between headings.</li>
+<li><kbd>2</kbd>: Jump between main sections (<em>My Submissions</em>, <em>Latest Articles from the Journal</em>).</li>
+<li><kbd>3</kbd>: Jump from one submission or article to the next.</li>
+<li><kbd>K</kbd>: Jump to links (article pages, workflow pages, PDF galleys, licenses).</li>
+<li><kbd>Enter</kbd> or <kbd>Space</kbd> on <strong>Read Full Abstract</strong>: Expand or collapse the abstract.</li>
+<li><kbd>Escape</kbd>: Close the dashboard window.</li>
+</ul>
+
+<h3 id="global-search">8. Global Search and Filters</h3>
+<p>Global search lets you query multiple journals in parallel using a single lean network request per journal.</p>
+<h4>Step-by-Step Example</h4>
+<ol>
+<li>Press <kbd>NVDA+Shift+O</kbd>.</li>
+<li>Click <strong>Search Global...</strong> (or press <kbd>Alt+S</kbd>).</li>
+<li>In <strong>OJS Search Engine</strong>:
+<ul>
+<li><strong>Term to find</strong>: Type a keyword or phrase, for example <code>accessibility</code>.</li>
+<li><strong>Year filter (optional, e.g. 2026)</strong>: Leave blank for all years, or enter a four-digit year such as <code>2026</code>.</li>
+<li><strong>Search Scope</strong>: Choose <strong>Only monitored journals</strong> or <strong>All registered journals</strong>.</li>
+<li><strong>Search in fields</strong>: Check or uncheck <strong>Title</strong>, <strong>Authors</strong>, <strong>Summary</strong>, and <strong>Abstract</strong> (all four are checked by default).</li>
+</ul>
+</li>
+<li>Press <kbd>Enter</kbd>. NVDA announces the start of the search and remains quiet until the search completes, then announces the total matches and any journal errors.</li>
+<li>The results open in an accessible HTML window:
+<ul>
+<li>Header shows the searched term, active filters, total matches, and consultation time.</li>
+<li>Each journal gets an <code>h2</code> section reporting its exact status: <code>N found</code>, <code>0 found</code>, or <code>network error: &lt;reason&gt;</code> — failed journals are never silently hidden.</li>
+<li>Matching articles are sorted chronologically (newest first) with <code>h3</code> links, authors, dates, summaries, and expandable abstracts.</li>
+</ul>
+</li>
+</ol>
+
+<h3 id="import-export">9. Importing and Exporting Journal Lists</h3>
+<p>In <strong>NVDA Settings → OJS Monitor - Manager</strong>:</p>
+<ul>
+<li><strong>Export List...</strong>: Saves your registered journals to a <code>.json</code> file and reports how many journals were exported.
+<ul>
+<li><strong>Security default</strong>: API keys are <strong>excluded</strong> from exported files by default so you can safely share your journal list. Only check <strong>Include API keys when exporting</strong> when creating a personal private backup.</li>
+</ul>
+</li>
+<li><strong>Import List...</strong>: Loads journals from a <code>.json</code> file, validates URLs, skips duplicates, and reports how many new journals were imported.</li>
+</ul>
+<p>Example JSON structure:</p>
+<pre><code>[
+    {
+        "name": "Brazilian Journal of Information Science",
+        "url": "https://revistas.example.edu/index.php/bjis",
+        "enabled": true
+    }
+]</code></pre>
+
+<h3 id="privacy">10. Privacy and Network Usage</h3>
+<ul>
+<li>The add-on only connects to the OJS journal URLs that you explicitly configure.</li>
+<li>When an API key is configured for a journal, it is sent exclusively to that journal&#x27;s server via the <code>Authorization: Bearer &lt;key&gt;</code> HTTP header.</li>
+<li>No telemetry, analytics, or external third-party tracking is performed.</li>
+<li>Local settings are stored in your NVDA user configuration directory (<code>ojs_monitor_storage.json</code>). In NVDA secure mode or when disk writes are disallowed (<code>shouldWriteToDisk()</code> returns <code>False</code>), the add-on refrains from writing to disk.</li>
+</ul>
+
+<h3 id="limitations">11. Limitations</h3>
+<ul>
+<li><strong>Private Dashboard</strong> and <strong>Issue Browser</strong> rely on the OJS 3.x REST API (<code>/api/v1/submissions</code> and <code>/api/v1/issues</code>). Older OJS 2.x installations or journals with disabled REST APIs will fall back to RSS/Atom feeds for public articles.</li>
+<li><strong>Global Search</strong> performs one lean request per journal (RSS2 feed for public journals, or <code>/api/v1/submissions</code> when an API key is set), so search coverage depends on the items exposed by each journal&#x27;s feed or API.</li>
+<li><strong>Automatic background update notifications</strong> are reserved in global settings for a future release and do not yet send background pop-up alerts.</li>
+</ul>
+
+<h3 id="troubleshooting">12. Troubleshooting</h3>
+<ul>
+<li><strong>Authentication failed (HTTP 401)</strong>: Your API key is invalid or expired. Generate a new API key in your OJS profile and update it in NVDA Settings.</li>
+<li><strong>Access denied (HTTP 403)</strong>: Your OJS account or API key does not have permission to access the requested endpoint.</li>
+<li><strong>Invalid URL. Use http:// or https://</strong>: Make sure the journal address starts with <code>https://</code> (or <code>http://</code>) and includes a valid domain name.</li>
+<li><strong>RSS Feed not found</strong>: Some journals disable the WebFeedGatewayPlugin. Try pointing the journal URL directly to its RSS or Atom feed URL if you only need public reading, or configure an API key if you have an account.</li>
+<li><strong>Connection error / Timeout</strong>: Check your internet connection or verify in a browser that the journal server is currently online.</li>
+</ul>
+
+<h3 id="license">13. License and Author</h3>
+<ul>
+<li><strong>Version</strong>: 1.0.0</li>
+<li><strong>Author</strong>: Melhym Quemel (<a href="mailto:mpquemel@gmail.com">mpquemel@gmail.com</a>)</li>
+<li><strong>Repository</strong>: <a href="https://github.com/mpquemel/ojs-monitor">https://github.com/mpquemel/ojs-monitor</a></li>
+<li><strong>License</strong>: GNU General Public License v2.0 (GPL-2.0)</li>
+</ul>
+</main>
+<h3 id="changelog">14. Changelog</h3>
+<h4>1.0.0 (2026-12-22)</h4>
+<p>First release on the NVDA Add-on Store.</p>
+<ul>
+<li>Accessible <strong>OJS Dashboard</strong> with private submissions first, grouped by workflow stage, followed by the latest articles from the journal.</li>
+<li><strong>Global search</strong> across monitored or all registered journals, with year and field filters, one request per journal and explicit per-journal status.</li>
+<li><strong>Settings panel</strong> with Test Connection / Validate API Key, Test Selected, URL validation and JSON import/export (API keys excluded by default).</li>
+<li><strong>17 interface languages</strong>: ar, de, en, es, fr, it, ja, ko, nl, pl, pt_BR, pt_PT, ru, sv, tr, zh_CN, zh_TW.</li>
+<li>Interface and documentation translated into 17 languages.</li>
+</ul>
+<footer>
+<p>OJS Monitor Reader 1.0.0 — Melhym Quemel · GNU General Public License v2.0</p>
+</footer>
+</body>
+</html>
