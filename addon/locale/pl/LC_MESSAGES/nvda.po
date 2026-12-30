@@ -1,0 +1,493 @@
+# OJS Monitor Reader NVDA Add-on Polish Translation
+# Copyright (C) 2026 Melhym Quemel
+# This file is distributed under the same license as the ojs_monitor package.
+msgid ""
+msgstr ""
+"Project-Id-Version: ojs_monitor 1.0.0\n"
+"Report-Msgid-Bugs-To: mpquemel@gmail.com\n"
+"POT-Creation-Date: 2026-12-22 16:00-0300\n"
+"PO-Revision-Date: 2026-12-22 19:30+0000\n"
+"Last-Translator: OJS Monitor Translation Team\n"
+"Language-Team: Polish <pl@li.org>\n"
+"Language: pl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+
+msgid "&API Key (Optional):"
+msgstr "Klucz &API (opcjonalny):"
+
+msgid "&Add"
+msgstr "&Dodaj"
+
+msgid "&Authors"
+msgstr "&Autorzy"
+
+msgid "&Available Issues:"
+msgstr "&Dostępne numery:"
+
+msgid "&Edit"
+msgstr "&Edytuj"
+
+msgid "&Import List..."
+msgstr "&Importuj listę..."
+
+msgid "&Journal Name:"
+msgstr "&Nazwa czasopisma:"
+
+msgid "&Monitor updates"
+msgstr "&Monitoruj aktualizacje"
+
+msgid "&Read / Browse"
+msgstr "&Czytaj / Przeglądaj"
+
+msgid "&Remove"
+msgstr "&Usuń"
+
+msgid "&Search Global..."
+msgstr "&Wyszukiwanie globalne..."
+
+msgid "&Term to find:"
+msgstr "&Szukane wyrażenie:"
+
+msgid "&Test Connection / Validate API Key"
+msgstr "&Testuj połączenie / Zweryfikuj klucz API"
+
+msgid "&Test Selected"
+msgstr "&Testuj wybrane"
+
+msgid "&URL:"
+msgstr "Adres &URL:"
+
+msgid "&Year filter (optional, e.g. 2026):"
+msgstr "Filtr &roku (opcjonalnie, np. 2026):"
+
+msgid "({})"
+msgstr "({})"
+
+msgid "0 found"
+msgstr "Znaleziono 0"
+
+msgid "1 article"
+msgstr "1 artykuł"
+
+msgid "1 found"
+msgstr "Znaleziono 1"
+
+msgid "1 submission: {}"
+msgstr "1 zgłoszenie: {}"
+
+msgid "A&bstract"
+msgstr "A&bstrakt"
+
+msgid "Abstract"
+msgstr "Abstrakt"
+
+msgid "Access denied (HTTP 403). Your API key lacks permission."
+msgstr "Odmowa dostępu (HTTP 403). Twój klucz API nie ma wymaganych uprawnień."
+
+msgid "Active"
+msgstr "Aktywne"
+
+msgid "Add New Journal"
+msgstr "Dodaj nowe czasopismo"
+
+msgid "All registered journals"
+msgstr "Wszystkie zarejestrowane czasopisma"
+
+msgid "An unknown error occurred."
+msgstr "Wystąpił nieznany błąd."
+
+msgid "Archives restricted. Loading latest articles..."
+msgstr "Dostęp do archiwum jest ograniczony. Ładowanie najnowszych artykułów..."
+
+msgid "Are you sure you want to remove the journal '{}'?"
+msgstr "Czy na pewno chcesz usunąć czasopismo '{}'?"
+
+msgid "Authentication failed (HTTP 401). Check your API key."
+msgstr "Uwierzytelnianie nie powiodło się (HTTP 401). Sprawdź swój klucz API."
+
+msgid "Author (Me)"
+msgstr "Autor (ja)"
+
+msgid "Author not specified"
+msgstr "Nie określono autora"
+
+msgid "Authors"
+msgstr "Autorzy"
+
+msgid "Authors:"
+msgstr "Autorzy:"
+
+msgid "Cancel"
+msgstr "Anuluj"
+
+msgid "Cannot write to disk in this mode."
+msgstr "Nie można zapisać na dysku w tym trybie."
+
+msgid "Check i&nterval (minutes):"
+msgstr "I&nterwał sprawdzania (minuty):"
+
+msgid "Checking archives for {}..."
+msgstr "Sprawdzanie archiwum dla {}..."
+
+msgid "Confirm"
+msgstr "Potwierdź"
+
+msgid "Connection Test"
+msgstr "Test połączenia"
+
+msgid "Connection error: {}"
+msgstr "Błąd połączenia: {}"
+
+msgid "Connection failed: {}"
+msgstr "Połączenie nie powiodło się: {}"
+
+msgid "Connection successful (OJS API reachable)."
+msgstr "Połączenie udane (API OJS jest dostępne)."
+
+msgid "Connection successful (journal website reachable)."
+msgstr "Połączenie udane (strona czasopisma jest dostępna)."
+
+msgid "Connection successful. API key is valid ({} submissions accessible)."
+msgstr "Połączenie udane. Klucz API jest prawidłowy (dostępnych zgłoszeń: {})."
+
+msgid "Connection successful. API key is valid."
+msgstr "Połączenie udane. Klucz API jest prawidłowy."
+
+msgid "Consulted at:"
+msgstr "Data sprawdzenia:"
+
+msgid "Copyediting"
+msgstr "Redakcja językowa"
+
+msgid "DOI:"
+msgstr "DOI:"
+
+msgid "E&xport List..."
+msgstr "E&ksportuj listę..."
+
+msgid "Edit Journal"
+msgstr "Edytuj czasopismo"
+
+msgid "Enable a&utomatic monitoring"
+msgstr "Włącz &automatyczne monitorowanie"
+
+msgid "Error"
+msgstr "Błąd"
+
+msgid "Error loading issues for {}: {}"
+msgstr "Błąd ładowania numerów dla {}: {}"
+
+msgid "Error loading {}: {}"
+msgstr "Błąd ładowania {}: {}"
+
+msgid "Error:"
+msgstr "Błąd:"
+
+msgid "Error: {}"
+msgstr "Błąd: {}"
+
+msgid "Export"
+msgstr "Eksport"
+
+msgid "Exported {} journals."
+msgstr "Wyeksportowano czasopism: {}."
+
+msgid "External Review"
+msgstr "Recenzja zewnętrzna"
+
+msgid "File"
+msgstr "Plik"
+
+msgid "Files:"
+msgstr "Pliki:"
+
+msgid "Global Settings"
+msgstr "Ustawienia globalne"
+
+msgid "HTTP error {}: {}"
+msgstr "Błąd HTTP {}: {}"
+
+msgid "Import"
+msgstr "Import"
+
+msgid "Imported {} journals."
+msgstr "Zaimportowano czasopism: {}."
+
+msgid "Include API keys &when exporting"
+msgstr "Dołącz klucze API podczas ekspor&tu"
+
+msgid "Institutional"
+msgstr "Instytucjonalny"
+
+msgid "Invalid URL."
+msgstr "Nieprawidłowy adres URL."
+
+msgid "Invalid URL. Use http:// or https://"
+msgstr "Nieprawidłowy adres URL. Użyj http:// lub https://"
+
+msgid "Invalid issue data received from server."
+msgstr "Otrzymano nieprawidłowe dane numeru z serwera."
+
+msgid "Invalid response format from server."
+msgstr "Nieprawidłowy format odpowiedzi z serwera."
+
+msgid "Issue #{}"
+msgstr "Numer #{}"
+
+msgid "Issue Articles"
+msgstr "Artykuły w numerze"
+
+msgid "Issue Content"
+msgstr "Zawartość numeru"
+
+msgid "Issue Reader"
+msgstr "Czytnik numerów"
+
+msgid "Journal"
+msgstr "Czasopismo"
+
+msgid "Journal '{}' added."
+msgstr "Dodano czasopismo '{}'."
+
+msgid "Journal '{}' removed."
+msgstr "Usunięto czasopismo '{}'."
+
+msgid "Journal '{}' updated."
+msgstr "Zaktualizowano czasopismo '{}'."
+
+msgid "Journal name is required."
+msgstr "Nazwa czasopisma jest wymagana."
+
+msgid "Keywords:"
+msgstr "Słowa kluczowe:"
+
+msgid "Language:"
+msgstr "Język:"
+
+msgid "Last Activity:"
+msgstr "Ostatnia aktywność:"
+
+msgid "Latest Articles"
+msgstr "Najnowsze artykuły"
+
+msgid "Latest Articles from the Journal"
+msgstr "Najnowsze artykuły z czasopisma"
+
+msgid "License:"
+msgstr "Licencja:"
+
+msgid "Loading {}..."
+msgstr "Ładowanie {}..."
+
+msgid "Mode:"
+msgstr "Tryb:"
+
+msgid "My Submissions"
+msgstr "Moje zgłoszenia"
+
+msgid "Name"
+msgstr "Nazwa"
+
+msgid "No articles found."
+msgstr "Nie znaleziono artykułów."
+
+msgid "No journals configured."
+msgstr "Brak skonfigurowanych czasopism."
+
+msgid "No journals to search."
+msgstr "Brak czasopism do przeszukania."
+
+msgid "No matches found."
+msgstr "Nie znaleziono pasujących wyników."
+
+msgid "No matches in this journal."
+msgstr "Brak pasujących wyników w tym czasopiśmie."
+
+msgid "No new journals were imported."
+msgstr "Nie zaimportowano żadnych nowych czasopism."
+
+msgid "No {}"
+msgstr "Brak {}"
+
+msgid "Notice:"
+msgstr "Uwaga:"
+
+msgid "OJS Journal"
+msgstr "Czasopismo OJS"
+
+msgid "OJS Monitor"
+msgstr "OJS Monitor"
+
+msgid "OJS Monitor - Manager"
+msgstr "OJS Monitor — Menedżer"
+
+msgid "OJS Monitor - Reader"
+msgstr "OJS Monitor — Czytnik"
+
+msgid "OJS Monitor: Read journals or Search"
+msgstr "OJS Monitor: Czytaj czasopisma lub wyszukuj"
+
+msgid "OJS Search Engine"
+msgstr "Wyszukiwarka OJS"
+
+msgid "Only monitored journals"
+msgstr "Tylko monitorowane czasopisma"
+
+msgid "Pages:"
+msgstr "Strony:"
+
+msgid "Paused"
+msgstr "Wstrzymane"
+
+msgid "Private Dashboard"
+msgstr "Panel prywatny"
+
+msgid "Processing"
+msgstr "Przetwarzanie"
+
+msgid "Production"
+msgstr "Produkcja"
+
+msgid "Published"
+msgstr "Opublikowano"
+
+msgid "Published URL:"
+msgstr "Adres publikacji:"
+
+msgid "Published on:"
+msgstr "Data publikacji:"
+
+msgid "RSS Feed not found."
+msgstr "Nie znaleziono kanału RSS."
+
+msgid "Re&gistered Journals:"
+msgstr "&Zarejestrowane czasopisma:"
+
+msgid "Read Full Abstract"
+msgstr "Czytaj pełny abstrakt"
+
+msgid "S&ummary"
+msgstr "&Podsumowanie"
+
+msgid "Search &Scope"
+msgstr "&Zakres wyszukiwania"
+
+msgid "Search Results"
+msgstr "Wyniki wyszukiwania"
+
+msgid "Search complete: {} matches found in {} journals ({} errors)."
+msgstr "Wyszukiwanie zakończone: znaleziono {} wyników w {} czasopismach (błędów: {})."
+
+msgid "Search complete: {} matches found in {} journals."
+msgstr "Wyszukiwanie zakończone: znaleziono {} wyników w {} czasopismach."
+
+msgid "Search in fields"
+msgstr "Szukaj w polach"
+
+msgid "Search: {} — OJS Dashboard"
+msgstr "Wyszukiwanie: {} — Panel OJS"
+
+msgid "Searched fields:"
+msgstr "Przeszukiwane pola:"
+
+msgid "Searching '{}' across {} journals..."
+msgstr "Wyszukiwanie '{}' w {} czasopismach..."
+
+msgid "Select Issue to Read"
+msgstr "Wybierz numer do czytania"
+
+msgid "Select a &journal:"
+msgstr "Wybierz &czasopismo:"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Status:"
+msgstr "Status:"
+
+msgid "Subjects:"
+msgstr "Tematy:"
+
+msgid "Submission (In Review)"
+msgstr "Zgłoszenie (w recenzji)"
+
+msgid "Submitted on:"
+msgstr "Data zgłoszenia:"
+
+msgid "Summary"
+msgstr "Podsumowanie"
+
+msgid "Summary:"
+msgstr "Podsumowanie:"
+
+msgid "Tit&le"
+msgstr "&Tytuł"
+
+msgid "Term:"
+msgstr "Wyrażenie:"
+
+msgid "Testing connection to {}..."
+msgstr "Testowanie połączenia z {}..."
+
+msgid "Testing connection..."
+msgstr "Testowanie połączenia..."
+
+msgid "Title"
+msgstr "Tytuł"
+
+msgid "URL"
+msgstr "URL"
+
+msgid "URL is required."
+msgstr "Adres URL jest wymagany."
+
+msgid "URL:"
+msgstr "URL:"
+
+msgid "Unexpected HTTP status {}."
+msgstr "Nieoczekiwany kod stanu HTTP {}."
+
+msgid "Unknown Journal"
+msgstr "Nieznane czasopismo"
+
+msgid "Untitled"
+msgstr "Bez tytułu"
+
+msgid "Vol {}"
+msgstr "Tom {}"
+
+msgid "Year filter:"
+msgstr "Filtr roku:"
+
+msgid "network error: {}"
+msgstr "błąd sieci: {}"
+
+msgid "{} articles"
+msgstr "Liczba artykułów: {}"
+
+msgid "{} found"
+msgstr "Znaleziono {}"
+
+msgid "{} in {}"
+msgstr "{} w: {}"
+
+msgid "{} journals reported errors."
+msgstr "Liczba czasopism, które zgłosiły błędy: {}."
+
+msgid "{} matches found across {} journals."
+msgstr "Znaleziono {} wyników w {} czasopismach."
+
+msgid "{} submissions: {}"
+msgstr "Zgłoszenia ({}): {}"
+
+msgid "{} — OJS Dashboard"
+msgstr "{} — Panel OJS"
+
+msgid "Connection test failed: {}"
+msgstr "Test połączenia nie powiódł się: {}"
+
+msgid "No submissions found."
+msgstr "Nie znaleziono zgłoszeń."

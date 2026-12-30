@@ -1,0 +1,493 @@
+# OJS Monitor Reader NVDA Add-on Korean Translation
+# Copyright (C) 2026 Melhym Quemel
+# This file is distributed under the same license as the ojs_monitor package.
+msgid ""
+msgstr ""
+"Project-Id-Version: ojs_monitor 1.0.0\n"
+"Report-Msgid-Bugs-To: mpquemel@gmail.com\n"
+"POT-Creation-Date: 2026-12-22 16:00-0300\n"
+"PO-Revision-Date: 2026-12-22 19:30+0000\n"
+"Last-Translator: OJS Monitor Localization Team\n"
+"Language-Team: Korean\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "&API Key (Optional):"
+msgstr "API 키(선택 사항)(&A):"
+
+msgid "&Add"
+msgstr "추가(&A)"
+
+msgid "&Authors"
+msgstr "저자(&A)"
+
+msgid "&Available Issues:"
+msgstr "사용 가능한 호(&A):"
+
+msgid "&Edit"
+msgstr "편집(&E)"
+
+msgid "&Import List..."
+msgstr "목록 가져오기(&I)..."
+
+msgid "&Journal Name:"
+msgstr "학술지 이름(&J):"
+
+msgid "&Monitor updates"
+msgstr "업데이트 모니터링(&M)"
+
+msgid "&Read / Browse"
+msgstr "읽기 / 찾아보기(&R)"
+
+msgid "&Remove"
+msgstr "제거(&R)"
+
+msgid "&Search Global..."
+msgstr "전체 검색(&S)..."
+
+msgid "&Term to find:"
+msgstr "검색어(&T):"
+
+msgid "&Test Connection / Validate API Key"
+msgstr "연결 테스트 / API 키 확인(&T)"
+
+msgid "&Test Selected"
+msgstr "선택 항목 테스트(&T)"
+
+msgid "&URL:"
+msgstr "URL(&U):"
+
+msgid "&Year filter (optional, e.g. 2026):"
+msgstr "연도 필터(선택 사항, 예: 2026)(&Y):"
+
+msgid "({})"
+msgstr "({})"
+
+msgid "0 found"
+msgstr "0건 발견"
+
+msgid "1 article"
+msgstr "논문 1편"
+
+msgid "1 found"
+msgstr "1건 발견"
+
+msgid "1 submission: {}"
+msgstr "투고 1건: {}"
+
+msgid "A&bstract"
+msgstr "초록(&B)"
+
+msgid "Abstract"
+msgstr "초록"
+
+msgid "Access denied (HTTP 403). Your API key lacks permission."
+msgstr "접근이 거부되었습니다(HTTP 403). API 키에 권한이 없습니다."
+
+msgid "Active"
+msgstr "활성"
+
+msgid "Add New Journal"
+msgstr "새 학술지 추가"
+
+msgid "All registered journals"
+msgstr "등록된 모든 학술지"
+
+msgid "An unknown error occurred."
+msgstr "알 수 없는 오류가 발생했습니다."
+
+msgid "Archives restricted. Loading latest articles..."
+msgstr "아카이브 접근이 제한되었습니다. 최신 논문을 불러오는 중..."
+
+msgid "Are you sure you want to remove the journal '{}'?"
+msgstr "학술지 '{}'을(를) 제거하시겠습니까?"
+
+msgid "Authentication failed (HTTP 401). Check your API key."
+msgstr "인증에 실패했습니다(HTTP 401). API 키를 확인하세요."
+
+msgid "Author (Me)"
+msgstr "저자(본인)"
+
+msgid "Author not specified"
+msgstr "저자 미지정"
+
+msgid "Authors"
+msgstr "저자"
+
+msgid "Authors:"
+msgstr "저자:"
+
+msgid "Cancel"
+msgstr "취소"
+
+msgid "Cannot write to disk in this mode."
+msgstr "이 모드에서는 디스크에 쓸 수 없습니다."
+
+msgid "Check i&nterval (minutes):"
+msgstr "확인 간격(분)(&N)"
+
+msgid "Checking archives for {}..."
+msgstr "{}의 아카이브를 확인하는 중..."
+
+msgid "Confirm"
+msgstr "확인"
+
+msgid "Connection Test"
+msgstr "연결 테스트"
+
+msgid "Connection error: {}"
+msgstr "연결 오류: {}"
+
+msgid "Connection failed: {}"
+msgstr "연결 실패: {}"
+
+msgid "Connection successful (OJS API reachable)."
+msgstr "연결 성공(OJS API에 연결할 수 있음)."
+
+msgid "Connection successful (journal website reachable)."
+msgstr "연결 성공(학술지 웹사이트에 연결할 수 있음)."
+
+msgid "Connection successful. API key is valid ({} submissions accessible)."
+msgstr "연결 성공. API 키가 유효합니다(투고 {}건 접근 가능)."
+
+msgid "Connection successful. API key is valid."
+msgstr "연결 성공. API 키가 유효합니다."
+
+msgid "Consulted at:"
+msgstr "조회 시각:"
+
+msgid "Copyediting"
+msgstr "원고 교정"
+
+msgid "DOI:"
+msgstr "DOI:"
+
+msgid "E&xport List..."
+msgstr "목록 내보내기(&X)..."
+
+msgid "Edit Journal"
+msgstr "학술지 편집"
+
+msgid "Enable a&utomatic monitoring"
+msgstr "자동 모니터링 사용(&A)"
+
+msgid "Error"
+msgstr "오류"
+
+msgid "Error loading issues for {}: {}"
+msgstr "{}의 호를 불러오는 중 오류 발생: {}"
+
+msgid "Error loading {}: {}"
+msgstr "{}을(를) 불러오는 중 오류 발생: {}"
+
+msgid "Error:"
+msgstr "오류:"
+
+msgid "Error: {}"
+msgstr "오류: {}"
+
+msgid "Export"
+msgstr "내보내기"
+
+msgid "Exported {} journals."
+msgstr "학술지 {}개를 내보냈습니다."
+
+msgid "External Review"
+msgstr "외부 심사"
+
+msgid "File"
+msgstr "파일"
+
+msgid "Files:"
+msgstr "파일:"
+
+msgid "Global Settings"
+msgstr "전역 설정"
+
+msgid "HTTP error {}: {}"
+msgstr "HTTP 오류 {}: {}"
+
+msgid "Import"
+msgstr "가져오기"
+
+msgid "Imported {} journals."
+msgstr "학술지 {}개를 가져왔습니다."
+
+msgid "Include API keys &when exporting"
+msgstr "내보낼 때 API 키 포함(&W)"
+
+msgid "Institutional"
+msgstr "기관"
+
+msgid "Invalid URL."
+msgstr "유효하지 않은 URL입니다."
+
+msgid "Invalid URL. Use http:// or https://"
+msgstr "유효하지 않은 URL입니다. http:// 또는 https://를 사용하세요."
+
+msgid "Invalid issue data received from server."
+msgstr "서버에서 잘못된 호 데이터를 받았습니다."
+
+msgid "Invalid response format from server."
+msgstr "서버의 응답 형식이 잘못되었습니다."
+
+msgid "Issue #{}"
+msgstr "제{}호"
+
+msgid "Issue Articles"
+msgstr "수록 논문"
+
+msgid "Issue Content"
+msgstr "호 내용"
+
+msgid "Issue Reader"
+msgstr "호 리더"
+
+msgid "Journal"
+msgstr "학술지"
+
+msgid "Journal '{}' added."
+msgstr "학술지 '{}'이(가) 추가되었습니다."
+
+msgid "Journal '{}' removed."
+msgstr "학술지 '{}'이(가) 제거되었습니다."
+
+msgid "Journal '{}' updated."
+msgstr "학술지 '{}'이(가) 업데이트되었습니다."
+
+msgid "Journal name is required."
+msgstr "학술지 이름은 필수입니다."
+
+msgid "Keywords:"
+msgstr "키워드:"
+
+msgid "Language:"
+msgstr "언어:"
+
+msgid "Last Activity:"
+msgstr "최근 활동:"
+
+msgid "Latest Articles"
+msgstr "최신 논문"
+
+msgid "Latest Articles from the Journal"
+msgstr "학술지 최신 논문"
+
+msgid "License:"
+msgstr "라이선스:"
+
+msgid "Loading {}..."
+msgstr "{} 불러오는 중..."
+
+msgid "Mode:"
+msgstr "모드:"
+
+msgid "My Submissions"
+msgstr "내 투고 논문"
+
+msgid "Name"
+msgstr "이름"
+
+msgid "No articles found."
+msgstr "논문을 찾을 수 없습니다."
+
+msgid "No journals configured."
+msgstr "구성된 학술지가 없습니다."
+
+msgid "No journals to search."
+msgstr "검색할 학술지가 없습니다."
+
+msgid "No matches found."
+msgstr "일치하는 항목을 찾을 수 없습니다."
+
+msgid "No matches in this journal."
+msgstr "이 학술지에는 일치하는 항목이 없습니다."
+
+msgid "No new journals were imported."
+msgstr "새로 가져온 학술지가 없습니다."
+
+msgid "No {}"
+msgstr "{} 없음"
+
+msgid "Notice:"
+msgstr "안내:"
+
+msgid "OJS Journal"
+msgstr "OJS 학술지"
+
+msgid "OJS Monitor"
+msgstr "OJS Monitor"
+
+msgid "OJS Monitor - Manager"
+msgstr "OJS Monitor - 관리자"
+
+msgid "OJS Monitor - Reader"
+msgstr "OJS Monitor - 리더"
+
+msgid "OJS Monitor: Read journals or Search"
+msgstr "OJS Monitor: 학술지 읽기 또는 검색"
+
+msgid "OJS Search Engine"
+msgstr "OJS 검색 엔진"
+
+msgid "Only monitored journals"
+msgstr "모니터링 중인 학술지만"
+
+msgid "Pages:"
+msgstr "페이지:"
+
+msgid "Paused"
+msgstr "일시 중지됨"
+
+msgid "Private Dashboard"
+msgstr "개인 대시보드"
+
+msgid "Processing"
+msgstr "처리 중"
+
+msgid "Production"
+msgstr "출판 제작"
+
+msgid "Published"
+msgstr "출판됨"
+
+msgid "Published URL:"
+msgstr "출판 URL:"
+
+msgid "Published on:"
+msgstr "출판일:"
+
+msgid "RSS Feed not found."
+msgstr "RSS 피드를 찾을 수 없습니다."
+
+msgid "Re&gistered Journals:"
+msgstr "등록된 학술지(&G):"
+
+msgid "Read Full Abstract"
+msgstr "초록 전체 읽기"
+
+msgid "S&ummary"
+msgstr "요약(&U)"
+
+msgid "Search &Scope"
+msgstr "검색 범위(&S)"
+
+msgid "Search Results"
+msgstr "검색 결과"
+
+msgid "Search complete: {} matches found in {} journals ({} errors)."
+msgstr "검색 완료: {}건 일치, 학술지 {}개 검색(오류 {}건)."
+
+msgid "Search complete: {} matches found in {} journals."
+msgstr "검색 완료: {}건 일치, 학술지 {}개 검색."
+
+msgid "Search in fields"
+msgstr "검색 대상 필드"
+
+msgid "Search: {} — OJS Dashboard"
+msgstr "검색: {} — OJS 대시보드"
+
+msgid "Searched fields:"
+msgstr "검색한 필드:"
+
+msgid "Searching '{}' across {} journals..."
+msgstr "'{}' 검색 중(학술지 {}개)..."
+
+msgid "Select Issue to Read"
+msgstr "읽을 호 선택"
+
+msgid "Select a &journal:"
+msgstr "학술지 선택(&J):"
+
+msgid "Status"
+msgstr "상태"
+
+msgid "Status:"
+msgstr "상태:"
+
+msgid "Subjects:"
+msgstr "주제:"
+
+msgid "Submission (In Review)"
+msgstr "투고(심사 중)"
+
+msgid "Submitted on:"
+msgstr "투고일:"
+
+msgid "Summary"
+msgstr "요약"
+
+msgid "Summary:"
+msgstr "요약:"
+
+msgid "Tit&le"
+msgstr "제목(&L)"
+
+msgid "Term:"
+msgstr "검색어:"
+
+msgid "Testing connection to {}..."
+msgstr "{}에 연결 테스트 중..."
+
+msgid "Testing connection..."
+msgstr "연결 테스트 중..."
+
+msgid "Title"
+msgstr "제목"
+
+msgid "URL"
+msgstr "URL"
+
+msgid "URL is required."
+msgstr "URL은 필수입니다."
+
+msgid "URL:"
+msgstr "URL:"
+
+msgid "Unexpected HTTP status {}."
+msgstr "예기치 않은 HTTP 상태 {}입니다."
+
+msgid "Unknown Journal"
+msgstr "알 수 없는 학술지"
+
+msgid "Untitled"
+msgstr "제목 없음"
+
+msgid "Vol {}"
+msgstr "제{}권"
+
+msgid "Year filter:"
+msgstr "연도 필터:"
+
+msgid "network error: {}"
+msgstr "네트워크 오류: {}"
+
+msgid "{} articles"
+msgstr "논문 {}편"
+
+msgid "{} found"
+msgstr "{}건 발견"
+
+msgid "{} in {}"
+msgstr "{}건({})"
+
+msgid "{} journals reported errors."
+msgstr "학술지 {}개에서 오류가 보고되었습니다."
+
+msgid "{} matches found across {} journals."
+msgstr "{}건 일치(학술지 {}개)."
+
+msgid "{} submissions: {}"
+msgstr "투고 {}건: {}"
+
+msgid "{} — OJS Dashboard"
+msgstr "{} — OJS 대시보드"
+
+msgid "Connection test failed: {}"
+msgstr "연결 테스트 실패: {}"
+
+msgid "No submissions found."
+msgstr "제출된 논문이 없습니다."

@@ -1,0 +1,492 @@
+# OJS Monitor Reader NVDA Add-on Swedish Translation
+# Copyright (C) 2026 Melhym Quemel
+# This file is distributed under the same license as the ojs_monitor package.
+msgid ""
+msgstr ""
+"Project-Id-Version: ojs_monitor 1.0.0\n"
+"Report-Msgid-Bugs-To: mpquemel@gmail.com\n"
+"POT-Creation-Date: 2026-12-22 16:00-0300\n"
+"PO-Revision-Date: 2026-12-22 19:25-0300\n"
+"Last-Translator: OJS Monitor Translation Team\n"
+"Language-Team: Swedish <sv@li.org>\n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "&API Key (Optional):"
+msgstr "&API-nyckel (valfritt):"
+
+msgid "&Add"
+msgstr "&Lägg till"
+
+msgid "&Authors"
+msgstr "&Författare"
+
+msgid "&Available Issues:"
+msgstr "&Tillgängliga nummer:"
+
+msgid "&Edit"
+msgstr "&Redigera"
+
+msgid "&Import List..."
+msgstr "&Importera lista..."
+
+msgid "&Journal Name:"
+msgstr "&Tidskriftens namn:"
+
+msgid "&Monitor updates"
+msgstr "&Övervaka uppdateringar"
+
+msgid "&Read / Browse"
+msgstr "&Läs / Bläddra"
+
+msgid "&Remove"
+msgstr "&Ta bort"
+
+msgid "&Search Global..."
+msgstr "&Sök globalt..."
+
+msgid "&Term to find:"
+msgstr "&Sökterm:"
+
+msgid "&Test Connection / Validate API Key"
+msgstr "&Testa anslutning / Validera API-nyckel"
+
+msgid "&Test Selected"
+msgstr "&Testa markerad"
+
+msgid "&URL:"
+msgstr "&URL:"
+
+msgid "&Year filter (optional, e.g. 2026):"
+msgstr "&Årsfilter (valfritt, t.ex. 2026):"
+
+msgid "({})"
+msgstr "({})"
+
+msgid "0 found"
+msgstr "0 träffar"
+
+msgid "1 article"
+msgstr "1 artikel"
+
+msgid "1 found"
+msgstr "1 träff"
+
+msgid "1 submission: {}"
+msgstr "1 bidrag: {}"
+
+msgid "A&bstract"
+msgstr "A&bstract"
+
+msgid "Abstract"
+msgstr "Abstract"
+
+msgid "Access denied (HTTP 403). Your API key lacks permission."
+msgstr "Åtkomst nekad (HTTP 403). Din API-nyckel saknar behörighet."
+
+msgid "Active"
+msgstr "Aktiv"
+
+msgid "Add New Journal"
+msgstr "Lägg till ny tidskrift"
+
+msgid "All registered journals"
+msgstr "Alla registrerade tidskrifter"
+
+msgid "An unknown error occurred."
+msgstr "Ett okänt fel inträffade."
+
+msgid "Archives restricted. Loading latest articles..."
+msgstr "Arkiven är begränsade. Läser in senaste artiklarna..."
+
+msgid "Are you sure you want to remove the journal '{}'?"
+msgstr "Är du säker på att du vill ta bort tidskriften '{}'?"
+
+msgid "Authentication failed (HTTP 401). Check your API key."
+msgstr "Autentisering misslyckades (HTTP 401). Kontrollera din API-nyckel."
+
+msgid "Author (Me)"
+msgstr "Författare (Jag)"
+
+msgid "Author not specified"
+msgstr "Författare ej angiven"
+
+msgid "Authors"
+msgstr "Författare"
+
+msgid "Authors:"
+msgstr "Författare:"
+
+msgid "Cancel"
+msgstr "Avbryt"
+
+msgid "Cannot write to disk in this mode."
+msgstr "Kan inte skriva till disk i detta läge."
+
+msgid "Check i&nterval (minutes):"
+msgstr "Ko&ntrollintervall (minuter):"
+
+msgid "Checking archives for {}..."
+msgstr "Kontrollerar arkiv för {}..."
+
+msgid "Confirm"
+msgstr "Bekräfta"
+
+msgid "Connection Test"
+msgstr "Anslutningstest"
+
+msgid "Connection error: {}"
+msgstr "Anslutningsfel: {}"
+
+msgid "Connection failed: {}"
+msgstr "Anslutningen misslyckades: {}"
+
+msgid "Connection successful (OJS API reachable)."
+msgstr "Anslutningen lyckades (OJS-API nåbart)."
+
+msgid "Connection successful (journal website reachable)."
+msgstr "Anslutningen lyckades (tidskriftens webbplats nåbar)."
+
+msgid "Connection successful. API key is valid ({} submissions accessible)."
+msgstr "Anslutningen lyckades. API-nyckeln är giltig ({} bidrag tillgängliga)."
+
+msgid "Connection successful. API key is valid."
+msgstr "Anslutningen lyckades. API-nyckeln är giltig."
+
+msgid "Consulted at:"
+msgstr "Hämtad:"
+
+msgid "Copyediting"
+msgstr "Manuskriptredigering"
+
+msgid "DOI:"
+msgstr "DOI:"
+
+msgid "E&xport List..."
+msgstr "E&xportera lista..."
+
+msgid "Edit Journal"
+msgstr "Redigera tidskrift"
+
+msgid "Enable a&utomatic monitoring"
+msgstr "Aktivera &automatisk övervakning"
+
+msgid "Error"
+msgstr "Fel"
+
+msgid "Error loading issues for {}: {}"
+msgstr "Fel vid inläsning av nummer för {}: {}"
+
+msgid "Error loading {}: {}"
+msgstr "Fel vid inläsning av {}: {}"
+
+msgid "Error:"
+msgstr "Fel:"
+
+msgid "Error: {}"
+msgstr "Fel: {}"
+
+msgid "Export"
+msgstr "Exportera"
+
+msgid "Exported {} journals."
+msgstr "Exporterade {} tidskrifter."
+
+msgid "External Review"
+msgstr "Extern granskning"
+
+msgid "File"
+msgstr "Fil"
+
+msgid "Files:"
+msgstr "Filer:"
+
+msgid "Global Settings"
+msgstr "Globala inställningar"
+
+msgid "HTTP error {}: {}"
+msgstr "HTTP-fel {}: {}"
+
+msgid "Import"
+msgstr "Importera"
+
+msgid "Imported {} journals."
+msgstr "Importerade {} tidskrifter."
+
+msgid "Include API keys &when exporting"
+msgstr "Inkludera API-nycklar vid expor&t"
+
+msgid "Institutional"
+msgstr "Institutionell"
+
+msgid "Invalid URL."
+msgstr "Ogiltig URL."
+
+msgid "Invalid URL. Use http:// or https://"
+msgstr "Ogiltig URL. Använd http:// eller https://"
+
+msgid "Invalid issue data received from server."
+msgstr "Ogiltiga nummerdata togs emot från servern."
+
+msgid "Invalid response format from server."
+msgstr "Ogiltigt svarsformat från servern."
+
+msgid "Issue #{}"
+msgstr "Nummer #{}"
+
+msgid "Issue Articles"
+msgstr "Artiklar i numret"
+
+msgid "Issue Content"
+msgstr "Innehåll i numret"
+
+msgid "Issue Reader"
+msgstr "Nummerläsare"
+
+msgid "Journal"
+msgstr "Tidskrift"
+
+msgid "Journal '{}' added."
+msgstr "Tidskriften '{}' lades till."
+
+msgid "Journal '{}' removed."
+msgstr "Tidskriften '{}' togs bort."
+
+msgid "Journal '{}' updated."
+msgstr "Tidskriften '{}' uppdaterades."
+
+msgid "Journal name is required."
+msgstr "Tidskriftens namn krävs."
+
+msgid "Keywords:"
+msgstr "Nyckelord:"
+
+msgid "Language:"
+msgstr "Språk:"
+
+msgid "Last Activity:"
+msgstr "Senaste aktivitet:"
+
+msgid "Latest Articles"
+msgstr "Senaste artiklarna"
+
+msgid "Latest Articles from the Journal"
+msgstr "Senaste artiklarna från tidskriften"
+
+msgid "License:"
+msgstr "Licens:"
+
+msgid "Loading {}..."
+msgstr "Läser in {}..."
+
+msgid "Mode:"
+msgstr "Läge:"
+
+msgid "My Submissions"
+msgstr "Mina bidrag"
+
+msgid "Name"
+msgstr "Namn"
+
+msgid "No articles found."
+msgstr "Inga artiklar hittades."
+
+msgid "No journals configured."
+msgstr "Inga tidskrifter konfigurerade."
+
+msgid "No journals to search."
+msgstr "Inga tidskrifter att söka i."
+
+msgid "No matches found."
+msgstr "Inga träffar hittades."
+
+msgid "No matches in this journal."
+msgstr "Inga träffar i denna tidskrift."
+
+msgid "No new journals were imported."
+msgstr "Inga nya tidskrifter importerades."
+
+msgid "No {}"
+msgstr "Inga {}"
+
+msgid "Notice:"
+msgstr "Meddelande:"
+
+msgid "OJS Journal"
+msgstr "OJS-tidskrift"
+
+msgid "OJS Monitor"
+msgstr "OJS Monitor"
+
+msgid "OJS Monitor - Manager"
+msgstr "OJS Monitor - Hanterare"
+
+msgid "OJS Monitor - Reader"
+msgstr "OJS Monitor - Läsare"
+
+msgid "OJS Monitor: Read journals or Search"
+msgstr "OJS Monitor: Läs tidskrifter eller sök"
+
+msgid "OJS Search Engine"
+msgstr "OJS-sökmotor"
+
+msgid "Only monitored journals"
+msgstr "Endast övervakade tidskrifter"
+
+msgid "Pages:"
+msgstr "Sidor:"
+
+msgid "Paused"
+msgstr "Pausad"
+
+msgid "Private Dashboard"
+msgstr "Privat översikt"
+
+msgid "Processing"
+msgstr "Under behandling"
+
+msgid "Production"
+msgstr "Produktion"
+
+msgid "Published"
+msgstr "Publicerad"
+
+msgid "Published URL:"
+msgstr "Publicerad URL:"
+
+msgid "Published on:"
+msgstr "Publicerad:"
+
+msgid "RSS Feed not found."
+msgstr "RSS-flöde hittades inte."
+
+msgid "Re&gistered Journals:"
+msgstr "&Registrerade tidskrifter:"
+
+msgid "Read Full Abstract"
+msgstr "Läs hela abstract"
+
+msgid "S&ummary"
+msgstr "&Sammanfattning"
+
+msgid "Search &Scope"
+msgstr "Sök&omfång"
+
+msgid "Search Results"
+msgstr "Sökresultat"
+
+msgid "Search complete: {} matches found in {} journals ({} errors)."
+msgstr "Sökningen klar: {} träffar hittades i {} tidskrifter ({} fel)."
+
+msgid "Search complete: {} matches found in {} journals."
+msgstr "Sökningen klar: {} träffar hittades i {} tidskrifter."
+
+msgid "Search in fields"
+msgstr "Sök i fält"
+
+msgid "Search: {} — OJS Dashboard"
+msgstr "Sök: {} — OJS-översikt"
+
+msgid "Searched fields:"
+msgstr "Sökta fält:"
+
+msgid "Searching '{}' across {} journals..."
+msgstr "Söker efter '{}' i {} tidskrifter..."
+
+msgid "Select Issue to Read"
+msgstr "Välj nummer att läsa"
+
+msgid "Select a &journal:"
+msgstr "Välj en &tidskrift:"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Status:"
+msgstr "Status:"
+
+msgid "Subjects:"
+msgstr "Ämnen:"
+
+msgid "Submission (In Review)"
+msgstr "Bidrag (Under granskning)"
+
+msgid "Submitted on:"
+msgstr "Inskickad:"
+
+msgid "Summary"
+msgstr "Sammanfattning"
+
+msgid "Summary:"
+msgstr "Sammanfattning:"
+
+msgid "Tit&le"
+msgstr "Tite&l"
+
+msgid "Term:"
+msgstr "Sökterm:"
+
+msgid "Testing connection to {}..."
+msgstr "Testar anslutning till {}..."
+
+msgid "Testing connection..."
+msgstr "Testar anslutning..."
+
+msgid "Title"
+msgstr "Titel"
+
+msgid "URL"
+msgstr "URL"
+
+msgid "URL is required."
+msgstr "URL krävs."
+
+msgid "URL:"
+msgstr "URL:"
+
+msgid "Unexpected HTTP status {}."
+msgstr "Oväntad HTTP-status {}."
+
+msgid "Unknown Journal"
+msgstr "Okänd tidskrift"
+
+msgid "Untitled"
+msgstr "Utan titel"
+
+msgid "Vol {}"
+msgstr "Årg. {}"
+
+msgid "Year filter:"
+msgstr "Årsfilter:"
+
+msgid "network error: {}"
+msgstr "nätverksfel: {}"
+
+msgid "{} articles"
+msgstr "{} artiklar"
+
+msgid "{} found"
+msgstr "{} träffar"
+
+msgid "{} in {}"
+msgstr "{} i {}"
+
+msgid "{} journals reported errors."
+msgstr "{} tidskrifter rapporterade fel."
+
+msgid "{} matches found across {} journals."
+msgstr "{} träffar hittades i {} tidskrifter."
+
+msgid "{} submissions: {}"
+msgstr "{} bidrag: {}"
+
+msgid "{} — OJS Dashboard"
+msgstr "{} — OJS-översikt"
+
+msgid "Connection test failed: {}"
+msgstr "Anslutningstestet misslyckades: {}"
+
+msgid "No submissions found."
+msgstr "Inga bidrag hittades."

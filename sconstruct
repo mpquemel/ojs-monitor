@@ -1,0 +1,45 @@
+# -*- coding: UTF-8 -*-
+"""Standalone SCons build file compatible with the NVDA AddonTemplate layout."""
+
+import os
+import sys
+from pathlib import Path
+
+repo_root = Path(Dir("#").abspath)
+if str(repo_root) not in sys.path:
+    sys.path.insert(0, str(repo_root))
+
+import buildVars
+from tools import build as sat_build
+
+env = Environment(ENV=os.environ)
+
+addon_name = buildVars.addon_info["addon_name"]
+addon_version = buildVars.addon_info["addon_version"]
+addon_filename = f"{addon_name}-{addon_version}.nvda-addon"
+dist_target = File(os.path.join("dist", addon_filename))
+
+
+def _build_addon_action(target, source, env):
+    sat_build.generate_manifest(buildVars)
+    sat_build.extract_pot(buildVars)
+    sat_build.compile_locales()
+    sat_build.compile_docs()
+    out_path = Path(str(target[0]))
+    sat_build.package_addon(buildVars, output_path=out_path)
+    return 0
+
+
+def _build_pot_action(target, source, env):
+    sat_build.extract_pot(buildVars)
+    return 0
+
+
+addon_cmd = env.Command(dist_target, [], _build_addon_action)
+env.AlwaysBuild(addon_cmd)
+env.Default(addon_cmd)
+
+pot_cmd = env.Command(File(os.path.join("build", "nvda.pot")), [], _build_pot_action)
+env.AlwaysBuild(pot_cmd)
+env.Alias("pot", pot_cmd)
+env.Alias("addon", addon_cmd)

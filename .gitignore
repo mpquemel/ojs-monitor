@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+build/
+dist/
+_build/
+*.tmp
+*.nvda-addon
+.pytest_cache/
+.sconsign.dblite
+.DS_Store
+nvda.pot

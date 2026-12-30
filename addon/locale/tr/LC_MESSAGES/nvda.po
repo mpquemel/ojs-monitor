@@ -1,0 +1,493 @@
+# OJS Monitor Reader NVDA Add-on Turkish Translation
+# Copyright (C) 2026 Melhym Quemel
+# This file is distributed under the same license as the ojs_monitor package.
+msgid ""
+msgstr ""
+"Project-Id-Version: ojs_monitor 1.0.0\n"
+"Report-Msgid-Bugs-To: mpquemel@gmail.com\n"
+"POT-Creation-Date: 2026-12-22 16:00-0300\n"
+"PO-Revision-Date: 2026-12-22 19:30+0000\n"
+"Last-Translator: OJS Monitor Translation Team\n"
+"Language-Team: Turkish <tr@li.org>\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "&API Key (Optional):"
+msgstr "&API Anahtarı (İsteğe Bağlı):"
+
+msgid "&Add"
+msgstr "&Ekle"
+
+msgid "&Authors"
+msgstr "&Yazarlar"
+
+msgid "&Available Issues:"
+msgstr "&Mevcut Sayılar:"
+
+msgid "&Edit"
+msgstr "&Düzenle"
+
+msgid "&Import List..."
+msgstr "Listeyi &İçe Aktar..."
+
+msgid "&Journal Name:"
+msgstr "&Dergi Adı:"
+
+msgid "&Monitor updates"
+msgstr "Güncellemeleri &izle"
+
+msgid "&Read / Browse"
+msgstr "&Oku / Göz At"
+
+msgid "&Remove"
+msgstr "&Kaldır"
+
+msgid "&Search Global..."
+msgstr "&Genel Arama..."
+
+msgid "&Term to find:"
+msgstr "&Aranacak terim:"
+
+msgid "&Test Connection / Validate API Key"
+msgstr "Bağlantıyı &Sına / API Anahtarını Doğrula"
+
+msgid "&Test Selected"
+msgstr "&Seçileni Sına"
+
+msgid "&URL:"
+msgstr "&URL:"
+
+msgid "&Year filter (optional, e.g. 2026):"
+msgstr "&Yıl filtresi (isteğe bağlı, örn. 2026):"
+
+msgid "({})"
+msgstr "({})"
+
+msgid "0 found"
+msgstr "0 sonuç bulundu"
+
+msgid "1 article"
+msgstr "1 makale"
+
+msgid "1 found"
+msgstr "1 sonuç bulundu"
+
+msgid "1 submission: {}"
+msgstr "1 gönderi: {}"
+
+msgid "A&bstract"
+msgstr "&Özet"
+
+msgid "Abstract"
+msgstr "Özet"
+
+msgid "Access denied (HTTP 403). Your API key lacks permission."
+msgstr "Erişim reddedildi (HTTP 403). API anahtarınızın gerekli izni yok."
+
+msgid "Active"
+msgstr "Etkin"
+
+msgid "Add New Journal"
+msgstr "Yeni Dergi Ekle"
+
+msgid "All registered journals"
+msgstr "Kayıtlı tüm dergiler"
+
+msgid "An unknown error occurred."
+msgstr "Bilinmeyen bir hata oluştu."
+
+msgid "Archives restricted. Loading latest articles..."
+msgstr "Arşiv erişimi kısıtlı. Son makaleler yükleniyor..."
+
+msgid "Are you sure you want to remove the journal '{}'?"
+msgstr "'{}' dergisini kaldırmak istediğinizden emin misiniz?"
+
+msgid "Authentication failed (HTTP 401). Check your API key."
+msgstr "Kimlik doğrulama başarısız oldu (HTTP 401). API anahtarınızı kontrol edin."
+
+msgid "Author (Me)"
+msgstr "Yazar (Ben)"
+
+msgid "Author not specified"
+msgstr "Yazar belirtilmemiş"
+
+msgid "Authors"
+msgstr "Yazarlar"
+
+msgid "Authors:"
+msgstr "Yazarlar:"
+
+msgid "Cancel"
+msgstr "İptal"
+
+msgid "Cannot write to disk in this mode."
+msgstr "Bu kipte diske yazılamaz."
+
+msgid "Check i&nterval (minutes):"
+msgstr "De&netim aralığı (dakika):"
+
+msgid "Checking archives for {}..."
+msgstr "{} için arşivler denetleniyor..."
+
+msgid "Confirm"
+msgstr "Onayla"
+
+msgid "Connection Test"
+msgstr "Bağlantı Sınaması"
+
+msgid "Connection error: {}"
+msgstr "Bağlantı hatası: {}"
+
+msgid "Connection failed: {}"
+msgstr "Bağlantı başarısız: {}"
+
+msgid "Connection successful (OJS API reachable)."
+msgstr "Bağlantı başarılı (OJS API erişilebilir)."
+
+msgid "Connection successful (journal website reachable)."
+msgstr "Bağlantı başarılı (dergi web sitesi erişilebilir)."
+
+msgid "Connection successful. API key is valid ({} submissions accessible)."
+msgstr "Bağlantı başarılı. API anahtarı geçerli ({} gönderiye erişilebilir)."
+
+msgid "Connection successful. API key is valid."
+msgstr "Bağlantı başarılı. API anahtarı geçerli."
+
+msgid "Consulted at:"
+msgstr "Sorgulama zamanı:"
+
+msgid "Copyediting"
+msgstr "Redaksiyon"
+
+msgid "DOI:"
+msgstr "DOI:"
+
+msgid "E&xport List..."
+msgstr "Listeyi Dışa &Aktar..."
+
+msgid "Edit Journal"
+msgstr "Dergiyi Düzenle"
+
+msgid "Enable a&utomatic monitoring"
+msgstr "&Otomatik izlemeyi etkinleştir"
+
+msgid "Error"
+msgstr "Hata"
+
+msgid "Error loading issues for {}: {}"
+msgstr "{} için sayılar yüklenirken hata oluştu: {}"
+
+msgid "Error loading {}: {}"
+msgstr "{} yüklenirken hata oluştu: {}"
+
+msgid "Error:"
+msgstr "Hata:"
+
+msgid "Error: {}"
+msgstr "Hata: {}"
+
+msgid "Export"
+msgstr "Dışa Aktar"
+
+msgid "Exported {} journals."
+msgstr "{} dergi dışa aktarıldı."
+
+msgid "External Review"
+msgstr "Dış Değerlendirme"
+
+msgid "File"
+msgstr "Dosya"
+
+msgid "Files:"
+msgstr "Dosyalar:"
+
+msgid "Global Settings"
+msgstr "Genel Ayarlar"
+
+msgid "HTTP error {}: {}"
+msgstr "HTTP hatası {}: {}"
+
+msgid "Import"
+msgstr "İçe Aktar"
+
+msgid "Imported {} journals."
+msgstr "{} dergi içe aktarıldı."
+
+msgid "Include API keys &when exporting"
+msgstr "Dışa aktarırken API anahtarlarını &dahil et"
+
+msgid "Institutional"
+msgstr "Kurumsal"
+
+msgid "Invalid URL."
+msgstr "Geçersiz URL."
+
+msgid "Invalid URL. Use http:// or https://"
+msgstr "Geçersiz URL. http:// veya https:// kullanın"
+
+msgid "Invalid issue data received from server."
+msgstr "Sunucudan geçersiz sayı verisi alındı."
+
+msgid "Invalid response format from server."
+msgstr "Sunucudan geçersiz yanıt biçimi alındı."
+
+msgid "Issue #{}"
+msgstr "Sayı #{}"
+
+msgid "Issue Articles"
+msgstr "Sayı Makaleleri"
+
+msgid "Issue Content"
+msgstr "Sayı İçeriği"
+
+msgid "Issue Reader"
+msgstr "Sayı Okuyucu"
+
+msgid "Journal"
+msgstr "Dergi"
+
+msgid "Journal '{}' added."
+msgstr "'{}' dergisi eklendi."
+
+msgid "Journal '{}' removed."
+msgstr "'{}' dergisi kaldırıldı."
+
+msgid "Journal '{}' updated."
+msgstr "'{}' dergisi güncellendi."
+
+msgid "Journal name is required."
+msgstr "Dergi adı gereklidir."
+
+msgid "Keywords:"
+msgstr "Anahtar sözcükler:"
+
+msgid "Language:"
+msgstr "Dil:"
+
+msgid "Last Activity:"
+msgstr "Son Etkinlik:"
+
+msgid "Latest Articles"
+msgstr "Son Makaleler"
+
+msgid "Latest Articles from the Journal"
+msgstr "Dergideki Son Makaleler"
+
+msgid "License:"
+msgstr "Lisans:"
+
+msgid "Loading {}..."
+msgstr "{} yükleniyor..."
+
+msgid "Mode:"
+msgstr "Kip:"
+
+msgid "My Submissions"
+msgstr "Gönderilerim"
+
+msgid "Name"
+msgstr "Ad"
+
+msgid "No articles found."
+msgstr "Hiç makale bulunamadı."
+
+msgid "No journals configured."
+msgstr "Yapılandırılmış dergi yok."
+
+msgid "No journals to search."
+msgstr "Aranacak dergi yok."
+
+msgid "No matches found."
+msgstr "Eşleşme bulunamadı."
+
+msgid "No matches in this journal."
+msgstr "Bu dergide eşleşme yok."
+
+msgid "No new journals were imported."
+msgstr "Yeni dergi içe aktarılmadı."
+
+msgid "No {}"
+msgstr "{} yok"
+
+msgid "Notice:"
+msgstr "Bilgi:"
+
+msgid "OJS Journal"
+msgstr "OJS Dergisi"
+
+msgid "OJS Monitor"
+msgstr "OJS Monitor"
+
+msgid "OJS Monitor - Manager"
+msgstr "OJS Monitor - Yönetici"
+
+msgid "OJS Monitor - Reader"
+msgstr "OJS Monitor - Okuyucu"
+
+msgid "OJS Monitor: Read journals or Search"
+msgstr "OJS Monitor: Dergileri oku veya Ara"
+
+msgid "OJS Search Engine"
+msgstr "OJS Arama Motoru"
+
+msgid "Only monitored journals"
+msgstr "Yalnızca izlenen dergiler"
+
+msgid "Pages:"
+msgstr "Sayfalar:"
+
+msgid "Paused"
+msgstr "Duraklatıldı"
+
+msgid "Private Dashboard"
+msgstr "Özel Pano"
+
+msgid "Processing"
+msgstr "İşleniyor"
+
+msgid "Production"
+msgstr "Yayına Hazırlık"
+
+msgid "Published"
+msgstr "Yayımlandı"
+
+msgid "Published URL:"
+msgstr "Yayımlanan URL:"
+
+msgid "Published on:"
+msgstr "Yayımlanma tarihi:"
+
+msgid "RSS Feed not found."
+msgstr "RSS akışı bulunamadı."
+
+msgid "Re&gistered Journals:"
+msgstr "&Kayıtlı Dergiler:"
+
+msgid "Read Full Abstract"
+msgstr "Tam Özeti Oku"
+
+msgid "S&ummary"
+msgstr "&Kısa Özet"
+
+msgid "Search &Scope"
+msgstr "Arama &Kapsamı"
+
+msgid "Search Results"
+msgstr "Arama Sonuçları"
+
+msgid "Search complete: {} matches found in {} journals ({} errors)."
+msgstr "Arama tamamlandı: {} eşleşme, {} dergide bulundu ({} hata)."
+
+msgid "Search complete: {} matches found in {} journals."
+msgstr "Arama tamamlandı: {} eşleşme, {} dergide bulundu."
+
+msgid "Search in fields"
+msgstr "Alanlarda ara"
+
+msgid "Search: {} — OJS Dashboard"
+msgstr "Arama: {} — OJS Panosu"
+
+msgid "Searched fields:"
+msgstr "Aranan alanlar:"
+
+msgid "Searching '{}' across {} journals..."
+msgstr "'{}' terimi {} dergide aranıyor..."
+
+msgid "Select Issue to Read"
+msgstr "Okunacak Sayıyı Seçin"
+
+msgid "Select a &journal:"
+msgstr "Bir &dergi seçin:"
+
+msgid "Status"
+msgstr "Durum"
+
+msgid "Status:"
+msgstr "Durum:"
+
+msgid "Subjects:"
+msgstr "Konular:"
+
+msgid "Submission (In Review)"
+msgstr "Gönderi (Değerlendirmede)"
+
+msgid "Submitted on:"
+msgstr "Gönderim tarihi:"
+
+msgid "Summary"
+msgstr "Kısa Özet"
+
+msgid "Summary:"
+msgstr "Kısa Özet:"
+
+msgid "Tit&le"
+msgstr "Baş&lık"
+
+msgid "Term:"
+msgstr "Terim:"
+
+msgid "Testing connection to {}..."
+msgstr "{} bağlantısı sınanıyor..."
+
+msgid "Testing connection..."
+msgstr "Bağlantı sınanıyor..."
+
+msgid "Title"
+msgstr "Başlık"
+
+msgid "URL"
+msgstr "URL"
+
+msgid "URL is required."
+msgstr "URL gereklidir."
+
+msgid "URL:"
+msgstr "URL:"
+
+msgid "Unexpected HTTP status {}."
+msgstr "Beklenmeyen HTTP durumu {}."
+
+msgid "Unknown Journal"
+msgstr "Bilinmeyen Dergi"
+
+msgid "Untitled"
+msgstr "Başlıksız"
+
+msgid "Vol {}"
+msgstr "Cilt {}"
+
+msgid "Year filter:"
+msgstr "Yıl filtresi:"
+
+msgid "network error: {}"
+msgstr "ağ hatası: {}"
+
+msgid "{} articles"
+msgstr "{} makale"
+
+msgid "{} found"
+msgstr "{} sonuç bulundu"
+
+msgid "{} in {}"
+msgstr "{} ({})"
+
+msgid "{} journals reported errors."
+msgstr "{} dergi hata bildirdi."
+
+msgid "{} matches found across {} journals."
+msgstr "{} eşleşme, {} dergide bulundu."
+
+msgid "{} submissions: {}"
+msgstr "{} gönderi: {}"
+
+msgid "{} — OJS Dashboard"
+msgstr "{} — OJS Panosu"
+
+msgid "Connection test failed: {}"
+msgstr "Bağlantı testi başarısız oldu: {}"
+
+msgid "No submissions found."
+msgstr "Gönderi bulunamadı."

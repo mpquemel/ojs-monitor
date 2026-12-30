@@ -1,0 +1,493 @@
+# OJS Monitor Reader NVDA Add-on Traditional Chinese Translation
+# Copyright (C) 2026 Melhym Quemel
+# This file is distributed under the same license as the ojs_monitor package.
+msgid ""
+msgstr ""
+"Project-Id-Version: ojs_monitor 1.0.0\n"
+"Report-Msgid-Bugs-To: mpquemel@gmail.com\n"
+"POT-Creation-Date: 2026-12-22 16:00-0300\n"
+"PO-Revision-Date: 2026-12-22 19:30+0000\n"
+"Last-Translator: OJS Monitor Localization Team\n"
+"Language-Team: Chinese (Traditional)\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "&API Key (Optional):"
+msgstr "API 金鑰（選填）(&A)："
+
+msgid "&Add"
+msgstr "新增(&A)"
+
+msgid "&Authors"
+msgstr "作者(&A)"
+
+msgid "&Available Issues:"
+msgstr "可用期別(&A)："
+
+msgid "&Edit"
+msgstr "編輯(&E)"
+
+msgid "&Import List..."
+msgstr "匯入清單(&I)..."
+
+msgid "&Journal Name:"
+msgstr "期刊名稱(&J)："
+
+msgid "&Monitor updates"
+msgstr "監控更新(&M)"
+
+msgid "&Read / Browse"
+msgstr "閱讀 / 瀏覽(&R)"
+
+msgid "&Remove"
+msgstr "移除(&R)"
+
+msgid "&Search Global..."
+msgstr "全域搜尋(&S)..."
+
+msgid "&Term to find:"
+msgstr "搜尋字詞(&T)："
+
+msgid "&Test Connection / Validate API Key"
+msgstr "測試連線 / 驗證 API 金鑰(&T)"
+
+msgid "&Test Selected"
+msgstr "測試所選項目(&T)"
+
+msgid "&URL:"
+msgstr "URL(&U)："
+
+msgid "&Year filter (optional, e.g. 2026):"
+msgstr "年份篩選（選填，例如 2026）(&Y)："
+
+msgid "({})"
+msgstr "（{}）"
+
+msgid "0 found"
+msgstr "找到 0 筆"
+
+msgid "1 article"
+msgstr "1 篇文章"
+
+msgid "1 found"
+msgstr "找到 1 筆"
+
+msgid "1 submission: {}"
+msgstr "1 篇投稿：{}"
+
+msgid "A&bstract"
+msgstr "摘要(&B)"
+
+msgid "Abstract"
+msgstr "摘要"
+
+msgid "Access denied (HTTP 403). Your API key lacks permission."
+msgstr "存取遭拒（HTTP 403）。您的 API 金鑰權限不足。"
+
+msgid "Active"
+msgstr "啟用"
+
+msgid "Add New Journal"
+msgstr "新增期刊"
+
+msgid "All registered journals"
+msgstr "所有已註冊期刊"
+
+msgid "An unknown error occurred."
+msgstr "發生未知錯誤。"
+
+msgid "Archives restricted. Loading latest articles..."
+msgstr "過刊存取受限。正在載入最新文章..."
+
+msgid "Are you sure you want to remove the journal '{}'?"
+msgstr "確定要移除期刊「{}」嗎？"
+
+msgid "Authentication failed (HTTP 401). Check your API key."
+msgstr "驗證失敗（HTTP 401）。請檢查您的 API 金鑰。"
+
+msgid "Author (Me)"
+msgstr "作者（本人）"
+
+msgid "Author not specified"
+msgstr "未指定作者"
+
+msgid "Authors"
+msgstr "作者"
+
+msgid "Authors:"
+msgstr "作者："
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Cannot write to disk in this mode."
+msgstr "在此模式下無法寫入磁碟。"
+
+msgid "Check i&nterval (minutes):"
+msgstr "檢查間隔（分鐘）(&N)"
+
+msgid "Checking archives for {}..."
+msgstr "正在檢查 {} 的過刊..."
+
+msgid "Confirm"
+msgstr "確認"
+
+msgid "Connection Test"
+msgstr "連線測試"
+
+msgid "Connection error: {}"
+msgstr "連線錯誤：{}"
+
+msgid "Connection failed: {}"
+msgstr "連線失敗：{}"
+
+msgid "Connection successful (OJS API reachable)."
+msgstr "連線成功（可存取 OJS API）。"
+
+msgid "Connection successful (journal website reachable)."
+msgstr "連線成功（可存取期刊網站）。"
+
+msgid "Connection successful. API key is valid ({} submissions accessible)."
+msgstr "連線成功。API 金鑰有效（可存取 {} 篇投稿）。"
+
+msgid "Connection successful. API key is valid."
+msgstr "連線成功。API 金鑰有效。"
+
+msgid "Consulted at:"
+msgstr "查詢時間："
+
+msgid "Copyediting"
+msgstr "文字編輯"
+
+msgid "DOI:"
+msgstr "DOI："
+
+msgid "E&xport List..."
+msgstr "匯出清單(&X)..."
+
+msgid "Edit Journal"
+msgstr "編輯期刊"
+
+msgid "Enable a&utomatic monitoring"
+msgstr "啟用自動監控(&A)"
+
+msgid "Error"
+msgstr "錯誤"
+
+msgid "Error loading issues for {}: {}"
+msgstr "載入 {} 的期別時發生錯誤：{}"
+
+msgid "Error loading {}: {}"
+msgstr "載入 {} 時發生錯誤：{}"
+
+msgid "Error:"
+msgstr "錯誤："
+
+msgid "Error: {}"
+msgstr "錯誤：{}"
+
+msgid "Export"
+msgstr "匯出"
+
+msgid "Exported {} journals."
+msgstr "已匯出 {} 種期刊。"
+
+msgid "External Review"
+msgstr "外部審查"
+
+msgid "File"
+msgstr "檔案"
+
+msgid "Files:"
+msgstr "檔案："
+
+msgid "Global Settings"
+msgstr "全域設定"
+
+msgid "HTTP error {}: {}"
+msgstr "HTTP 錯誤 {}：{}"
+
+msgid "Import"
+msgstr "匯入"
+
+msgid "Imported {} journals."
+msgstr "已匯入 {} 種期刊。"
+
+msgid "Include API keys &when exporting"
+msgstr "匯出時包含 API 金鑰(&W)"
+
+msgid "Institutional"
+msgstr "機構"
+
+msgid "Invalid URL."
+msgstr "無效的 URL。"
+
+msgid "Invalid URL. Use http:// or https://"
+msgstr "無效的 URL。請使用 http:// 或 https://"
+
+msgid "Invalid issue data received from server."
+msgstr "從伺服器收到無效的期別資料。"
+
+msgid "Invalid response format from server."
+msgstr "伺服器傳回的回應格式無效。"
+
+msgid "Issue #{}"
+msgstr "第 {} 期"
+
+msgid "Issue Articles"
+msgstr "本期文章"
+
+msgid "Issue Content"
+msgstr "期別內容"
+
+msgid "Issue Reader"
+msgstr "期別閱讀器"
+
+msgid "Journal"
+msgstr "期刊"
+
+msgid "Journal '{}' added."
+msgstr "已新增期刊「{}」。"
+
+msgid "Journal '{}' removed."
+msgstr "已移除期刊「{}」。"
+
+msgid "Journal '{}' updated."
+msgstr "已更新期刊「{}」。"
+
+msgid "Journal name is required."
+msgstr "必須填寫期刊名稱。"
+
+msgid "Keywords:"
+msgstr "關鍵字："
+
+msgid "Language:"
+msgstr "語言："
+
+msgid "Last Activity:"
+msgstr "最近活動："
+
+msgid "Latest Articles"
+msgstr "最新文章"
+
+msgid "Latest Articles from the Journal"
+msgstr "期刊最新文章"
+
+msgid "License:"
+msgstr "授權條款："
+
+msgid "Loading {}..."
+msgstr "正在載入 {}..."
+
+msgid "Mode:"
+msgstr "模式："
+
+msgid "My Submissions"
+msgstr "我的投稿"
+
+msgid "Name"
+msgstr "名稱"
+
+msgid "No articles found."
+msgstr "找不到文章。"
+
+msgid "No journals configured."
+msgstr "尚未設定任何期刊。"
+
+msgid "No journals to search."
+msgstr "沒有可搜尋的期刊。"
+
+msgid "No matches found."
+msgstr "找不到符合項目。"
+
+msgid "No matches in this journal."
+msgstr "此期刊中沒有符合項目。"
+
+msgid "No new journals were imported."
+msgstr "未匯入任何新期刊。"
+
+msgid "No {}"
+msgstr "無{}"
+
+msgid "Notice:"
+msgstr "提示："
+
+msgid "OJS Journal"
+msgstr "OJS 期刊"
+
+msgid "OJS Monitor"
+msgstr "OJS Monitor"
+
+msgid "OJS Monitor - Manager"
+msgstr "OJS Monitor - 管理員"
+
+msgid "OJS Monitor - Reader"
+msgstr "OJS Monitor - 閱讀器"
+
+msgid "OJS Monitor: Read journals or Search"
+msgstr "OJS Monitor：閱讀期刊或搜尋"
+
+msgid "OJS Search Engine"
+msgstr "OJS 搜尋引擎"
+
+msgid "Only monitored journals"
+msgstr "僅監控的期刊"
+
+msgid "Pages:"
+msgstr "頁碼："
+
+msgid "Paused"
+msgstr "已暫停"
+
+msgid "Private Dashboard"
+msgstr "個人儀表板"
+
+msgid "Processing"
+msgstr "處理中"
+
+msgid "Production"
+msgstr "排版製作"
+
+msgid "Published"
+msgstr "已出版"
+
+msgid "Published URL:"
+msgstr "出版網址："
+
+msgid "Published on:"
+msgstr "出版日期："
+
+msgid "RSS Feed not found."
+msgstr "找不到 RSS 摘要。"
+
+msgid "Re&gistered Journals:"
+msgstr "已註冊期刊(&G)："
+
+msgid "Read Full Abstract"
+msgstr "閱讀完整摘要"
+
+msgid "S&ummary"
+msgstr "簡介(&U)"
+
+msgid "Search &Scope"
+msgstr "搜尋範圍(&S)"
+
+msgid "Search Results"
+msgstr "搜尋結果"
+
+msgid "Search complete: {} matches found in {} journals ({} errors)."
+msgstr "搜尋完成：找到 {} 筆符合項目，涵蓋 {} 種期刊（{} 個錯誤）。"
+
+msgid "Search complete: {} matches found in {} journals."
+msgstr "搜尋完成：找到 {} 筆符合項目，涵蓋 {} 種期刊。"
+
+msgid "Search in fields"
+msgstr "搜尋欄位"
+
+msgid "Search: {} — OJS Dashboard"
+msgstr "搜尋：{} — OJS 儀表板"
+
+msgid "Searched fields:"
+msgstr "搜尋的欄位："
+
+msgid "Searching '{}' across {} journals..."
+msgstr "正在搜尋「{}」（共 {} 種期刊）..."
+
+msgid "Select Issue to Read"
+msgstr "選擇要閱讀的期別"
+
+msgid "Select a &journal:"
+msgstr "選擇期刊(&J)："
+
+msgid "Status"
+msgstr "狀態"
+
+msgid "Status:"
+msgstr "狀態："
+
+msgid "Subjects:"
+msgstr "主題："
+
+msgid "Submission (In Review)"
+msgstr "投稿（審查中）"
+
+msgid "Submitted on:"
+msgstr "投稿日期："
+
+msgid "Summary"
+msgstr "簡介"
+
+msgid "Summary:"
+msgstr "簡介："
+
+msgid "Tit&le"
+msgstr "標題(&L)"
+
+msgid "Term:"
+msgstr "搜尋字詞："
+
+msgid "Testing connection to {}..."
+msgstr "正在測試與 {} 的連線..."
+
+msgid "Testing connection..."
+msgstr "正在測試連線..."
+
+msgid "Title"
+msgstr "標題"
+
+msgid "URL"
+msgstr "URL"
+
+msgid "URL is required."
+msgstr "必須填寫 URL。"
+
+msgid "URL:"
+msgstr "URL："
+
+msgid "Unexpected HTTP status {}."
+msgstr "非預期的 HTTP 狀態碼 {}。"
+
+msgid "Unknown Journal"
+msgstr "未知期刊"
+
+msgid "Untitled"
+msgstr "無標題"
+
+msgid "Vol {}"
+msgstr "第 {} 卷"
+
+msgid "Year filter:"
+msgstr "年份篩選："
+
+msgid "network error: {}"
+msgstr "網路錯誤：{}"
+
+msgid "{} articles"
+msgstr "{} 篇文章"
+
+msgid "{} found"
+msgstr "找到 {} 筆"
+
+msgid "{} in {}"
+msgstr "{} 篇處於{}"
+
+msgid "{} journals reported errors."
+msgstr "{} 種期刊回報了錯誤。"
+
+msgid "{} matches found across {} journals."
+msgstr "找到 {} 筆符合項目（共 {} 種期刊）。"
+
+msgid "{} submissions: {}"
+msgstr "{} 篇投稿：{}"
+
+msgid "{} — OJS Dashboard"
+msgstr "{} — OJS 儀表板"
+
+msgid "Connection test failed: {}"
+msgstr "連線測試失敗：{}"
+
+msgid "No submissions found."
+msgstr "找不到投稿。"
